@@ -12,7 +12,7 @@ import "./cursor-trail.css";
 
 export const trailSettings = {
   imageSize: 9,
-  spacing: 45,
+  spacing: 40,
   lifetime: 600,
   fadeDuration: 350,
   maxImages: 8,
