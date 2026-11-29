@@ -2,6 +2,8 @@ import { motion } from "framer-motion";
 import { compositionProjects } from "./compositionData";
 import "./project-index.css";
 
+const indexColors = ["#6A7066", "#683C69", "#C9BA9C", "#ACACD2", "#CACFCB", "#AA90DD", "#B3ABC2"];
+
 export default function ProjectIndex({
   activeProject,
   hoveredProject,
@@ -22,10 +24,11 @@ export default function ProjectIndex({
       transition={{ duration: 0.8, ease: "easeOut" }}
       style={{ pointerEvents: showContent ? "auto" : "none" }}
     >
-      {sortedProjects.map((project) => (
+      {sortedProjects.map((project, index) => (
         <button
           type="button"
           key={project.id}
+          style={{ "--index-color": indexColors[sortedProjects.length - 1 - index] }}
           className={`project-index-item ${activeProject === project.id || hoveredProject === project.id ? "is-active" : ""}`}
           aria-label={`View ${project.name}`}
           aria-current={activeProject === project.id ? "page" : undefined}

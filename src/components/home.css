@@ -354,9 +354,9 @@ body {
   }
 
 .home.desktop-homepage {
-  --font-project-title: "DirectorV3", sans-serif;
-  --font-project-body: "DirectorV3", sans-serif;
-  --font-interface: "NotCourierSans", monospace;
+  --font-project-title: var(--font-main);
+  --font-project-body: var(--font-main);
+  --font-interface: var(--font-main);
 
   --color-background: #f5f5f5;
   background: var(--color-background);

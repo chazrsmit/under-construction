@@ -120,24 +120,9 @@
     opacity: 1;
   }
 
-  /* DIM OTHER PROJECTS */
-
-  .project-index:hover .project-index-image,
-  .project-index.has-highlight .project-index-image {
-    opacity: 0.35;
-  }
-
-  .project-index-item:hover .project-index-image,
-  .project-index-item:focus-visible .project-index-image,
-  .project-index-item.is-active .project-index-image {
-    opacity: 1;
-  }
-
-  /* ACTIVE PROJECT */
-
-  .project-index-item.is-active .project-index-image {
-    outline: 1px solid #777;
-    outline-offset: 2px;
-  }
-} 
-.table-mode .project-index-label{background:#dedede}
+  /* Replace the photograph with its assigned color. */
+  .project-index-image { background: var(--index-color); }
+  .project-index-image img { transition: opacity .25s ease; }
+  .project-index-item:is(:hover, :focus-visible, .is-active) .project-index-image img { opacity: 0; }
+}
+.table-mode .project-index-label { background: #dedede; }

@@ -240,26 +240,23 @@ return (
   >
     <button
       type="button"
+      aria-label={`Previous project: ${previousProject.title}`}
       onClick={() =>
         transitionTo(`/project/${previousProject.id}`)
       }
     >
-      ← {previousProject.title.toLowerCase()}
+      prev
     </button>
 
-    <span className="detail-navigation-index">
-      {String(currentIndex + 1).padStart(2, "0")}
-      {" / "}
-      {String(total).padStart(2, "0")}
-    </span>
 
     <button
       type="button"
+      aria-label={`Next project: ${nextProject.title}`}
       onClick={() =>
         transitionTo(`/project/${nextProject.id}`)
       }
     >
-      {nextProject.title.toLowerCase()} →
+      next
     </button>
   </nav>
 );
@@ -413,16 +410,17 @@ return (
         ))}
       </div> */}
 
-      {header}
+      <ProjectMetadata project={project} />
+      <button className="detail-desktop-close" type="button" onClick={() => transitionTo("/")}>close</button>
+      <h1 className="detail-desktop-title"><span>({project.number})</span><span>{project.title}</span></h1>
+      {project.summary && <p className="detail-desktop-summary">{project.summary}</p>}
+      {project.link && <a className="detail-preview-link" href={project.link} target="_blank" rel="noreferrer">(preview link)</a>}
 
       {/* DESCRIPTION */}
 
       <div className="detail-body">
         {textSections.map((section, index) => (
           <section className="detail-description-section" key={section.n}>
-            <div className="detail-section-label">
-              {index + 1}
-            </div>
             <div className="detail-text">
               {section.paragraphs.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
             </div>

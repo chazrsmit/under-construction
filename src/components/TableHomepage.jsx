@@ -34,20 +34,17 @@ function TableRectangles() {
     useLayoutEffect(() => {
         const home = ref.current.closest('.table-mode');
         const title = home.querySelector('.table-site-name');
-        const contact = home.querySelector('.table-contact-heading');
         const index = home.querySelector('.project-index');
-        if (!title || !contact || !index) return;
+        if (!title || !index) return;
 
         function measure() {
-            const origin = home.getBoundingClientRect().left;
             ref.current?.style.setProperty('--left-band-width', `${title.getBoundingClientRect().width}px`);
-            ref.current?.style.setProperty('--middle-band-end', `${contact.getBoundingClientRect().right - origin}px`);
             ref.current?.style.setProperty('--right-band-width', `${index.getBoundingClientRect().width}px`);
         }
 
         measure();
         const observer = new ResizeObserver(measure);
-        [home, title, contact, index].forEach(el => observer.observe(el));
+        [home, title, index].forEach(el => observer.observe(el));
         return () => observer.disconnect();
     }, []);
 
@@ -65,7 +62,7 @@ export default function TableHomepage({ projects, hovered, setHovered, onClick, 
     useEffect(() => { if (!playingIntro) return; const timer = setTimeout(() => { setPlayingIntro(false); onIntroEnd() }, introDuration * 1000); return () => clearTimeout(timer) }, [playingIntro]);
     return <div className={'table-home ' + (playingIntro ? 'table-intro-playing' : '') + (started ? ' table-animation-started' : '')}>
         <TableRectangles />
-        <div className="table-big-title" aria-hidden="true"><span>Charlotte Smit</span></div>
+        
         <div className="table-projects" role="table" aria-label="Projects">
             <div className="table-heading table-grid" role="row">
                 <span>PROJECT</span>

@@ -11,26 +11,22 @@
     color: #494949;
     font-family: var(--font-main);
   }
-
   .table-mode .gradient-squares,
   .table-mode .intro-link,
   .table-mode .construction {
     display: none
   }
-
   .table-nav {
     position: absolute;
     inset: 20px 16px auto;
     z-index: 65;
-    font-size: 15px;
+    font-size: 13px;
     line-height: 1.4;
     pointer-events: none
   }
-
   .table-nav>* {
     pointer-events: auto
   }
-
   .table-nav button,
   .table-experiments,
   .table-controls button {
@@ -41,7 +37,6 @@
     padding: 0;
     text-align: left
   }
-
   .table-about,
   .table-contact {
     position: fixed;
@@ -49,16 +44,13 @@
     background: var(--table-bg);
     width: 19%;
   }
-
   .table-about {
     left: var(--table-left)
   }
-
   .table-contact {
     left: 60.8%;
     width: 17.2%
   }
-
   .table-contact a {
     display: block;
     color: inherit;
@@ -67,19 +59,15 @@
     max-width: 100%;
     transition: background .3s
   }
-
   .table-contact a:hover {
     background: var(--table-label)
   }
-
   .table-more p {
     margin: 20px 0 0
   }
-
   .table-ellipsis {
     display: none
   }
-
   .compact .table-more {
     display: grid;
     grid-template-rows: 0fr;
@@ -89,20 +77,16 @@
     transition: max-height .65s ease, opacity .4s;
     display: block
   }
-
   .compact .table-ellipsis {
     display: inline
   }
-
   .compact :is(.table-about, .table-contact):is(:hover, :focus-within) .table-more {
     max-height: 350px;
     opacity: 1
   }
-
   .compact .table-about:is(:hover, :focus-within) .table-ellipsis {
     display: none
   }
-
   .table-experiments {
     position: absolute;
     bottom: 14px;
@@ -110,13 +94,11 @@
     z-index: 65;
     font-size: 15px
   }
-
   .table-home {
     position: absolute;
     inset: 0;
     pointer-events: none
   }
-
   .table-rectangle {
     position: absolute;
     left: var(--table-left);
@@ -126,7 +108,6 @@
     background: var(--table-rectangle);
     z-index: 1;
   }
-
   .table-big-title,
   .table-project-intro {
     font-family: var(--font-main);
@@ -141,16 +122,13 @@
     pointer-events: none;
     z-index: 70
   }
-
   .table-big-title {
     opacity: 0
   }
-
   .table-project-intro {
     top: 50%;
     z-index: 80
   }
-
   .table-projects {
     position: absolute;
     top: var(--table-top);
@@ -159,7 +137,6 @@
     pointer-events: auto;
     z-index: 5
   }
-
   .table-grid {
     display: grid;
     grid-template-columns: 20.3% 68.7% 11%;
@@ -173,17 +150,15 @@
     color: inherit;
     padding: 0
   }
-
   .table-heading {
     font-size: 14px
   }
-
   .table-project-row {
     font-family: var(--font-project-body);
     font-size: 13px;
-    position: relative
+    position: relative;
+ 
   }
-
   .table-cell {
     position: relative;
     display: flex;
@@ -191,11 +166,9 @@
     min-width: 0;
     height: 100%
   }
-
   .table-name {
     padding-left: 43px
   }
-
   .table-number {
     position: absolute;
     left: 0;
@@ -204,26 +177,22 @@
     background: var(--table-label);
     font: 11px var(--font-interface);
     padding: 4px 7px;
-    white-space: nowrap
+    white-space: nowrap;
   }
-
   .table-reveal {
     display: grid;
     grid-template-columns: 0fr;
     transition: grid-template-columns .4s ease
   }
-
   .table-reveal>span {
     min-width: 0;
     overflow: hidden;
     white-space: nowrap;
     text-indent: 22px
   }
-
   .active .table-reveal {
     grid-template-columns: 1fr
   }
-
   .table-cover {
     position: absolute;
     left: 0;
@@ -234,24 +203,20 @@
     font: 11px var(--font-interface);
     white-space: nowrap
   }
-
   .table-cover>span {
     min-width: 0;
     overflow: hidden;
     white-space: nowrap;
     padding-block: 4px
   }
-
   .active .table-cover {
     grid-template-columns: 1fr
   }
-
   .active .table-base,
   .active .table-base-name {
     opacity: 0;
     transition: opacity .2s
   }
-
   .table-photos {
     position: absolute;
     inset: 0;
@@ -260,15 +225,12 @@
     pointer-events: none;
     z-index: 55
   }
-
   .table-projects:has(.active) {
     z-index: 56
   }
-
   .table-project-row.active .table-cell {
     z-index: 1
   }
-
   .table-controls {
     position: absolute;
     right: 16px;
@@ -285,98 +247,78 @@
     padding: 0;
     text-transform: uppercase;
   }
-
   .table-controls button {
     text-transform: uppercase
   }
-
   .table-controls button:hover,
   .table-experiments:hover {
     background: var(--table-label)
   }
-
   .table-intro-playing .table-heading,
   .table-intro-playing .table-project-row {
     animation: table-fade .7s both;
     animation-delay: calc(.5s + var(--row-index, 0)*.12s)
   }
-
   .table-intro-playing .table-controls {
     animation: table-fade .7s 1.6s both
   }
-
   .table-intro-playing .table-rectangle {
     animation: table-rect 5.8s both
   }
-
   .table-intro-playing .table-big-title {
     animation: table-title 5.8s both
   }
-
   .table-mode:has(.table-intro-playing) .table-nav {
     animation: table-fade .7s both
   }
-
   .table-mode:has(.table-intro-playing) .table-experiments {
     animation: table-fade .7s 1.9s both
   }
-
   @keyframes table-fade {
     from {
       opacity: 0
     }
-
     to {
       opacity: 1
     }
   }
-
   @keyframes table-rect {
     0%, 43% {
       top: 100%;
       bottom: 0;
     }
-
     62%, 80% {
       top: 0;
       bottom: 0;
     }
-
     100% {
       top: var(--table-top);
       bottom: calc(100% - var(--table-top) - 8 * var(--table-row));
     }
   }
-
   @keyframes table-title {
-
     0%,
     62% {
       opacity: 0
     }
-
     73%,
     81% {
       opacity: 1
     }
-
     95%,
     100% {
       opacity: 0
     }
   }
-
   @media(prefers-reduced-motion:reduce) {
     .table-intro-playing * {
       animation: none !important
     }
-
     .table-project-intro {
       display: none
     }
   }
 }
-
 /* Desktop alignment refinements */
 @media (min-width: 768px) {
   .table-mode {
@@ -386,61 +328,49 @@
     --table-band-width: calc(var(--table-right) - var(--table-left));
     --table-contact-left: 60.8%;
   }
-
   /* The fixed navigation and absolute rectangle share viewport coordinates. */
   .table-about,
   .table-contact {
     box-sizing: border-box;
   }
-
   .table-about {
     width: min(19%, calc(var(--table-contact-left) - var(--table-left) - 16px));
   }
-
   .table-contact {
     left: var(--table-contact-left);
     width: calc(var(--table-right) - var(--table-contact-left));
   }
-
   .table-mode:not(.project-detail-open) :is(.table-about, .table-contact) {
     background: transparent;
   }
-
   .table-contact a {
     overflow-wrap: anywhere;
   }
-
   .table-projects {
     left: var(--table-gutter);
     right: var(--table-gutter);
   }
-
   .table-grid {
     line-height: 1;
     align-items: center;
   }
-
   .table-cell {
     align-items: center;
     justify-content: flex-start;
     line-height: 1;
   }
-
   .table-number,
   .table-cover {
     top: 50%;
     transform: translateY(-50%);
     line-height: 1;
   }
-
   .table-number {
     padding-block: 4px;
   }
-
   .table-cover>span {
     line-height: 1;
   }
-
   .table-big-title {
     left: var(--table-left);
     width: var(--table-band-width);
@@ -450,36 +380,29 @@
     line-height: 1;
     container-type: inline-size;
   }
-
   .table-big-title>span {
     display: block;
     font-size: 12.5cqw;
   }
-
   .table-controls {
     z-index: 100;
   }
 }
-
 /* Global animation: keep photographs above the table and navigation, even paused. */
 @media (min-width: 768px) {
   .table-home.table-animation-started .table-photos {
     z-index: 75;
   }
-
   .table-home.table-animation-started .table-projects:has(.active) {
     z-index: 5;
   }
-
   .table-mode:has(.table-animation-started) .project-index {
     z-index: 90;
   }
-
   .table-home .table-controls {
     z-index: 100;
   }
 }
-
 /* Lowered table and independent rectangle motion — desktop only */
 @media (min-width:768px) {
   .home.desktop-homepage.table-mode:not(.project-detail-open) {
@@ -489,20 +412,16 @@
     --table-row: 4.65vh;
     background: var(--table-bg);
   }
-
   .table-mode:not(.project-detail-open) .table-nav {
     top: 14px;
   }
-
   .table-mode:not(.project-detail-open) :is(.table-about, .table-contact) {
     top: 14px;
   }
-
   .table-mode:not(.project-detail-open) .project-index {
     top: 10px;
     z-index: 90;
   }
-
   .table-mode:not(.project-detail-open) .table-experiments {
     position: relative;
     inset: auto;
@@ -512,7 +431,6 @@
     isolation: isolate;
     white-space: nowrap;
   }
-
   .table-experiments::before {
     content: '';
     position: absolute;
@@ -523,99 +441,80 @@
     transform-origin: left;
     transition: transform .4s ease;
   }
-
   .table-experiments:is(:hover, :focus-visible)::before {
     transform: scaleX(1);
   }
-
   .table-experiments:hover {
     background: transparent;
   }
-
   .table-big-title {
     top: calc(var(--table-top) - 6.5vh);
   }
-
   .table-big-title>span {
     font-size: min(12.5cqw, 12vh);
   }
-
   .table-grid {
     align-items: center;
     line-height: 1.15;
   }
-
   .table-project-row {
     appearance: none;
     font-weight: 400;
   }
-
   .table-cell {
     height: 100%;
     align-items: center;
     line-height: 1.15;
   }
-
   .table-base,
   .table-base-name {
     display: block;
     line-height: 1.15;
     text-transform: capitalize;
   }
-
   .table-number,
   .table-cover {
     line-height: 1;
     top: 50%;
     transform: translateY(-50%);
   }
-
   .table-reveal>span {
     text-transform: capitalize;
   }
-
   .table-home .table-photos {
     z-index: 75;
   }
-
   .table-home .table-projects:has(.active) {
     z-index: 5;
   }
-
   .table-home .table-controls {
     z-index: 100;
     top: calc(var(--table-top) + 8 * var(--table-row) + 24px);
   }
 }
-
 /* Project name */
 .table-project-row .table-base-name {
   /* text-transform: capitalize; */
 }
-
 /* Type / category */
 .table-project-row .table-cell:nth-child(2) .table-base,
 .table-project-row .table-cell:nth-child(2) .table-cover>span {
   /* text-transform: lowercase; */
 }
-
 /* Status */
 .table-project-row .table-cell:nth-child(3) .table-base,
 .table-project-row .table-cell:nth-child(3) .table-cover>span {
   /* text-transform: capitalize; */
 }
-
 /* Project names */
 .table-base-name {
   text-transform: capitalize;
 }
-
 /* Categories, technologies and statuses */
 .table-base,
 .table-cover > span {
   text-transform: capitalize;
 }
-
 /* Shared homepage grid: also inherited by the body-level hover portal. */
 @media (min-width: 768px) {
   .home.table-mode:not(.project-detail-open), .project-hover-labels {
@@ -628,124 +527,107 @@
     --column-4: calc(var(--column-3) + var(--grid-step));
     --column-5: calc(var(--column-4) + var(--grid-step));
   }
-
   .home.table-mode:not(.project-detail-open) {
     --table-left: var(--column-2);
     --table-contact-left: var(--column-4);
+    --about-width: min(19vw, calc(var(--grid-step) - 12px));
     --table-height: calc(8 * var(--table-row));
     --table-bottom: calc(100% - var(--table-top) - var(--table-height));
   }
-
   .table-mode:not(.project-detail-open) .table-about {
     left: var(--column-2);
-    width: min(19vw, calc(var(--grid-step) - 12px));
+    width: var(--about-width);
   }
-
   .table-mode:not(.project-detail-open) .table-contact {
     left: var(--column-4);
     width: max-content;
   }
-
   .table-site-name, .table-contact-heading {
     display: inline-block;
     width: max-content;
     white-space: nowrap;
   }
-
   .table-mode:not(.project-detail-open) .project-index {
     left: var(--column-5);
     right: auto;
     width: var(--grid-index-width);
     gap: 0;
   }
-
   .table-mode:not(.project-detail-open) .project-index-item {
     width: 20px;
     padding-inline: 0;
     justify-content: flex-start;
   }
-
   .table-mode:not(.project-detail-open) .table-grid {
     grid-template-columns: var(--grid-step) calc(3 * var(--grid-step)) var(--grid-index-width);
   }
-
   .table-rectangles {
     position: absolute;
     inset: 0;
     pointer-events: none;
     z-index: 1;
   }
-
-  .table-rectangles .table-rectangle {
-    top: var(--table-top);
-    bottom: var(--table-bottom);
+.table-rectangles .table-rectangle {
+    top: calc(var(--table-top) + 18px);
+    bottom: calc(var(--table-bottom) + -18px);
     height: auto;
     right: auto;
-  }
-
+}
   .table-rectangle-left {
     left: var(--column-1);
     width: var(--left-band-width, 133px);
     --band-delay: 0s;
   }
-
   .table-rectangle-middle {
     left: var(--column-2);
-    width: calc(var(--middle-band-end, var(--column-4)) - var(--column-2));
+    width: var(--about-width);
     --band-delay: .12s;
   }
-
   .table-rectangle-right {
     left: var(--column-5);
     width: var(--right-band-width, var(--grid-index-width));
     --band-delay: .24s;
   }
-
   .table-intro-playing .table-rectangles .table-rectangle {
     animation: table-bands 5.8s var(--band-delay) both;
   }
-
   @keyframes table-bands {
     0%, 43% { top: 100%; bottom: 0; }
     62%, 80% { top: 0; bottom: 0; }
-    100% { top: var(--table-top); bottom: var(--table-bottom); }
+    100% { top: calc(var(--table-top) + 18px); bottom: calc(var(--table-bottom) + -18px); }
   }
-
   .table-mode:not(.project-detail-open) .table-big-title {
     width: calc(var(--column-4) - var(--column-2) + 100px);
   }
-
   @media (prefers-reduced-motion: reduce) {
     .table-intro-playing .table-rectangles .table-rectangle {
       animation: none !important;
     }
   }
 }
+/* Desktop table typography and rectangle stacking */
+@media (min-width: 768px) {
+  .table-heading { font-family: var(--font-interface); }
+  .table-base-name, .table-base { font-family: var(--font-content); font-weight: 400; }
+  .table-number, .table-reveal, .table-cover { font-family: var(--font-interface); font-weight: 400; }
+  .table-rectangles { z-index: 6; opacity: .7; }
+  .table-home:has(.table-project-row.active) .table-rectangles { z-index: 1; }
+  .table-project-row.active .table-number,
+  .table-project-row.active .table-cover { background: var(--table-bg); }
+  .table-mode.project-detail-open .table-about,
+  .table-mode.project-detail-open .table-contact { display: none; }
+}
 
-/* Table typography */
+@media (min-width: 768px) {
+    .table-intro-playing .table-rectangles {
+        z-index: 95;
+        opacity: 0.7;
+    }
+}
 
-.table-heading,
 .table-base-name,
 .table-base {
-  font-family: var(--font-content);
-  font-weight: 400;
-  /* text-transform: uppercase; */
-}
-
-.table-heading {
-  font-family: var(--font-main) !important;
-}
-
-/* Animated grey labels */
-
-.table-number,
-.table-reveal,
-.table-cover {
-  font-family: var(--font-interface);
-  font-weight: 400;
-}
-
-.table-base, .table-number {
-  font-family: var(--font-content) !important;
-  letter-spacing: 0.6px;
+    /* text-transform: uppercase; */
+    font-weight: 300 !important;
+    letter-spacing: 0.4px;
 }

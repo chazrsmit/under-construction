@@ -1,16 +1,16 @@
 :root {
-  --font-title: "NotCourierSans", sans-serif;
-  --font-main: "NotCourierSans", sans-serif;
-  --font-description: "NotCourierSans", sans-serif;
-  --font-special: "NotCourierSans", sans-serif;
-  --font-sub: "NotCourierSans", sans-serif;
-  --font-detail: "NotCourierSans", sans-serif;
+  --font-title: "Atkinson Hyperlegible Mono", monospace;
+  --font-main: "Atkinson Hyperlegible Mono", monospace;
+  --font-description: "Atkinson Hyperlegible Mono", monospace;
+  --font-special: "Atkinson Hyperlegible Mono", monospace;
+  --font-sub: "Atkinson Hyperlegible Mono", monospace;
+  --font-detail: "Atkinson Hyperlegible Mono", monospace;
 
-  --font-project-title: "NotCourierSans", sans-serif;
-  --font-project-body: "NotCourierSans", sans-serif;
-  --font-interface: "NotCourierSans", monospace;
+  --font-project-title: "Atkinson Hyperlegible Mono", monospace;
+  --font-project-body: "Atkinson Hyperlegible Mono", monospace;
+  --font-interface: "Atkinson Hyperlegible Mono", monospace;
 
-  --font-content: "Uncut Sans Variable", sans-serif;
+  --font-content: "Atkinson Hyperlegible", sans-serif;
 
   --color-background: #f5f5f5;
 }
@@ -42,121 +42,73 @@ textarea {
 }
 
 
-/* FONTS */
-
-
 
 @font-face {
-  font-family: 'BallPill';
-  src: url('/fonts/BallPill-regular.otf') format('opentype');
-
-}
-
-@font-face {
-  font-family: 'BBB Manifont';
-  src: url('/fonts/BBBManifontGrotesk-Book.otf') format('opentype');
-
-}
-
-@font-face {
-  font-family: 'NotCourierSans';
-  src: url('/fonts/NotCourierSans.otf') format('opentype');
-  font-style: normal;
-}
-
-@font-face {
-  font-family: "DirectorV3";
-  src: url("/fonts/Director-Regular.otf") format("opentype");
-  font-style: normal;
+  font-family: "Atkinson Hyperlegible";
+  src: url("/fonts/AtkinsonHyperlegible-Regular.ttf") format("truetype");
   font-weight: 400;
+  font-style: normal;
   font-display: swap;
 }
 
-/* @font-face {
-  font-family: 'NotCourierSans';
-  src: url('/fonts/NotCourierSans-Bold.otf') format('opentype');
-  font-style: bold;
-} */
-
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("/fonts/AtkinsonHyperlegible-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
 
 @font-face {
-  font-family: 'Newsreader';
-  src: url('/fonts/Newsreader16pt-Italic.ttf') format('truetype');
+  font-family: "Atkinson Hyperlegible";
+  src: url("/fonts/AtkinsonHyperlegible-Italic.ttf") format("truetype");
+  font-weight: 400;
   font-style: italic;
-  font-weight: 400;
+  font-display: swap;
 }
 
 @font-face {
-  font-family: 'Newsreader';
-  src: url('/fonts/Newsreader16pt-Regular.ttf') format('truetype');
-  font-style: normal;
-  font-weight: 400;
+  font-family: "Atkinson Hyperlegible";
+  src: url("/fonts/AtkinsonHyperlegible-BoldItalic.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
 }
 
 @font-face {
-  font-family: "Uncut Sans Variable";
-  src: url('/fonts/UncutSans-Regular.otf') format('opentype');
+  font-family: "Atkinson Hyperlegible Mono";
+  src: url("/fonts/AtkinsonHyperlegibleMono-Regular.ttf") format("truetype");
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Uncut Sans';
-  src: url('/fonts/UncutSans-Light.otf') format('opentype');
-  font-style: "light";
-  font-weight: 200;
-}
-
-@font-face {
-  font-family: 'Uncut Sans';
-  src: url('/fonts/UncutSans-Book.otf') format('opentype');
-  font-style: "book";
+  font-family: "Atkinson Hyperlegible Mono";
+  src: url("/fonts/AtkinsonHyperlegibleMono-Light.ttf") format("truetype");
   font-weight: 300;
+  font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
-  font-family: 'Uncut Sans';
-  src: url('/fonts/UncutSans-Regular.otf') format('opentype');
-  font-style: "normal";
-  font-weight: 400;
+  font-family: "Atkinson Hyperlegible Mono";
+  src: url("/fonts/AtkinsonHyperlegibleMono-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
-  font-family: 'Averia Serif Libre';
-  src: url('/fonts/AveriaSerifLibre-Light.ttf') format('ttf');
-  font-style: "light";
-  font-weight: 300;
+  font-family: "Atkinson Hyperlegible Mono";
+  src: url("/fonts/AtkinsonHyperlegibleMono-MediumItalic.ttf") format("truetype");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
 }
 
-@font-face {
-  font-family: 'Averia Serif Libre';
-  src: url('/fonts/AveriaSerifLibre-Regular.ttf') format('ttf');
-  font-style: "normal";
-  font-weight:400;
+.project-hover-labels { font-family: var(--font-interface) !important; }
+
+* {
+    font-weight: 300 !important;
 }
-
-@font-face {
-  font-family: 'Barlaxent';
-  src: url('/fonts/barlaxent.otf') format('opentype');
-}
-
-@font-face {
-  font-family: 'Ready Active';
-  src: url('/fonts/ReadyActiveTest-Light.otf') format('opentype');
-  font-style: "light";
-  font-weight: 300;
-}
-
-@font-face {
-  font-family: 'Ready Active';
-  src: url('/fonts/ReadyActiveTest-Regular.otf') format('opentype');
-  font-style: "normal";
-  font-weight: 400;
-}
-
-/* TEMPORARY — GLOBAL TYPOGRAPHY OVERRIDE */
-
-/* * {
-  font-family: "NotCourierSans", monospace !important;
-  font-weight: 400 !important;
-} */

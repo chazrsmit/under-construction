@@ -68,12 +68,23 @@
 
 @media(min-width:768px){.table-mode .detail-left{--detail-pad-left:23px;--detail-pad-top:76px;--detail-label-width:95px;overflow-y:auto}.table-mode .detail-right{width:40%;--detail-media-top:252px}.table-mode .detail-left{width:55%}.table-mode .detail-section-label::before{inset:0;border-radius:0;filter:none;opacity:1}.table-mode .detail-status-label{background:#dedede;color:#494949;-webkit-text-stroke:0}.table-mode .detail-technologies-list{background:#dedede}.table-mode .detail-project-navigation{position:sticky;bottom:0;left:auto;right:auto;margin-left:115px;line-height:1.2}.table-mode .detail-project-navigation button,.table-mode .detail-navigation-index{line-height:1.2}.table-mode .detail-preview-link{writing-mode:horizontal-tb;transform:none;bottom:14px;left:23px}}
 
-/* Project content typography */
-
-.detail-title,
-.detail-summary,
-.detail-description-section,
-.detail-description-section p {
-  font-family: var(--font-content);
-  font-weight: 400;
+/* Desktop details — compact editorial layout */
+@media (min-width:768px) {
+  .table-mode .detail-desktop { --detail-background: #f5f5f5; --detail-heading-top: 176px; }
+  .table-mode .detail-left { width: 48%; padding: 67px 24px 60px 23px; overflow: hidden; display: flex; flex-direction: column; }
+  .table-mode .detail-project-metadata { margin: 0; min-height: 65px; }
+  .table-mode .detail-status-label { background: radial-gradient(ellipse at center,#aaa 0%,#777 45%,#444 85%); color: #fff; -webkit-text-stroke: 0; }
+  .table-mode .detail-technologies-list { background: #ebebeb; }
+  .table-mode .detail-technology-label { color: #777; }
+  .detail-desktop-close { align-self: flex-end; border: 0; background: none; padding: 0; margin: 8px 0 16px; font: inherit; text-decoration: underline; color: inherit; }
+  .detail-desktop-title { display: grid; grid-template-columns: 26% 1fr; margin: 0 0 8px; font-size: 16px; font-weight: 400; line-height: 1.3; }
+  .detail-desktop-summary { margin: 0 0 8px; font-size: 15px; line-height: 1.3; }
+  .table-mode .detail-body { min-height: 0; overflow-y: auto; scrollbar-width: thin; padding: 0 3px; }
+  .table-mode .detail-description-section { display: block; margin-bottom: 12px; }
+  .table-mode .detail-text p { font-family: var(--font-interface); font-size: 16px; line-height: 1.32; color: #111; }
+  .table-mode .detail-right { width: 46%; padding: 0 19px 0 18px; --detail-media-top: 190px; }
+  .table-mode .detail-images { gap: 12px; }
+  .table-mode .detail-project-navigation { position: absolute; bottom: 14px; left: 19px; right: 24px; margin: 0; grid-template-columns: 1fr 1fr; padding: 0; }
+  .table-mode .detail-project-navigation button { font-size: 16px; line-height: 1.2; }
+  .table-mode .detail-preview-link { bottom: 43px; left: 23px; }
 }
