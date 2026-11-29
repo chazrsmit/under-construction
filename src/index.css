@@ -1,11 +1,18 @@
 :root {
-  --font-title: "Ready Active";
-  --font-main: "Newsreader";
-  --font-description: "Uncut Sans";
-  --font-special: "Barlaxent";
-  --font-sub: "Averia Serif Libre";
-  --font-detail: "Newsreader";
-  --color-background: #F5F5F5;
+  --font-title: "NotCourierSans", sans-serif;
+  --font-main: "NotCourierSans", sans-serif;
+  --font-description: "NotCourierSans", sans-serif;
+  --font-special: "NotCourierSans", sans-serif;
+  --font-sub: "NotCourierSans", sans-serif;
+  --font-detail: "NotCourierSans", sans-serif;
+
+  --font-project-title: "NotCourierSans", sans-serif;
+  --font-project-body: "NotCourierSans", sans-serif;
+  --font-interface: "NotCourierSans", monospace;
+
+  --font-content: "Uncut Sans Variable", sans-serif;
+
+  --color-background: #f5f5f5;
 }
 
 html, body, #root {
@@ -23,8 +30,21 @@ body {
   cursor: e-resize;
 }
 
+body {
+  font-family: var(--font-main);
+  font-weight: 400;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+}
+
 
 /* FONTS */
+
+
 
 @font-face {
   font-family: 'BallPill';
@@ -42,6 +62,14 @@ body {
   font-family: 'NotCourierSans';
   src: url('/fonts/NotCourierSans.otf') format('opentype');
   font-style: normal;
+}
+
+@font-face {
+  font-family: "DirectorV3";
+  src: url("/fonts/Director-Regular.otf") format("opentype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
 }
 
 /* @font-face {
@@ -63,6 +91,13 @@ body {
   src: url('/fonts/Newsreader16pt-Regular.ttf') format('truetype');
   font-style: normal;
   font-weight: 400;
+}
+
+@font-face {
+  font-family: "Uncut Sans Variable";
+  src: url('/fonts/UncutSans-Regular.otf') format('opentype');
+  font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
@@ -118,3 +153,10 @@ body {
   font-style: "normal";
   font-weight: 400;
 }
+
+/* TEMPORARY — GLOBAL TYPOGRAPHY OVERRIDE */
+
+/* * {
+  font-family: "NotCourierSans", monospace !important;
+  font-weight: 400 !important;
+} */

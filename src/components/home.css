@@ -353,13 +353,14 @@ body {
     opacity: .3;
   }
 
-  .home.desktop-homepage {
-    --font-project-title: "BallPill",sans-serif;
-    --font-project-body: "BBB Manifont",sans-serif;
-    --font-interface: "NotCourierSans",monospace;
-    --color-background: #f5f5f5;
-    background: var(--color-background);
-  }
+.home.desktop-homepage {
+  --font-project-title: "DirectorV3", sans-serif;
+  --font-project-body: "DirectorV3", sans-serif;
+  --font-interface: "NotCourierSans", monospace;
+
+  --color-background: #f5f5f5;
+  background: var(--color-background);
+}
 
   .home.project-detail-open .gradient-squares-top,.home.project-detail-open .gradient-squares-bottom {
     display: none;

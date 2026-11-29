@@ -9,7 +9,7 @@
     --table-row: 4.7vh;
     background: var(--table-bg);
     color: #494949;
-    font-family: var(--font-interface)
+    font-family: var(--font-main);
   }
 
   .table-mode .gradient-squares,
@@ -129,7 +129,7 @@
 
   .table-big-title,
   .table-project-intro {
-    font-family: BallPill, sans-serif;
+    font-family: var(--font-main);
     font-weight: 400;
     color: #111;
     position: absolute;
@@ -720,4 +720,32 @@
       animation: none !important;
     }
   }
+}
+
+/* Table typography */
+
+.table-heading,
+.table-base-name,
+.table-base {
+  font-family: var(--font-content);
+  font-weight: 400;
+  /* text-transform: uppercase; */
+}
+
+.table-heading {
+  font-family: var(--font-main) !important;
+}
+
+/* Animated grey labels */
+
+.table-number,
+.table-reveal,
+.table-cover {
+  font-family: var(--font-interface);
+  font-weight: 400;
+}
+
+.table-base, .table-number {
+  font-family: var(--font-content) !important;
+  letter-spacing: 0.6px;
 }
