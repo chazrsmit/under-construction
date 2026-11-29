@@ -9,8 +9,34 @@ export function TableNavigation({ isDetail, onHome }) {
     const [overlay, setOverlay] = useState(false);
     return <><header className={'table-nav ' + (isDetail ? 'compact' : '')}>
         <button className="table-site-name" onClick={onHome}>Charlotte Smit</button>
+        {isDetail ? (
+            <>
+                <div className="table-about table-detail-dropdown" tabIndex={0} data-link-cursor>
+                    <span className="table-dropdown-heading">Hi!</span>
+                    <div className="table-dropdown-reveal">
+                        <div className="table-dropdown-inner">
+                            <p><span className="table-line-label">I’m a web designer and developer with a background in cultural communications working at the intersection of arts and socially-driven projects.</span></p>
+                            <p><span className="table-line-label">This website is iteration 1.1, constantly shapeshifting as my work evolves.</span></p>
+                        </div>
+                    </div>
+                </div>
+                <div className="table-contact table-detail-dropdown" tabIndex={0} data-link-cursor>
+                    <span className="table-dropdown-heading">Let’s talk!</span>
+                    <div className="table-dropdown-reveal">
+                        <div className="table-dropdown-inner">
+                            <a href="mailto:hello@charlottesmit.com"><span className="table-line-label">email</span></a>
+                            <a href="https://instagram.com/char__smit" target="_blank" rel="noreferrer"><span className="table-line-label">@char__smit</span></a>
+                            <a href="https://github.com/chazrsmit" target="_blank" rel="noreferrer"><span className="table-line-label">github</span></a>
+                        </div>
+                    </div>
+                </div>
+            </>
+        ) : (
+            <>
         <div className="table-about" tabIndex={0} data-link-cursor>Hi, I’m a web designer<br />and developer<span className="table-ellipsis"> (...)</span><div className="table-more"> with a background in cultural communications working at the intersection of arts and socially-driven projects.<p>This website is iteration 1.1, constantly shapeshifting as my work evolves.</p>{!isDetail && <button className="table-experiments" onClick={() => setOverlay(true)}>Some visual experiments.</button>}</div></div>
         <div className="table-contact" tabIndex={0} data-link-cursor><span className="table-contact-heading">Let’s talk!</span><div className="table-more"><a href="mailto:hello@charlottesmit.com">email</a><a href="https://instagram.com/char__smit" target="_blank" rel="noreferrer">@char__smit</a><a href="https://github.com/chazrsmit" target="_blank" rel="noreferrer">github</a></div></div>
+            </>
+        )}
     </header><AnimatePresence>{overlay && <NavigationOverlay section="visual-experiments" onClose={() => setOverlay(false)} />}</AnimatePresence></>;
 }
 export function ProjectIntroduction({ title }) { return <motion.div aria-hidden="true" className="table-project-intro" initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0] }} transition={{ duration: 2.8, times: [0, .25, .55, 1] }}>{title}</motion.div> }

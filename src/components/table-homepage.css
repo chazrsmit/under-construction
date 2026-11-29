@@ -20,7 +20,7 @@
     font-family: var(--font-main);
   }
 
-  .home.table-mode:not(.project-detail-open),
+  .home.table-mode,
   .project-hover-labels {
     --grid-gutter: 16px;
     --grid-index-width: 140px;
@@ -89,7 +89,46 @@
   .table-about { left: var(--column-2); width: var(--about-width); }
   .table-contact { left: var(--column-4); width: max-content; }
 
-  .table-mode.project-detail-open :is(.table-about, .table-contact) { display: none; }
+  /* Details navigation: same grid, independently expanding labels */
+  .table-mode.project-detail-open {
+    --about-width: min(19vw, calc(var(--grid-step) - 12px));
+    --detail-dropdown-duration: .4s;
+  }
+  .table-mode.project-detail-open .table-detail-dropdown {
+    display: block;
+    top: 20px;
+    font-weight: 300;
+  }
+  .table-mode.project-detail-open .table-contact {
+    width: max-content;
+    max-width: calc(var(--grid-step) - 12px);
+  }
+  .table-dropdown-heading { display: inline-block; }
+  .table-dropdown-reveal {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition: grid-template-rows var(--detail-dropdown-duration) ease,
+                visibility 0s var(--detail-dropdown-duration);
+  }
+  .table-dropdown-inner { min-height: 0; overflow: hidden; }
+  .table-detail-dropdown:is(:hover, :focus-within) .table-dropdown-reveal {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+  .table-detail-dropdown:is(:hover, :focus-within) .table-dropdown-heading,
+  .table-line-label {
+    background: var(--table-label);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  .table-dropdown-inner p { margin: 0 0 8px; }
+  .table-dropdown-inner p:last-child { margin-bottom: 0; }
+  .table-detail-dropdown .table-dropdown-inner a:hover { background: transparent; }
+  @media (prefers-reduced-motion: reduce) {
+    .table-dropdown-reveal { transition: none; }
+  }
   .table-contact a {
     display: block;
     color: inherit;

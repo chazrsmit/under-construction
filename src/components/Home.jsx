@@ -471,7 +471,7 @@ export default function Home() {
       -------------------------------- */}
 
       {tableMode && !isDetail && <TableHomepage projects={projectsData} hovered={hoveredIndex} setHovered={setHoveredIndex} onClick={handleProjectClick} intro={!introPlayed} onIntroEnd={() => setIntroPlayed(true)} />}
-      {tableMode && isDetail && phase === "idle" && <ProjectIntroduction key={activeProject} title={projectsData.find(p => p.id === activeProject)?.title} />}
+      {/* {tableMode && isDetail && phase === "idle" && <ProjectIntroduction key={activeProject} title={projectsData.find(p => p.id === activeProject)?.title} />} */}
       {!tableMode && !isMobile && !isDetail && (
         <DesktopComposition
           showContent={
