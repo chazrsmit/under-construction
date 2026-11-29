@@ -60,7 +60,6 @@
   }
 
   .table-nav > * { pointer-events: auto; }
-
   .table-nav button,
   .table-controls button {
     border: 0;
@@ -79,7 +78,6 @@
   }
 
   .table-mode:not(.project-detail-open) .table-nav { top: 14px; }
-
   .table-about,
   .table-contact {
     position: fixed;
@@ -90,8 +88,8 @@
 
   .table-about { left: var(--column-2); width: var(--about-width); }
   .table-contact { left: var(--column-4); width: max-content; }
-  .table-mode.project-detail-open :is(.table-about, .table-contact) { display: none; }
 
+  .table-mode.project-detail-open :is(.table-about, .table-contact) { display: none; }
   .table-contact a {
     display: block;
     color: inherit;
@@ -104,8 +102,8 @@
 
   .table-contact a:hover { background: var(--table-label); }
   .table-more p { margin: 20px 0 0; }
-  .table-ellipsis { display: none; }
 
+  .table-ellipsis { display: none; }
   .table-nav .table-experiments {
     position: relative;
     display: block;
@@ -126,7 +124,6 @@
   }
 
   .table-experiments:is(:hover, :focus-visible)::before { transform: scaleX(1); }
-
   .table-mode:not(.project-detail-open) .project-index {
     top: 10px;
     left: var(--column-5);
@@ -143,7 +140,7 @@
   }
 
   /* 3. Homepage and rectangle layers */
-  .table-home {
+    .table-home {
     position: absolute;
     inset: 0;
     pointer-events: none;
@@ -218,10 +215,13 @@
     appearance: none;
     font-size: var(--cell-font-size);
     font-weight: 400;
-    z-index: 5;
+    z-index: auto;
   }
 
-  .table-project-row.active { z-index: 7; }
+  /* Only the labels rise; the row border stays below the veil. */
+  .table-project-row.active :is(.table-number, .table-cover) {
+    z-index: 7;
+  }
 
   .table-cell {
     position: relative;
@@ -234,7 +234,6 @@
   }
 
   .table-name { padding-left: 43px; }
-
   .table-base-name,
   .table-base {
     display: block;
@@ -247,7 +246,6 @@
   }
 
   .table-project-row.active :is(.table-base, .table-base-name) { opacity: 0; }
-
   /* 5. Hover labels: same background and padding; only active row rises */
   .table-number,
   .table-cover {
@@ -333,8 +331,8 @@
 
   .table-intro-playing .table-controls { animation: table-fade .7s 1.6s both; }
   .table-mode:has(.table-intro-playing) .table-nav { animation: table-fade .7s both; }
-  .table-mode:has(.table-intro-playing) .table-experiments { animation: table-fade .7s 1.9s both; }
 
+  .table-mode:has(.table-intro-playing) .table-experiments { animation: table-fade .7s 1.9s both; }
   @keyframes table-fade {
     from { opacity: 0; }
     to { opacity: 1; }
@@ -373,3 +371,4 @@
     .table-project-intro { display: none; }
   }
 }
+
