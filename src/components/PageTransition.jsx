@@ -3,7 +3,27 @@ import { createPortal } from "react-dom";
 import { motion } from "framer-motion";
 import "./page-transition.css";
 
+// --------------------------------
+// ANIMATION SETTINGS
+// --------------------------------
+
 const transitionEase = [0.76, 0, 0.24, 1];
+
+const verticalDuration = 0.65;
+const horizontalDuration = 0.45;
+const revealDuration = 0.7;
+
+const coverDuration = verticalDuration + horizontalDuration;
+const expansionPoint = verticalDuration / coverDuration;
+
+// Same dimensions as the homepage rectangle
+const rectangleLeft = "calc(16px + (100% - 32px) * .203)";
+const rectangleRight = "21%";
+const rectangleColor = "#ebebeb";
+
+// --------------------------------
+// NAVIGATION LOGIC
+// --------------------------------
 
 export function usePageTransition(navigate, isMobile) {
   const [phase, setPhase] = useState("idle");
@@ -51,6 +71,10 @@ export function usePageTransition(navigate, isMobile) {
   };
 }
 
+// --------------------------------
+// TRANSITION COMPONENT
+// --------------------------------
+
 export default function PageTransition({
   phase,
   onCovered,
@@ -58,22 +82,65 @@ export default function PageTransition({
 }) {
   if (phase === "idle") return null;
 
+  const isCovering = phase === "cover";
+
   return createPortal(
     <motion.div
       className="page-transition"
-      style={{ background: "#ebebeb" }}
       aria-hidden="true"
-      initial={{ y: "100%" }}
-      animate={{
-        y: phase === "cover" ? "0%" : "-100%",
-      }}
-      transition={{
-        duration: phase === "cover" ? 0.8 : 0.95,
 
-        delay: phase === "reveal" ? 0.15 : 0,
-
-        ease: transitionEase,
+      style={{
+        position: "fixed",
+        width: "auto",
+        height: "auto",
+        background: rectangleColor,
+        zIndex: 110000,
       }}
+
+      initial={{
+        top: "100%",
+        bottom: "0%",
+        left: rectangleLeft,
+        right: rectangleRight,
+      }}
+
+      animate={
+        isCovering
+          ? {
+              top: ["100%", "0%", "0%"],
+              bottom: "0%",
+              left: [
+                rectangleLeft,
+                rectangleLeft,
+                "0px",
+              ],
+              right: [
+                rectangleRight,
+                rectangleRight,
+                "0%",
+              ],
+            }
+          : {
+              top: "0%",
+              bottom: "100%",
+              left: "0px",
+              right: "0%",
+            }
+      }
+
+      transition={
+        isCovering
+          ? {
+              duration: coverDuration,
+              times: [0, expansionPoint, 1],
+              ease: [transitionEase, transitionEase],
+            }
+          : {
+              duration: revealDuration,
+              ease: transitionEase,
+            }
+      }
+
       onAnimationComplete={() => {
         if (phase === "cover") {
           onCovered();
