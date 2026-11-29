@@ -1,16 +1,16 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useLayoutEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { compositionProjects, compositionSettings as settings } from './compositionData';
 import NavigationOverlay from './NavigationOverlay';
 import ProjectHoverLabels from './ProjectHoverLabels';
 
-const introDuration = 5.8;
+const introDuration = 6.04;
 export function TableNavigation({ isDetail, onHome }) {
     const [overlay, setOverlay] = useState(false);
     return <><header className={'table-nav ' + (isDetail ? 'compact' : '')}>
-        <button onClick={onHome}>Charlotte Smit</button>
+        <button className="table-site-name" onClick={onHome}>Charlotte Smit</button>
         <div className="table-about" tabIndex={0} data-link-cursor>Hi, I’m a web designer<br />and developer<span className="table-ellipsis"> (...)</span><div className="table-more"> with a background in cultural communications working at the intersection of arts and socially-driven projects.<p>This website is iteration 1.1, constantly shapeshifting as my work evolves.</p>{!isDetail && <button className="table-experiments" onClick={() => setOverlay(true)}>Some visual experiments.</button>}</div></div>
-        <div className="table-contact" tabIndex={0} data-link-cursor>Let’s talk!<div className="table-more"><a href="mailto:hello@charlottesmit.com">hello@charlottesmit.com</a><a href="https://instagram.com/char__smit" target="_blank" rel="noreferrer">@char__smit</a><a href="https://github.com/chazrsmit" target="_blank" rel="noreferrer">github</a></div></div>
+        <div className="table-contact" tabIndex={0} data-link-cursor><span className="table-contact-heading">Let’s talk!</span><div className="table-more"><a href="mailto:hello@charlottesmit.com">email</a><a href="https://instagram.com/char__smit" target="_blank" rel="noreferrer">@char__smit</a><a href="https://github.com/chazrsmit" target="_blank" rel="noreferrer">github</a></div></div>
     </header><AnimatePresence>{overlay && <NavigationOverlay section="visual-experiments" onClose={() => setOverlay(false)} />}</AnimatePresence></>;
 }
 export function ProjectIntroduction({ title }) { return <motion.div aria-hidden="true" className="table-project-intro" initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0] }} transition={{ duration: 2.8, times: [0, .25, .55, 1] }}>{title}</motion.div> }
@@ -27,27 +27,87 @@ function Photographs({ hovered, running, started, clearKey }) {
         } frame = requestAnimationFrame(draw); return () => { cancelAnimationFrame(frame); window.removeEventListener('resize', resize) };
     }, [clearKey]); return <canvas className="table-photos" ref={canvas} aria-hidden="true" />;
 }
-// Independent random motion; CSS handles the introductory height animation.
-function MovingRectangle({ hovered, playingIntro }) {
-    const [offset, setOffset] = useState({ x: 0, y: 0 });
-    useEffect(() => {
-        if (!hovered || playingIntro || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setOffset({ x: 0, y: 0 }); return; }
-        const move = () => setOffset({
-            x: 0,
-            y: 0
-        });
-        move(); const timer = setInterval(move, 1600); return () => clearInterval(timer);
-    }, [hovered, playingIntro]);
-    return <motion.div className="table-rectangle" animate={offset} transition={{ duration: 1.6, ease: [.22, 1, .36, 1] }} />;
+// Measure the actual top text widths, including after fonts load.
+function TableRectangles() {
+    const ref = useRef(null);
+
+    useLayoutEffect(() => {
+        const home = ref.current.closest('.table-mode');
+        const title = home.querySelector('.table-site-name');
+        const contact = home.querySelector('.table-contact-heading');
+        const index = home.querySelector('.project-index');
+        if (!title || !contact || !index) return;
+
+        function measure() {
+            const origin = home.getBoundingClientRect().left;
+            ref.current?.style.setProperty('--left-band-width', `${title.getBoundingClientRect().width}px`);
+            ref.current?.style.setProperty('--middle-band-end', `${contact.getBoundingClientRect().right - origin}px`);
+            ref.current?.style.setProperty('--right-band-width', `${index.getBoundingClientRect().width}px`);
+        }
+
+        measure();
+        const observer = new ResizeObserver(measure);
+        [home, title, contact, index].forEach(el => observer.observe(el));
+        return () => observer.disconnect();
+    }, []);
+
+    return (
+        <div className="table-rectangles" ref={ref} aria-hidden="true">
+            <div className="table-rectangle table-rectangle-left" />
+            <div className="table-rectangle table-rectangle-middle" />
+            <div className="table-rectangle table-rectangle-right" />
+        </div>
+    );
 }
 const capitalizeWords = (value = '') => value.replace(/(^|[\s,])([a-z])/g, (_, space, letter) => space + letter.toUpperCase());
 export default function TableHomepage({ projects, hovered, setHovered, onClick, intro, onIntroEnd }) {
     const [playingIntro, setPlayingIntro] = useState(intro); const [running, setRunning] = useState(false); const [started, setStarted] = useState(false); const [clearKey, setClearKey] = useState(0);
     useEffect(() => { if (!playingIntro) return; const timer = setTimeout(() => { setPlayingIntro(false); onIntroEnd() }, introDuration * 1000); return () => clearTimeout(timer) }, [playingIntro]);
     return <div className={'table-home ' + (playingIntro ? 'table-intro-playing' : '') + (started ? ' table-animation-started' : '')}>
-        <MovingRectangle hovered={hovered} playingIntro={playingIntro} /><div className="table-big-title" aria-hidden="true"><span>Charlotte Smit</span></div>
-        <div className="table-projects" role="table" aria-label="Projects"><div className="table-heading table-grid" role="row"><span>PROJECT</span><span>TYPE</span><span>STATUS</span></div>
-            {projects.map((p, i) => { const active = hovered === p.id; const status = p.id === 'litteria' ? 'Completed' : 'Ongoing'; return <button key={p.id} style={{ '--row-index': i }} className={'table-project-row table-grid ' + (active ? 'active' : '')} data-link-cursor onMouseEnter={() => setHovered(p.id)} onMouseLeave={() => setHovered(null)} onFocus={() => setHovered(p.id)} onBlur={() => setHovered(null)} onClick={() => onClick(p)}><span className="table-cell table-name"><span className="table-base-name">{p.title}</span><span className="table-number"><span>{p.number}</span><span className="table-reveal"><span>{p.title}</span></span></span></span><span className="table-cell"><span className="table-base">{capitalizeWords(p.categories || "")}</span><span className="table-cover"><span>{capitalizeWords(Array.isArray(p.technologies) ? p.technologies.join(', ') : (p.technologies || ''))}</span></span></span><span className="table-cell"><span className="table-base">{status}</span><span className="table-cover"><span>{status}</span></span></span></button> })}</div>
+        <TableRectangles />
+        <div className="table-big-title" aria-hidden="true"><span>Charlotte Smit</span></div>
+        <div className="table-projects" role="table" aria-label="Projects">
+            <div className="table-heading table-grid" role="row">
+                <span>PROJECT</span>
+                <span>TYPE</span>
+                <span>STATUS</span>
+            </div>
+            {projects.map((p, i) => {
+                const active = hovered === p.id;
+                const status = p.id === 'litteria' ? 'Completed' : 'Ongoing';
+                const technologies = Array.isArray(p.technologies)
+                    ? p.technologies.join(', ') : (p.technologies || '');
+                return (
+                    <button
+                        key={p.id}
+                        style={{ '--row-index': i }}
+                        className={'table-project-row table-grid ' + (active ? 'active' : '')}
+                        data-link-cursor
+                        onMouseEnter={() => setHovered(p.id)}
+                        onMouseLeave={() => setHovered(null)}
+                        onFocus={() => setHovered(p.id)}
+                        onBlur={() => setHovered(null)}
+                        onClick={() => onClick(p)}
+                    >
+                        <span className="table-cell table-name">
+                            <span className="table-base-name">{p.title}</span>
+                            <span className="table-number">
+                                <span>{p.number}</span>
+                                <span className="table-reveal"><span>{p.title}</span></span>
+                            </span>
+                        </span>
+                        <span className="table-cell">
+                            <span className="table-base">{capitalizeWords(p.categories || '')}</span>
+                            <span className="table-cover"><span>{capitalizeWords(technologies)}</span></span>
+                        </span>
+                        <span className="table-cell">
+                            <span className="table-base">{status}</span>
+                            <span className="table-cover"><span>{status}</span></span>
+                        </span>
+                    </button>
+                );
+            })}
+        </div>
         <Photographs
             hovered={hovered}
             running={running}

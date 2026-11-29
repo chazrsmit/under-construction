@@ -11,11 +11,9 @@ const LABEL_DURATION = 0.4;
 // Coordinates are percentages of viewport width and height.
 // Each entry: [x, y, content type].
 const compositions = {
-  1: [
-    [4.4, 7.6, 'name'], [31.25, 7.6, 'name'], [60, 7.6, 'category'], [86.25, 7.6, 'name'],
-    [4.4, 46.3, 'category'], [31.25, 46.3, 'name'], [60, 46.3, 'name'], [86.25, 46.3, 'category'],
-    [4.4, 89.7, 'name'], [31.25, 89.7, 'category'], [60, 89.7, 'name'], [86.25, 89.7, 'name'],
-  ],
+  1: [7.6, 46.3, 91.5].flatMap(y =>
+    [1, 2, 3, 4, 5].map(column => [`var(--column-${column})`, y, 'name'])
+  ),
   2: [
     [17, 7.2, 'name'], [45.1, 7.2, 'category'], [73.2, 7.2, 'name'],
     [2.35, 23.9, 'name'], [30.5, 23.9, 'name'], [58.6, 23.9, 'category'], [86.7, 23.9, 'name'],
@@ -39,7 +37,7 @@ const name = `${project.number || ''} ${project.title || project.name || ''}`.tr
         <motion.div
           key={index}
           className="project-hover-label"
-          style={{ left: `${x}%`, top: `${y}%` }}
+          style={{ left: typeof x === "number" ? `${x}%` : x, top: `${y}%` }}
           initial={{ gridTemplateColumns: reducedMotion ? '1fr' : '0fr' }}
           animate={{ gridTemplateColumns: '1fr' }}
           transition={{ duration: reducedMotion ? 0 : LABEL_DURATION,
