@@ -95,7 +95,7 @@ export default function TableHomepage({ projects, hovered, setHovered, onClick, 
                         </span>
                         <span className="table-cell">
                             <span className="table-base">{capitalizeWords(p.categories || '')}</span>
-                            <span className="table-cover"><span>{capitalizeWords(technologies)}</span></span>
+                            <span className="table-cover"><span>{capitalizeWords(p.categories)}</span></span>
                         </span>
                         <span className="table-cell">
                             <span className="table-base">{status}</span>

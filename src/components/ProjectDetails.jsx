@@ -221,47 +221,48 @@ function ProjectNavigation({
 
   const total = sortedProjects.length;
 
-  if (total < 2) return null;
+  if (total < 2 || currentIndex === -1) return null;
 
   const previousProject =
-    sortedProjects[
-      (currentIndex - 1 + total) % total
-    ];
+    sortedProjects[(currentIndex - 1 + total) % total];
 
   const nextProject =
-    sortedProjects[
-      (currentIndex + 1) % total
-    ];
+    sortedProjects[(currentIndex + 1) % total];
 
-return (
-  <nav
-    className="detail-project-navigation"
-    aria-label="Project navigation"
-  >
-    <button
-      type="button"
-      aria-label={`Previous project: ${previousProject.title}`}
-      onClick={() =>
-        transitionTo(`/project/${previousProject.id}`)
-      }
+  const formatNumber = (number) =>
+    String(number).padStart(2, "0");
+
+  return (
+    <nav
+      className="detail-project-navigation"
+      aria-label="Project navigation"
     >
-      prev
-    </button>
+      <button
+        type="button"
+        aria-label={`Previous project: ${previousProject.title}`}
+        onClick={() =>
+          transitionTo(`/project/${previousProject.id}`)
+        }
+      >
+        ← {previousProject.title}
+      </button>
 
+      <span className="detail-navigation-index">
+        {formatNumber(currentIndex + 1)}/{formatNumber(total)}
+      </span>
 
-    <button
-      type="button"
-      aria-label={`Next project: ${nextProject.title}`}
-      onClick={() =>
-        transitionTo(`/project/${nextProject.id}`)
-      }
-    >
-      next
-    </button>
-  </nav>
-);
+      <button
+        type="button"
+        aria-label={`Next project: ${nextProject.title}`}
+        onClick={() =>
+          transitionTo(`/project/${nextProject.id}`)
+        }
+      >
+        {nextProject.title} →
+      </button>
+    </nav>
+  );
 }
-
 export default function ProjectDetails() {
   const { id } = useParams();
   const {
@@ -411,9 +412,21 @@ return (
       </div> */}
 
       <ProjectMetadata project={project} />
-      <button className="detail-desktop-close" type="button" onClick={() => transitionTo("/")}>close</button>
-      <h1 className="detail-desktop-title"><span>({project.number})</span><span>{project.title}</span></h1>
-      {project.summary && <p className="detail-desktop-summary">{project.summary}</p>}
+      <div className="detail-title-row">
+  <h1 className="detail-desktop-title">
+    <span>({project.number})</span>
+    <span>{project.title}</span>
+  </h1>
+
+  <button
+    className="detail-desktop-close"
+    type="button"
+    onClick={() => transitionTo("/")}
+  >
+    close
+  </button>
+</div>
+      {/* {project.summary && <p className="detail-desktop-summary">{project.summary}</p>} */}
       {project.link && <a className="detail-preview-link" href={project.link} target="_blank" rel="noreferrer">(preview link)</a>}
 
       {/* DESCRIPTION */}
