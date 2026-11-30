@@ -4,7 +4,7 @@ import { compositionProjects, compositionSettings as settings } from './composit
 import NavigationOverlay from './NavigationOverlay';
 import ProjectHoverLabels from './ProjectHoverLabels';
 
-const introDuration = 6.04;
+const introDuration = 6.4;
 export function TableNavigation({ isDetail, onHome }) {
     const [overlay, setOverlay] = useState(false);
     return <><header className={'table-nav ' + (isDetail ? 'compact' : '')}>
@@ -40,7 +40,7 @@ export function TableNavigation({ isDetail, onHome }) {
     </header><AnimatePresence>{overlay && <NavigationOverlay section="visual-experiments" onClose={() => setOverlay(false)} />}</AnimatePresence></>;
 }
 export function ProjectIntroduction({ title }) { return <motion.div aria-hidden="true" className="table-project-intro" initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0] }} transition={{ duration: 2.8, times: [0, .25, .55, 1] }}>{title}</motion.div> }
-function Photographs({ hovered, running, started, clearKey }) {
+export function Photographs({ hovered, running, started, clearKey }) {
     const canvas = useRef(null); const state = useRef({ hovered, running, started }); state.current = { hovered, running, started };
     useEffect(() => {
         const c = canvas.current, ctx = c.getContext('2d'); let frame, last = 0, items = new Map(), w, h; const images = new Map();
@@ -54,23 +54,24 @@ function Photographs({ hovered, running, started, clearKey }) {
     }, [clearKey]); return <canvas className="table-photos" ref={canvas} aria-hidden="true" />;
 }
 // Measure the actual top text widths, including after fonts load.
-function TableRectangles() {
+function TableRectangles({ onIntroEnd }) {
     const ref = useRef(null);
 
     useLayoutEffect(() => {
         const home = ref.current.closest('.table-mode');
         const title = home.querySelector('.table-site-name');
         const index = home.querySelector('.project-index');
-        if (!title || !index) return;
+        if (!title) return;
 
         function measure() {
             ref.current?.style.setProperty('--left-band-width', `${title.getBoundingClientRect().width}px`);
-            ref.current?.style.setProperty('--right-band-width', `${index.getBoundingClientRect().width}px`);
+            const indexWidth = index?.getBoundingClientRect().width;
+            if (indexWidth > 0) ref.current?.style.setProperty('--right-band-width', `${indexWidth}px`);
         }
 
         measure();
         const observer = new ResizeObserver(measure);
-        [home, title, index].forEach(el => observer.observe(el));
+        [home, title, index].filter(Boolean).forEach(el => observer.observe(el));
         return () => observer.disconnect();
     }, []);
 
@@ -78,7 +79,7 @@ function TableRectangles() {
         <div className="table-rectangles" ref={ref} aria-hidden="true">
             <div className="table-rectangle table-rectangle-left" />
             <div className="table-rectangle table-rectangle-middle" />
-            <div className="table-rectangle table-rectangle-right" />
+            <div className="table-rectangle table-rectangle-right" onAnimationEnd={onIntroEnd} />
         </div>
     );
 }
@@ -87,7 +88,7 @@ export default function TableHomepage({ projects, hovered, setHovered, onClick, 
     const [playingIntro, setPlayingIntro] = useState(intro); const [running, setRunning] = useState(false); const [started, setStarted] = useState(false); const [clearKey, setClearKey] = useState(0);
     useEffect(() => { if (!playingIntro) return; const timer = setTimeout(() => { setPlayingIntro(false); onIntroEnd() }, introDuration * 1000); return () => clearTimeout(timer) }, [playingIntro]);
     return <div className={'table-home ' + (playingIntro ? 'table-intro-playing' : '') + (started ? ' table-animation-started' : '')}>
-        <TableRectangles />
+        <TableRectangles onIntroEnd={() => { if (playingIntro) { setPlayingIntro(false); onIntroEnd(); } }} />
         
         <div className="table-projects" role="table" aria-label="Projects">
             <div className="table-heading table-grid" role="row">

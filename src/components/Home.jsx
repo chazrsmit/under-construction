@@ -1,7 +1,8 @@
+import ResponsivePortfolio from "./ResponsivePortfolio";
 
 import { useState, useEffect, useMemo } from "react";
 
-import TableHomepage, { TableNavigation, ProjectIntroduction } from "./TableHomepage";
+import TableHomepage, { TableNavigation } from "./TableHomepage";
 import "./table-homepage.css";
 import AnimatedTitle from "./AnimatedTitle";
 
@@ -146,7 +147,7 @@ function MobileBlock({
    HOME
 -------------------------------- */
 
-export default function Home() {
+function DesktopHome() {
   const [showContent, setShowContent] =
     useState(false);
 
@@ -471,7 +472,6 @@ export default function Home() {
       -------------------------------- */}
 
       {tableMode && !isDetail && <TableHomepage projects={projectsData} hovered={hoveredIndex} setHovered={setHoveredIndex} onClick={handleProjectClick} intro={!introPlayed} onIntroEnd={() => setIntroPlayed(true)} />}
-      {/* {tableMode && isDetail && phase === "idle" && <ProjectIntroduction key={activeProject} title={projectsData.find(p => p.id === activeProject)?.title} />} */}
       {!tableMode && !isMobile && !isDetail && (
         <DesktopComposition
           showContent={
@@ -854,4 +854,18 @@ export default function Home() {
 />
     </main>
   );
+}
+
+// Portrait tablets and phones use the continuous portfolio.
+export default function Home() {
+  const query = "(max-width: 1023px), (max-width: 1199px) and (orientation: portrait)";
+  const [compact, setCompact] = useState(() => window.matchMedia(query).matches);
+  useEffect(() => {
+    const media = window.matchMedia(query);
+    const update = () => setCompact(media.matches);
+    media.addEventListener("change", update);
+    update();
+    return () => media.removeEventListener("change", update);
+  }, []);
+  return compact ? <ResponsivePortfolio /> : <DesktopHome />;
 }

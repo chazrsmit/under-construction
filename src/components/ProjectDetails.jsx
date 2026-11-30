@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState, useLayoutEffect } from "react";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Navigate, useOutletContext, useParams } from "react-router-dom";
 import { asset } from "./projects";
 import lqip from "./lqip.json";
@@ -81,78 +81,57 @@ function BlurImage({ src, alt, priority }) {
 }
 
 function DesktopMedia({ project }) {
-  const scrollRef = useRef(null);
-
-  const media = project.media || [];
-
-  useEffect(() => {
-    if (scrollRef.current) {
-      scrollRef.current.scrollTop = 0;
-    }
-  }, [project.id]);
-
+  const media = [...(project.media || [])].sort((a, b) => Number(b.type === "video") - Number(a.type === "video"));
+  const [index, setIndex] = useState(0);
+  const reduced = useReducedMotion();
+  const total = media.length;
+  if (!total) return null;
+  const element = media[index % total];
+  const move = (direction) => setIndex(i => (i + direction + total) % total);
+  const format = n => String(n).padStart(2, "0");
   return (
-    <div
-      className="detail-right"
-      ref={scrollRef}
-    >
-      <div className="detail-images">
-        {media.map((element, index) => (
-          <div
-            className={`detail-media-slot ${
-              index === 0
-                ? "detail-media-slot--first"
-                : ""
-            }`}
-            key={`${project.id}-${index}`}
-          >
-            <figure
-              className="detail-media"
-              style={{
-                width: element.width || "100%",
-                marginLeft:
-                  element.right != null
-                    ? "auto"
-                    : element.left || "0",
-
-                marginRight: element.right,
-                marginTop: element.marginTop,
-              }}
-            >
-              {element.type === "video" && (
-                <video
-                  src={asset(element.src)}
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  preload="auto"
-                />
-              )}
-
-              {element.type === "image" && (
-                <img
-                  src={asset(element.src)}
-                  alt={
-                    element.alt ||
-                    `${project.title}, image ${index + 1}`
-                  }
-                  loading="lazy"
-                  decoding="async"
-                />
-              )}
-
-              {element.caption && (
-                <figcaption className="detail-caption">
-                  ({element.caption})
-                </figcaption>
-              )}
-            </figure>
-          </div>
-        ))}
+    <div className="detail-carousel">
+      <div className="detail-carousel-controls">
+        <span aria-live="polite">{format(index + 1)}/{format(total)}</span>
+        <div>
+          <button type="button" aria-label="Previous media" disabled={total < 2} onClick={() => move(-1)}>←</button>
+          <button type="button" aria-label="Next media" disabled={total < 2} onClick={() => move(1)}>→</button>
+        </div>
+      </div>
+      <div className="detail-carousel-stage">
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.figure key={index} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduced ? 0 : .25 }}>
+            {element.type === "video" ? <video src={asset(element.src)} autoPlay muted loop playsInline /> : <img src={asset(element.src)} alt={element.alt || project.title} />}
+            {element.caption && <figcaption>{element.caption}</figcaption>}
+          </motion.figure>
+        </AnimatePresence>
       </div>
     </div>
   );
+}
+
+function DesktopDescription({ sections, link }) {
+  const ref = useRef(null);
+  const [twoColumns, setTwoColumns] = useState(false);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const measure = () => {
+      el.style.columnCount = "1";
+      const overflow = el.scrollHeight > el.clientHeight + 1;
+      el.style.removeProperty("column-count");
+      setTwoColumns(overflow);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    document.fonts?.ready.then(() => { if (ref.current === el) measure(); });
+    return () => observer.disconnect();
+  }, [sections, link]);
+  return <div ref={ref} className={`detail-editorial-description ${twoColumns ? "is-two-columns" : ""}`}>
+    {sections.flatMap(section => section.paragraphs.map((paragraph, i) => <p key={`${section.n}-${i}`}>{paragraph}</p>))}
+    {link && <a className="detail-editorial-preview" href={link} target="_blank" rel="noreferrer">preview link</a>}
+  </div>;
 }
 
 function ProjectMetadata({ project }) {
@@ -386,78 +365,29 @@ export default function ProjectDetails() {
     );
   }
 
-  /* DESKTOP: fixed text on the left, scrolling images on the right */
-/* DESKTOP */
-
-const textSections = sections.filter(
-  (section) => section.paragraphs.length > 0
-);
-
-return (
-  <div
-    className="detail-desktop"
-    key={project.id}
-  >
-    {/* LEFT COLUMN */}
-
-    <div className="detail-left">
-
-      {/* <div className="detail-gradient-column">
-        {[1, 2, 3, 4].map((square) => (
-          <div
-            className={`gradient-square square-${square}`}
-            key={square}
-          />
-        ))}
-      </div> */}
-
-      <ProjectMetadata project={project} />
-      <div className="detail-title-row">
-  <h1 className="detail-desktop-title">
-    <span>({project.number})</span>
-    <span>{project.title}</span>
-  </h1>
-
-  <button
-    className="detail-desktop-close"
-    type="button"
-    onClick={() => transitionTo("/")}
-  >
-    close
-  </button>
-</div>
-      {/* {project.summary && <p className="detail-desktop-summary">{project.summary}</p>} */}
-      {project.link && <a className="detail-preview-link" href={project.link} target="_blank" rel="noreferrer">(preview link)</a>}
-
-      {/* DESCRIPTION */}
-
-      <div className="detail-body">
-        {textSections.map((section, index) => (
-          <section className="detail-description-section" key={section.n}>
-            <div className="detail-text">
-              {section.paragraphs.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
-            </div>
-          </section>
+  const textSections = sections.filter(section => section.paragraphs.length > 0);
+  const technologies = (Array.isArray(project.technologies) ? project.technologies : (project.technologies || "").split(",")).map(t => t.trim()).filter(Boolean);
+  const categories = (project.categories || "").split(",").map(c => c.trim()).filter(Boolean);
+  return (
+    <div className="detail-desktop detail-editorial" key={project.id}>
+      <div className="detail-editorial-copy">
+        <h1 className="detail-editorial-title"><span>({project.number})</span><span>{project.title}</span></h1>
+        <div className="detail-editorial-categories">
+          <span>{project.id === "litteria" ? "Completed" : "Ongoing"}</span>
+          {categories.map(c => <span key={c}>{c}</span>)}
+        </div>
+        <DesktopDescription sections={textSections} link={project.link} />
+      </div>
+      <div className="detail-editorial-technologies">
+        {Array.from({ length: Math.ceil(technologies.length / 3) }, (_, i) => (
+          <div className="detail-tech-column" key={i}>
+            {technologies.slice(i * 3, i * 3 + 3).map((t, j) => <span key={j}>{t}</span>)}
+          </div>
         ))}
       </div>
-
-      {/* PREVIOUS / NEXT */}
-
-      <ProjectNavigation
-        project={project}
-        projects={projects}
-        transitionTo={transitionTo}
-      />
-
+      <DesktopMedia project={project} key={project.id} />
+      <ProjectNavigation project={project} projects={projects} transitionTo={transitionTo} />
+      <button className="detail-editorial-close" type="button" onClick={() => transitionTo("/")}>close</button>
     </div>
-
-    {/* RIGHT COLUMN */}
-
-    <DesktopMedia
-      project={project}
-      key={project.id}
-    />
-  </div>
-);
-
+  );
 }
