@@ -239,3 +239,15 @@
 .rp-main .rp-list-heading { font-size: var(--rp-meta-size); text-transform: uppercase; }
 .rp-main .rp-controls { background: transparent; }
 .rp-main .rp-controls button { background: var(--rp-label); padding: 4px 7px; }
+
+.rp-header {
+  position: sticky;
+  top: 0;
+  background: #f8f8f8;
+
+  /* Extend the background across the entire screen */
+  margin-inline: calc(-1 * var(--rp-gutter));
+  padding-inline: var(--rp-gutter);
+
+  z-index: 90;
+}
