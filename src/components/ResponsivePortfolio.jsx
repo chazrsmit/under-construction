@@ -58,7 +58,6 @@ function ExpandedProject({ project }) {
     <Gallery project={project} />
     <div className="rp-description">
       {paragraphs.map((p,i) => <p key={i}>{p}</p>)}
-      {project.technologies && <p className="rp-technologies">{Array.isArray(project.technologies) ? project.technologies.join(", ") : project.technologies}</p>}
       {project.link && <a className="rp-preview" href={project.link} target="_blank" rel="noreferrer">Preview Link</a>}
     </div>
   </div>;
@@ -69,13 +68,29 @@ export default function ResponsivePortfolio() {
   const navigate = useNavigate();
   const [active, setActive] = useState(() => projects.some(p => p.id === routeId) ? routeId : null);
   const [credits, setCredits] = useState(false);
+  const [french, setFrench] = useState(false);
   const jumpTimer = useRef(null);
   useEffect(() => () => clearTimeout(jumpTimer.current), []);
   const [overlay, setOverlay] = useState(false);
-  const [started, setStarted] = useState(false);
-  const [running, setRunning] = useState(false);
-  const [intro] = useState(() => !introSeen && !routeId);
   const reduced = useReducedMotion();
+  const [intro] = useState(() => !introSeen && !routeId && !reduced);
+  const [started, setStarted] = useState(intro);
+  const [running, setRunning] = useState(intro);
+  const [fading, setFading] = useState(false);
+  const introTimers = useRef([]);
+  function cancelIntro() {
+    introTimers.current.forEach(clearTimeout);
+    introTimers.current = [];
+    setFading(false);
+  }
+  useEffect(() => {
+    if (!intro || reduced) return;
+    introTimers.current = [
+      window.setTimeout(() => { setRunning(false); setFading(true); }, 3000),
+      window.setTimeout(() => { setStarted(false); setFading(false); }, 3650),
+    ];
+    return () => introTimers.current.forEach(clearTimeout);
+  }, [intro, reduced]);
   const scroll = useRef(null);
   const rows = useRef({});
   useEffect(() => { introSeen = true; }, []);
@@ -90,12 +105,14 @@ export default function ResponsivePortfolio() {
     else scroll.current?.lenis?.start();
   }, [overlay]);
   function toggle(id) {
+    cancelIntro();
     clearTimeout(jumpTimer.current);
     setActive(old => old === id ? null : id);
     setRunning(false);
     setStarted(false);
   }
   function jump(id) {
+    cancelIntro();
     setActive(id); setRunning(false); setStarted(false);
     // Wait for the accordion and header to settle before measuring the row.
     clearTimeout(jumpTimer.current);
@@ -107,7 +124,12 @@ export default function ResponsivePortfolio() {
   return <>
     <AnimatedTitle />
     <SmoothScroll ref={scroll} className="rp-scroll">
-      <main className={`rp-main ${intro ? "rp-intro" : ""}`}>
+      <main className="rp-main">
+        {started && !overlay && (
+          <motion.div className="rp-photo-layer" initial={{ opacity: 0 }} animate={{ opacity: fading ? 0 : 1 }} transition={{ duration: reduced ? 0 : .65 }}>
+            <Photographs hovered={null} running={running} started={started} clearKey={0} imageWidth={42} />
+          </motion.div>
+        )}
         <header className="rp-header">
           <button type="button" onClick={() => { clearTimeout(jumpTimer.current); setActive(null); scroll.current?.lenis?.scrollTo(0); }}>Charlotte Smit</button>
           <nav className="rp-index" aria-label="Project index">
@@ -121,18 +143,18 @@ export default function ResponsivePortfolio() {
           <div className="rp-introduction">
             <section>
               <p>Hi, I’m a web designer and developer with a background in cultural communications working at the intersection of arts and socially-driven projects.</p>
-              <p>This website is iteration 1.1, constantly shapeshifting as my work evolves.</p>
-              <button type="button" onClick={() => setOverlay(true)}>Some visual experiments.</button>
+              <p className="rp-indented">This website is iteration 1.1, constantly shapeshifting as my work evolves.</p>
+              <button className="rp-indented" type="button" onClick={() => setOverlay(true)}>Some visual experiments.</button>
             </section>
-            <section>
+            <section className="rp-contact-section">
               <span className="rp-heading">Let’s talk!</span>
               <div className="rp-contact"><a href="mailto:hello@charlottesmit.com">email</a><a href="https://instagram.com/char__smit" target="_blank" rel="noreferrer">@char__smit</a><a href="https://github.com/chazrsmit" target="_blank" rel="noreferrer">github</a></div>
             </section>
           </div>
         </Reveal>
         <div className="rp-controls">
-          <button type="button" onClick={() => { setStarted(true); setRunning(v => !v); }}>{running ? "Stop animation" : "Start animation"}</button>
-          <button type="button" onClick={() => { setStarted(false); setRunning(false); }}>Clear animation</button>
+          <button type="button" onClick={() => { cancelIntro(); setStarted(true); setRunning(v => !v); }}>{running ? "Stop animation" : "Start animation"}</button>
+          <button type="button" onClick={() => { cancelIntro(); setStarted(false); setRunning(false); }}>Clear animation</button>
         </div>
         <section className="rp-projects" aria-label="Projects">
           <div className="rp-list-heading"><div className="rp-title-line"><span>Project</span></div><div className="rp-meta-line"><span>Status</span><span>Type</span></div></div>
@@ -140,19 +162,29 @@ export default function ResponsivePortfolio() {
             {projects.map((p,i) => <article key={p.id} ref={el => { rows.current[p.id] = el; }} className={`rp-project ${active === p.id ? "is-open" : ""}`} style={{ "--row-index": i }}>
               <button className="rp-project-toggle" type="button" aria-expanded={active === p.id} onClick={() => toggle(p.id)}>
                 <span className="rp-title-line"><span className="rp-project-number">({p.number})</span><span className="rp-project-name">{p.title}</span></span>
-                <span className="rp-meta-line"><span>{p.id === "litteria" ? "completed" : "ongoing"}</span><span>{p.categories}</span></span>
+                <span className="rp-meta-line"><span>{p.id === "litteria" ? "Completed" : "Ongoing"}</span><span>{p.categories}</span></span>
+                {active === p.id && p.technologies && (
+                  <span className="rp-technologies-line">
+                    {(Array.isArray(p.technologies) ? p.technologies : p.technologies.split(",")).map((tech, i) => <span key={i}>{tech.trim()}</span>)}
+                  </span>
+                )}
               </button>
               <Reveal open={active === p.id}><ExpandedProject project={p} /></Reveal>
             </article>)}
           </div>
         </section>
         <footer className="rp-footer">
-          <button type="button" aria-expanded={credits} onClick={() => setCredits(v => !v)}>Credits</button>
-          <Reveal open={credits}><span className="rp-credit-label">Credits to be added.</span></Reveal>
+          <div className="rp-footer-credits">
+            <button type="button" aria-expanded={credits} onClick={() => setCredits(v => !v)}>Credits</button>
+            <div className="rp-credit-popover"><Reveal open={credits}><span className="rp-credit-label">Credits to be added.</span></Reveal></div>
+          </div>
+          <div className="rp-languages">
+            <button type="button" onClick={() => setFrench(false)}>English</button><span> / </span><button type="button" aria-expanded={french} onClick={() => setFrench(v => !v)}>French</button>
+            <div className="rp-french-popover"><Reveal open={french}><span className="rp-credit-label">Coming soon!</span></Reveal></div>
+          </div>
         </footer>
       </main>
     </SmoothScroll>
-    {started && !overlay && <div className="rp-photo-layer"><Photographs hovered={null} running={running} started={started} clearKey={0} imageWidth={42} /></div>}
     <AnimatePresence>{overlay && <NavigationOverlay section="visual-experiments" onClose={() => setOverlay(false)} />}</AnimatePresence>
   </>;
 }
