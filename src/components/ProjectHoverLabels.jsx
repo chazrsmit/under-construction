@@ -23,6 +23,9 @@ const compositions = {
   ],
 };
 
+// Increasing x and decreasing y produces a bottom-left to top-right wave.
+const diagonalScore = ([x, y]) => (typeof x === "number" ? x : (Number(x.match(/\d+/)[0]) - 1) * 25) - y;
+
 export default function ProjectHoverLabels({ project }) {
   const reducedMotion = useReducedMotion();
   if (!project || typeof document === 'undefined') return null;
@@ -33,7 +36,7 @@ const name = `${project.number || ''} ${project.title || project.name || ''}`.tr
 
   return createPortal(
     <div key={project.id} className="project-hover-labels" aria-hidden="true">
-      {compositions[LABEL_COMPOSITION].map(([x, y, type], index) => (
+      {[...compositions[LABEL_COMPOSITION]].sort((a, b) => diagonalScore(a) - diagonalScore(b)).map(([x, y, type], index) => (
         <motion.div
           key={index}
           className="project-hover-label"

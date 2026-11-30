@@ -1,0 +1,4 @@
+.portfolio-screensaver { position: fixed; inset: 0; pointer-events: none; z-index: 100010; opacity: 0; transition: opacity .65s ease; }
+.portfolio-screensaver.is-visible { opacity: .7; }
+.portfolio-screensaver span { position: absolute; background: #ebebeb; }
+@media (prefers-reduced-motion: reduce) { .portfolio-screensaver { transition: none; } }

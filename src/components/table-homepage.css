@@ -35,7 +35,8 @@
   .home.desktop-homepage.table-mode:not(.project-detail-open) {
     --table-bg: #f8f8f8;
     --color-background: var(--table-bg);
-    --table-top: 50.5%;
+    --table-top: 48.5%;
+    --hover-label-extra-width: 30px;
     --table-row: 4.65vh;
     --table-height: calc(8 * var(--table-row));
     --table-bottom: calc(100% - var(--table-top) - var(--table-height));
@@ -342,7 +343,7 @@
   .table-controls {
     position: absolute;
     right: 16px;
-    top: calc(var(--table-top) + var(--table-height) + 24px);
+    top: calc(var(--table-top) + var(--table-height) + 12px);
     display: flex;
     flex-direction: column;
     align-items: flex-end;
@@ -430,4 +431,24 @@
     padding-inline: 0;
     justify-content: flex-start;
   }
+}
+
+@media (min-width: 768px) {
+  .table-project-row.active .table-cover > span { padding-right: calc(var(--label-padding-x) + var(--hover-label-extra-width)); }
+  .table-project-row.active .table-reveal > span { padding-right: var(--hover-label-extra-width); }
+  .table-reveal > span { transition: padding .4s ease; }
+  .table-footer { position: absolute; bottom: 14px; left: var(--grid-gutter); right: var(--grid-gutter); display: flex; justify-content: space-between; align-items: flex-end; z-index: 100; font-size: var(--nav-font-size); pointer-events: none; }
+  .table-credits { position: relative; pointer-events: auto; width: max-content; }
+  .table-credits .table-dropdown-reveal { --detail-dropdown-duration: .4s; position: absolute; bottom: 100%; left: 0; width: max-content; }
+  .table-credits:is(:hover, :focus-within) .table-dropdown-reveal { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
+  .table-credits:is(:hover, :focus-within) .table-dropdown-heading { background: var(--table-label); }
+  .table-intro-playing .table-footer { animation: table-fade .7s 1.6s both; }
+  /* Plain controls share the contact-link hover; filled controls darken. */
+  .table-mode :is(.table-site-name, .table-contact a, .table-experiments, .table-controls button, .detail-carousel-controls button) { transition: background-color .3s ease; }
+  .table-mode :is(.table-site-name, .table-contact a, .table-experiments, .table-controls button, .detail-carousel-controls button:not(:disabled)):is(:hover, :focus-visible) { background-color: var(--table-label); }
+  .table-mode .table-experiments::before { content: none; }
+  .table-mode .table-detail-dropdown .table-dropdown-inner a:is(:hover, :focus-visible) .table-line-label,
+  .table-mode :is(.detail-editorial-preview, .detail-editorial-close, .detail-project-navigation button):is(:hover, :focus-visible) { background-color: #d3d3d3; opacity: 1; }
+  .table-mode :is(.detail-editorial-preview, .detail-editorial-close, .detail-project-navigation button, .table-line-label) { transition: background-color .3s ease; }
+  .navigation-overlay.is-visual-experiments .navigation-overlay-close button:is(:hover, :focus-visible) { background: #dedede; }
 }

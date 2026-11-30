@@ -5,7 +5,7 @@
   pointer-events: none;
   overflow: hidden;
 }
-.cursor-trail img {
+.cursor-trail span {
   position: absolute;
   object-fit: cover;
   transform: translate(-50%, -50%);

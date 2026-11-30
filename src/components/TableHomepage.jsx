@@ -7,8 +7,19 @@ import ProjectHoverLabels from './ProjectHoverLabels';
 const introDuration = 6.4;
 export function TableNavigation({ isDetail, onHome }) {
     const [overlay, setOverlay] = useState(false);
+    const titleRef = useRef(null);
+    useLayoutEffect(() => {
+        const title = titleRef.current;
+        const home = title?.closest(".table-mode");
+        if (!home) return;
+        const measure = () => home.style.setProperty("--site-name-width", `${title.getBoundingClientRect().width}px`);
+        measure();
+        const observer = new ResizeObserver(measure);
+        observer.observe(title);
+        return () => observer.disconnect();
+    }, []);
     return <><header className={'table-nav ' + (isDetail ? 'compact' : '')}>
-        <button className="table-site-name" onClick={onHome}>Charlotte Smit</button>
+        <button ref={titleRef} className="table-site-name" onClick={onHome}>Charlotte Smit</button>
         {isDetail ? (
             <>
                 <div className="table-about table-detail-dropdown" tabIndex={0} data-link-cursor>
@@ -88,6 +99,15 @@ export default function TableHomepage({ projects, hovered, setHovered, onClick, 
     const [playingIntro, setPlayingIntro] = useState(intro); const [running, setRunning] = useState(false); const [started, setStarted] = useState(false); const [clearKey, setClearKey] = useState(0);
     useEffect(() => { if (!playingIntro) return; const timer = setTimeout(() => { setPlayingIntro(false); onIntroEnd() }, introDuration * 1000); return () => clearTimeout(timer) }, [playingIntro]);
     return <div className={'table-home ' + (playingIntro ? 'table-intro-playing' : '') + (started ? ' table-animation-started' : '')}>
+        <footer className="table-footer">
+            <div className="table-credits" tabIndex={0} data-link-cursor>
+                <div className="table-dropdown-reveal"><div className="table-dropdown-inner">
+                    <span className="table-line-label">Credits to be added.</span>
+                </div></div>
+                <span className="table-dropdown-heading">Credits</span>
+            </div>
+            <span className="table-languages">English / French</span>
+        </footer>
         <TableRectangles onIntroEnd={() => { if (playingIntro) { setPlayingIntro(false); onIntroEnd(); } }} />
         
         <div className="table-projects" role="table" aria-label="Projects">

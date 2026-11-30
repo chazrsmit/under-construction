@@ -126,3 +126,11 @@
   .project-index-item:is(:hover, :focus-visible, .is-active) .project-index-image img { opacity: 0; }
 }
 .table-mode .project-index-label { background: #dedede; }
+
+@media (min-width: 768px) {
+  .table-mode .project-index { --index-square-size: 15px; }
+  .table-mode .project-index-image { width: var(--index-square-size); height: var(--index-square-size); }
+  .table-mode .project-index-label { width: var(--index-square-size); left: 50%; transform: translateX(-50%); }
+  .table-mode .project-index-item { justify-content: center !important; }
+  .table-mode .project-index-label-text { line-height: var(--index-square-size); }
+}

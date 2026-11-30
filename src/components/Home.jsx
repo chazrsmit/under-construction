@@ -25,6 +25,7 @@ import { getProjects } from "./projects.js";
 import DesktopComposition from "./DesktopComposition";
 import CustomCursor from "./CustomCursor";
 import CursorTrail from "./CursorTrail";
+import RectangleScreensaver from "./RectangleScreensaver";
 
 
 import {
@@ -334,6 +335,7 @@ function DesktopHome() {
       {/* GLOBAL CUSTOM CURSOR */}
 
       <CustomCursor />
+      {tableMode && <RectangleScreensaver enabled={showContent && introPlayed && phase === "idle"} routeKey={activeProject || "home"} />}
       {!isMobile && <CursorTrail enabled={showContent && phase === "idle"} />}
 
       {/* Animated HTML title */}

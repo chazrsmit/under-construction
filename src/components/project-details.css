@@ -497,13 +497,13 @@
 }
   .detail-editorial-title {
     display: grid;
-    grid-template-columns: 26% 1fr;
+    grid-template-columns: var(--site-name-width, 133px) 1fr;
     font-size: var(--detail-title-size);
     font-weight: 300;
     margin: 0 0 5px;
   }
   .detail-editorial-categories {
-    margin-left: 26%;
+    margin-left: var(--site-name-width, 133px);
     display: flex;
     flex-wrap: wrap;
     align-self: flex-start;
@@ -623,4 +623,8 @@
   .detail-editorial .detail-project-navigation button { justify-self: start; }
   .detail-editorial .detail-project-navigation button:last-child { justify-self: end; }
   .detail-editorial-close { position: absolute; right: 19px; bottom: var(--detail-nav-bottom); }
+}
+
+@media (min-width: 768px) {
+  .detail-carousel-controls button { font-size: 22px; line-height: 1; min-width: 32px; min-height: 30px; padding: 3px 6px; }
 }
