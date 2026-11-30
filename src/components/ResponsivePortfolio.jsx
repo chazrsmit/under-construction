@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useMatch, useNavigate } from "react-router-dom";
 import { getProjects, asset } from "./projects";
@@ -13,6 +13,8 @@ const projects = getProjects(true);
 const colors = ["#6A7066", "#683C69", "#C9BA9C", "#ACACD2", "#CACFCB", "#AA90DD", "#B3ABC2"];
 const ease = [0.22, 1, 0.36, 1];
 let introSeen = false;
+const introSettings = { stagger: .15, revealDuration: .6, photographDuration: 3000, photographFade: 650 };
+const entranceDuration = ((8 + projects.length) * introSettings.stagger + introSettings.revealDuration) * 1000;
 
 function Reveal({ open, children, id, onExitComplete }) {
   const reduced = useReducedMotion();
@@ -75,24 +77,41 @@ export default function ResponsivePortfolio() {
   useEffect(() => () => clearTimeout(jumpTimer.current), []);
   const [overlay, setOverlay] = useState(false);
   const reduced = useReducedMotion();
-  const [intro] = useState(() => !introSeen && !routeId && !reduced);
-  const [started, setStarted] = useState(intro);
-  const [running, setRunning] = useState(intro);
+  const [intro, setIntro] = useState(() => !introSeen && !routeId && !reduced);
+  const [started, setStarted] = useState(false);
+  const [running, setRunning] = useState(false);
   const [fading, setFading] = useState(false);
   const introTimers = useRef([]);
   function cancelIntro() {
     introTimers.current.forEach(clearTimeout);
     introTimers.current = [];
     setFading(false);
+    setIntro(false);
   }
   useEffect(() => {
     if (!intro || reduced) return;
     introTimers.current = [
-      window.setTimeout(() => { setRunning(false); setFading(true); }, 3000),
-      window.setTimeout(() => { setStarted(false); setFading(false); }, 3650),
+      window.setTimeout(() => { setStarted(true); setRunning(true); }, entranceDuration),
+      window.setTimeout(() => { setRunning(false); setFading(true); }, entranceDuration + introSettings.photographDuration),
+      window.setTimeout(() => { setStarted(false); setFading(false); setIntro(false); }, entranceDuration + introSettings.photographDuration + introSettings.photographFade),
     ];
     return () => introTimers.current.forEach(clearTimeout);
   }, [intro, reduced]);
+  const controlsSlot = useRef(null);
+  const controls = useRef(null);
+  const [fixedControls, setFixedControls] = useState(null);
+  useLayoutEffect(() => {
+    if (!started || overlay) { setFixedControls(null); return; }
+    const slot = controlsSlot.current;
+    if (!slot || !controls.current) return;
+    const rect = slot.getBoundingClientRect();
+    const height = controls.current.getBoundingClientRect().height;
+    const top = Math.max(0, Math.min(rect.top, window.innerHeight - height));
+    setFixedControls({ top, height });
+    const resize = () => setFixedControls(old => old && ({ ...old, top: Math.max(0, Math.min(old.top, window.innerHeight - old.height)) }));
+    window.addEventListener("resize", resize);
+    return () => window.removeEventListener("resize", resize);
+  }, [started, overlay]);
   const scroll = useRef(null);
   const rows = useRef({});
   const header = useRef(null);
@@ -106,7 +125,7 @@ export default function ResponsivePortfolio() {
     if (!el || !row || !viewport) return;
     const measure = () => {
       const currentExtra = parseFloat(el.style.getPropertyValue("--rp-extra-space")) || 0;
-      const target = row.getBoundingClientRect().top - viewport.getBoundingClientRect().top + viewport.scrollTop - (header.current?.offsetHeight || 38) - 12;
+      const target = row.getBoundingClientRect().top - viewport.getBoundingClientRect().top + viewport.scrollTop - (header.current?.offsetHeight || 38);
       const naturalHeight = el.getBoundingClientRect().height - currentExtra;
       setExtraSpace(Math.max(0, Math.ceil(target + viewport.clientHeight - naturalHeight)));
     };
@@ -191,7 +210,7 @@ function scrollToProject(id) {
   return <>
     <AnimatedTitle />
     <SmoothScroll ref={scroll} className="rp-scroll">
-      <main ref={main} style={{ "--rp-extra-space": `${extraSpace}px` }} className={`rp-main${started && !overlay ? " is-animation-started" : ""}${closing ? " is-closing-project" : ""}`}>
+      <main ref={main} style={{ "--rp-extra-space": `${extraSpace}px` }} className={`rp-main${intro ? " rp-content-intro" : ""}${started && !overlay ? " is-animation-started" : ""}${closing ? " is-closing-project" : ""}`}>
         {started && !overlay && (
           <motion.div className="rp-photo-layer" initial={{ opacity: 0 }} animate={{ opacity: fading ? 0 : 1 }} transition={{ duration: reduced ? 0 : .65 }}>
             <Photographs hovered={null} running={running} started={started} clearKey={0} imageWidth={42} />
@@ -217,9 +236,11 @@ function scrollToProject(id) {
               <div className="rp-contact"><a href="mailto:hello@charlottesmit.com">email</a><a href="https://instagram.com/char__smit" target="_blank" rel="noreferrer">@char__smit</a><a href="https://github.com/chazrsmit" target="_blank" rel="noreferrer">github</a></div>
             </section>
           </div>
-        <div className="rp-controls">
+        <div ref={controlsSlot} className="rp-controls-slot" style={fixedControls ? { minHeight: fixedControls.height } : undefined}>
+        <div ref={controls} className={`rp-controls${fixedControls ? " is-fixed" : ""}`} style={fixedControls ? { top: fixedControls.top } : undefined}>
           <button type="button" onClick={() => { cancelIntro(); setStarted(true); setRunning(v => !v); }}>{running ? "Stop animation" : "Start animation"}</button>
           <button type="button" onClick={() => { cancelIntro(); setStarted(false); setRunning(false); }}>Clear animation</button>
+        </div>
         </div>
         <section className="rp-projects" aria-label="Projects">
           <div className="rp-list-heading"><div className="rp-title-line"><span>PROJECT</span></div><div className="rp-meta-line"><span>STATUS</span><span>LABEL</span></div></div>
@@ -238,7 +259,7 @@ function scrollToProject(id) {
             </article>)}
           </div>
         </section>
-        <footer className="rp-footer">
+        <footer className="rp-footer" style={{ "--rp-intro-order": 8 + projects.length }}>
           <div className="rp-footer-credits">
             <button type="button" aria-expanded={credits} onClick={() => setCredits(v => !v)}>Credits</button>
             <div className="rp-credit-popover"><Reveal open={credits}><span className="rp-credit-label">Credits to be added.</span></Reveal></div>

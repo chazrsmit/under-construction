@@ -251,3 +251,37 @@
 
   z-index: 90;
 }
+
+/* Staggered mobile entrance; no layout movement or sticky-header transform. */
+.rp-content-intro .rp-header > button,
+.rp-content-intro .rp-header > nav,
+.rp-content-intro .rp-introduction > section > *,
+.rp-content-intro .rp-controls-slot,
+.rp-content-intro .rp-list-heading,
+.rp-content-intro .rp-project,
+.rp-content-intro .rp-footer {
+  animation: rp-content-reveal .6s cubic-bezier(.22,1,.36,1) both;
+  animation-delay: calc(var(--rp-intro-order, 0) * .15s);
+}
+.rp-content-intro .rp-introduction > section:first-child > :nth-child(1) { --rp-intro-order: 1; }
+.rp-content-intro .rp-introduction > section:first-child > :nth-child(2) { --rp-intro-order: 2; }
+.rp-content-intro .rp-introduction > section:first-child > :nth-child(3) { --rp-intro-order: 3; }
+.rp-content-intro .rp-contact-section > :nth-child(1) { --rp-intro-order: 4; }
+.rp-content-intro .rp-contact-section > :nth-child(2) { --rp-intro-order: 5; }
+.rp-content-intro .rp-controls-slot { --rp-intro-order: 6; }
+.rp-content-intro .rp-list-heading { --rp-intro-order: 7; }
+.rp-content-intro .rp-project { --rp-intro-order: calc(8 + var(--row-index)); }
+@keyframes rp-content-reveal { from { opacity: 0; } to { opacity: 1; } }
+/* Release the entrance stacking context after the controls reveal. */
+.rp-content-intro .rp-controls-slot { animation-fill-mode: backwards; }
+.rp-controls-slot { margin: var(--rp-controls-spacing) 0; }
+.rp-main .rp-controls { margin: 0; }
+.rp-main.is-animation-started .rp-controls.is-fixed {
+  position: fixed;
+  left: var(--rp-gutter);
+  right: var(--rp-gutter);
+  z-index: 100;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rp-content-intro * { animation: none !important; }
+}
