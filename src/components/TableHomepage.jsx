@@ -51,18 +51,18 @@ export function TableNavigation({ isDetail, onHome }) {
     </header><AnimatePresence>{overlay && <NavigationOverlay section="visual-experiments" onClose={() => setOverlay(false)} />}</AnimatePresence></>;
 }
 export function ProjectIntroduction({ title }) { return <motion.div aria-hidden="true" className="table-project-intro" initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0] }} transition={{ duration: 2.8, times: [0, .25, .55, 1] }}>{title}</motion.div> }
-export function Photographs({ hovered, running, started, clearKey }) {
+export function Photographs({ hovered, running, started, clearKey, imageWidth = settings.imageWidth }) {
     const canvas = useRef(null); const state = useRef({ hovered, running, started }); state.current = { hovered, running, started };
     useEffect(() => {
         const c = canvas.current, ctx = c.getContext('2d'); let frame, last = 0, items = new Map(), w, h; const images = new Map();
         for (const p of compositionProjects) { const img = new Image(); img.src = `${import.meta.env.BASE_URL}images/${p.image}`; images.set(p.id, img) }
         function resize() { w = c.clientWidth; h = c.clientHeight; c.width = w; c.height = h; items.clear() }; resize(); window.addEventListener('resize', resize);
         function draw(t) {
-            const dt = Math.min((t - last) / 1000, .05); last = t; ctx.clearRect(0, 0, w, h); const { hovered, running, started } = state.current; const iw = w * settings.imageWidth / 100, ih = iw / settings.imageAspectRatio; const mx = Math.max(0, w - iw), my = Math.max(0, h - ih);
+            const dt = Math.min((t - last) / 1000, .05); last = t; ctx.clearRect(0, 0, w, h); const { hovered, running, started } = state.current; const iw = w * imageWidth / 100, ih = iw / settings.imageAspectRatio; const mx = Math.max(0, w - iw), my = Math.max(0, h - ih);
             for (const p of compositionProjects) { const wanted = started || hovered === p.id; const moving = started ? (running && hovered !== p.id) : hovered === p.id; let a = items.get(p.id); if (wanted && !a) { a = { x: Math.random() * mx, y: Math.random() * my, d: Math.random() * Math.PI * 2, target: 0, elapsed: 0, alpha: 0, stamps: [] }; a.target = a.d; items.set(p.id, a) } if (!a) continue; if (!wanted) { items.delete(p.id); continue } a.alpha = Math.max(0, Math.min(1, a.alpha + dt * (wanted ? 5 : -2.5))); if (!wanted && a.alpha === 0) { items.delete(p.id); continue } if (moving) { a.elapsed += dt * 1000; if (a.elapsed >= settings.directionChangeInterval) { a.target += (Math.random() - .5) * Math.PI * 1.5; a.elapsed = 0 } a.d += Math.atan2(Math.sin(a.target - a.d), Math.cos(a.target - a.d)) * (1 - Math.exp(-settings.directionSmoothness * dt)); a.x += Math.cos(a.d) * settings.movementSpeed * dt; a.y += Math.sin(a.d) * settings.movementSpeed * dt; if (a.x < 0 || a.x > mx) { a.d = Math.PI - a.d; a.target = a.d } if (a.y < 0 || a.y > my) { a.d = -a.d; a.target = a.d } a.x = Math.max(0, Math.min(mx, a.x)); a.y = Math.max(0, Math.min(my, a.y)); const prev = a.stamps.at(-1); if (!prev || Math.hypot(a.x - prev.x, a.y - prev.y) >= settings.trailSpacing) a.stamps.push({ x: a.x, y: a.y }); if (a.stamps.length > 500) a.stamps.shift() } }
             const order = [...items.entries()].sort(([id], [other]) => Number(id === hovered) - Number(other === hovered)); for (const [id, a] of order) { const img = images.get(id); if (!img.complete || !img.naturalWidth) continue; ctx.globalAlpha = a.alpha; for (const pos of [...a.stamps, a]) ctx.drawImage(img, pos.x, pos.y, iw, ih) } ctx.globalAlpha = 1; frame = requestAnimationFrame(draw)
         } frame = requestAnimationFrame(draw); return () => { cancelAnimationFrame(frame); window.removeEventListener('resize', resize) };
-    }, [clearKey]); return <canvas className="table-photos" ref={canvas} aria-hidden="true" />;
+    }, [clearKey, imageWidth]); return <canvas className="table-photos" ref={canvas} aria-hidden="true" />;
 }
 // Measure the actual top text widths, including after fonts load.
 function TableRectangles({ onIntroEnd }) {

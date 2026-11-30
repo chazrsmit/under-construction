@@ -17,14 +17,14 @@ let introSeen = false;
 function Reveal({ open, children, id }) {
   const reduced = useReducedMotion();
   return <AnimatePresence initial={false}>
-    {open && <motion.div id={id} className="rp-reveal" initial={{ height: 0 }} animate={{ height: "auto" }} exit={{ height: 0 }} transition={{ duration: reduced ? 0 : .55, ease }}>
+    {open && <motion.div id={id} className="rp-reveal" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ height: { duration: reduced ? 0 : .7, ease: [0.4, 0, 0.2, 1] }, opacity: { duration: reduced ? 0 : .3 } }}>
       <div className="rp-reveal-inner">{children}</div>
     </motion.div>}
   </AnimatePresence>;
 }
 
 function Gallery({ project }) {
-  const media = project.media?.length ? project.media : [1,2,3,4,5].map(n => ({ type: "image", src: project[`show${n}`], caption: project[`caption${n}`] })).filter(m => m.src && !m.src.endsWith("/"));
+  const media = (project.media?.length ? project.media : [1,2,3,4,5].map(n => ({ type: "image", src: project[`show${n}`], caption: project[`caption${n}`] })).filter(m => m.src && !m.src.endsWith("/"))).filter(m => m.type !== "video");
   const [index, setIndex] = useState(0);
   const track = useRef(null);
   const reduced = useReducedMotion();
@@ -40,7 +40,7 @@ function Gallery({ project }) {
       setIndex(Math.max(0, Math.min(media.length - 1, Math.round(el.scrollLeft / (el.clientWidth || 1)))));
     }}>
       {media.map((m,i) => <figure key={`${m.src}-${i}`} className="rp-slide">
-        {m.type === "video" ? <video src={asset(m.src)} muted loop playsInline controls preload="metadata" /> : <img src={asset(m.src)} alt={m.alt || `${project.title}, image ${i+1}`} loading="lazy" decoding="async" />}
+        {<img src={asset(m.src)} alt={m.alt || `${project.title}, image ${i+1}`} loading="lazy" decoding="async" />}
         {m.caption && <figcaption>{m.caption}</figcaption>}
       </figure>)}
     </div>
@@ -59,7 +59,7 @@ function ExpandedProject({ project }) {
     <div className="rp-description">
       {paragraphs.map((p,i) => <p key={i}>{p}</p>)}
       {project.technologies && <p className="rp-technologies">{Array.isArray(project.technologies) ? project.technologies.join(", ") : project.technologies}</p>}
-      {project.link && <a href={project.link} target="_blank" rel="noreferrer">(preview link)</a>}
+      {project.link && <a className="rp-preview" href={project.link} target="_blank" rel="noreferrer">Preview Link</a>}
     </div>
   </div>;
 }
@@ -68,8 +68,9 @@ export default function ResponsivePortfolio() {
   const routeId = useMatch("/project/:id")?.params.id;
   const navigate = useNavigate();
   const [active, setActive] = useState(() => projects.some(p => p.id === routeId) ? routeId : null);
-  const [about, setAbout] = useState(false);
-  const [contact, setContact] = useState(false);
+  const [credits, setCredits] = useState(false);
+  const jumpTimer = useRef(null);
+  useEffect(() => () => clearTimeout(jumpTimer.current), []);
   const [overlay, setOverlay] = useState(false);
   const [started, setStarted] = useState(false);
   const [running, setRunning] = useState(false);
@@ -89,69 +90,69 @@ export default function ResponsivePortfolio() {
     else scroll.current?.lenis?.start();
   }, [overlay]);
   function toggle(id) {
+    clearTimeout(jumpTimer.current);
     setActive(old => old === id ? null : id);
-    setAbout(false);
-    setContact(false);
     setRunning(false);
     setStarted(false);
   }
   function jump(id) {
-    setActive(id); setAbout(false); setContact(false); setRunning(false); setStarted(false);
+    setActive(id); setRunning(false); setStarted(false);
     // Wait for the accordion and header to settle before measuring the row.
-    window.setTimeout(() => {
+    clearTimeout(jumpTimer.current);
+    jumpTimer.current = window.setTimeout(() => {
       const row = rows.current[id];
-      if (row) scroll.current?.lenis?.scrollTo(row, { offset: -12, immediate: !!reduced });
-    }, reduced ? 0 : 570);
+      if (row) scroll.current?.lenis?.scrollTo(row, { offset: -(document.querySelector(".rp-header")?.offsetHeight || 44) - 12, immediate: !!reduced });
+    }, reduced ? 0 : 740);
   }
   return <>
     <AnimatedTitle />
     <SmoothScroll ref={scroll} className="rp-scroll">
       <main className={`rp-main ${intro ? "rp-intro" : ""}`}>
         <header className="rp-header">
-          <button type="button" onClick={() => { setActive(null); scroll.current?.lenis?.scrollTo(0); }}>Charlotte Smit</button>
+          <button type="button" onClick={() => { clearTimeout(jumpTimer.current); setActive(null); scroll.current?.lenis?.scrollTo(0); }}>Charlotte Smit</button>
           <nav className="rp-index" aria-label="Project index">
-            {[...projects].reverse().map((p,i) => <button key={p.id} type="button" aria-label={p.title} aria-pressed={active === p.id} onClick={() => jump(p.id)} style={{ background: colors[i] }}>
-              {active !== p.id && <img alt="" src={asset(`images/${compositionProjects.find(c => c.id === p.id)?.indexImage}`)} />}
+            {[...projects].reverse().map((p,i) => <button key={p.id} type="button" aria-label={p.title} aria-pressed={active === p.id} onClick={() => jump(p.id)} className={active === p.id ? "is-active" : ""} style={{ "--rp-index-color": colors[i] }}>
+              <span className="rp-index-square"><img alt="" src={asset(`images/${compositionProjects.find(c => c.id === p.id)?.indexImage}`)} /></span>
+              <span className="rp-index-label"><span>({p.number}) {p.title}</span></span>
             </button>)}
           </nav>
         </header>
-        <div className="rp-introduction">
-          <section>
-            {active && <button className="rp-heading" type="button" aria-expanded={about} onClick={() => setAbout(v => !v)}>Hi!</button>}
-            <Reveal open={!active || about}>
-              <p>{active ? "I’m" : "Hi, I’m"} a web designer and developer with a background in cultural communications working at the intersection of arts and socially-driven projects.</p>
+        <Reveal open={!active}>
+          <div className="rp-introduction">
+            <section>
+              <p>Hi, I’m a web designer and developer with a background in cultural communications working at the intersection of arts and socially-driven projects.</p>
               <p>This website is iteration 1.1, constantly shapeshifting as my work evolves.</p>
               <button type="button" onClick={() => setOverlay(true)}>Some visual experiments.</button>
-            </Reveal>
-          </section>
-          <section>
-            <button className="rp-heading" type="button" aria-expanded={!active || contact} onClick={() => active && setContact(v => !v)}>Let’s talk!</button>
-            <Reveal open={!active || contact}>
+            </section>
+            <section>
+              <span className="rp-heading">Let’s talk!</span>
               <div className="rp-contact"><a href="mailto:hello@charlottesmit.com">email</a><a href="https://instagram.com/char__smit" target="_blank" rel="noreferrer">@char__smit</a><a href="https://github.com/chazrsmit" target="_blank" rel="noreferrer">github</a></div>
-            </Reveal>
-          </section>
-        </div>
+            </section>
+          </div>
+        </Reveal>
         <div className="rp-controls">
           <button type="button" onClick={() => { setStarted(true); setRunning(v => !v); }}>{running ? "Stop animation" : "Start animation"}</button>
           <button type="button" onClick={() => { setStarted(false); setRunning(false); }}>Clear animation</button>
         </div>
         <section className="rp-projects" aria-label="Projects">
-          <div className="rp-list-heading"><span>[Project]</span><span>[Type]</span><span>[Status]</span></div>
+          <div className="rp-list-heading"><div className="rp-title-line"><span>Project</span></div><div className="rp-meta-line"><span>Status</span><span>Type</span></div></div>
           <div className="rp-list">
-            <div className="rp-rectangle" aria-hidden="true" />
             {projects.map((p,i) => <article key={p.id} ref={el => { rows.current[p.id] = el; }} className={`rp-project ${active === p.id ? "is-open" : ""}`} style={{ "--row-index": i }}>
               <button className="rp-project-toggle" type="button" aria-expanded={active === p.id} onClick={() => toggle(p.id)}>
-                <span className="rp-project-name">({p.number}) {p.title}</span>
-                <span>{p.categories}</span>
-                <span>{p.id === "litteria" ? "completed" : "ongoing"}</span>
+                <span className="rp-title-line"><span className="rp-project-number">({p.number})</span><span className="rp-project-name">{p.title}</span></span>
+                <span className="rp-meta-line"><span>{p.id === "litteria" ? "completed" : "ongoing"}</span><span>{p.categories}</span></span>
               </button>
               <Reveal open={active === p.id}><ExpandedProject project={p} /></Reveal>
             </article>)}
           </div>
         </section>
+        <footer className="rp-footer">
+          <button type="button" aria-expanded={credits} onClick={() => setCredits(v => !v)}>Credits</button>
+          <Reveal open={credits}><span className="rp-credit-label">Credits to be added.</span></Reveal>
+        </footer>
       </main>
     </SmoothScroll>
-    {started && <div className="rp-photo-layer"><Photographs hovered={null} running={running} started={started} clearKey={0} /></div>}
+    {started && !overlay && <div className="rp-photo-layer"><Photographs hovered={null} running={running} started={started} clearKey={0} imageWidth={42} /></div>}
     <AnimatePresence>{overlay && <NavigationOverlay section="visual-experiments" onClose={() => setOverlay(false)} />}</AnimatePresence>
   </>;
 }

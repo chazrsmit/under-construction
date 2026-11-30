@@ -106,7 +106,7 @@ export default function NavigationOverlay({
 
       <motion.div
         className="navigation-overlay-backdrop"
-        style={{ backdropFilter: "none", WebkitBackdropFilter: "none", background: section === "visual-experiments" && window.matchMedia("(min-width: 1024px) and (orientation: landscape), (min-width: 1200px)").matches ? "rgba(235, 235, 235, 0.7)" : "#f5f5f5" }}
+        style={{ backdropFilter: "none", WebkitBackdropFilter: "none", background: section === "visual-experiments" ? "rgba(235, 235, 235, 0.7)" : "#f5f5f5" }}
         variants={{
           hidden: {
             opacity: 0,
