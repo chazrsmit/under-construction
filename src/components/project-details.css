@@ -552,21 +552,48 @@
     padding: 6px 4px;
     font-size: var(--detail-technology-size);
   }
-  .detail-carousel {
-    position: absolute;
-    left: var(--column-4, 57%);
-    right: 19px;
-    bottom: calc(var(--detail-nav-bottom) + var(--detail-nav-height) + var(--detail-vertical-gap));
-    pointer-events: auto;
-  }
+.detail-carousel {
+  position: absolute;
+  left: var(--column-4);
+  right: var(--grid-gutter, 16px);
+
+  bottom: calc(
+    var(--detail-nav-bottom) +
+    var(--detail-nav-height) +
+    var(--detail-vertical-gap)
+  );
+
+  pointer-events: auto;
+}
   .detail-carousel-controls { display: flex; align-items: center; justify-content: space-between; font-size: var(--detail-navigation-size); }
   .detail-carousel-controls > span { background: var(--detail-label-bg); padding: 4px 8px; }
   .detail-carousel-controls button { border: 0; background: none; color: inherit; font: inherit; padding: 4px 6px; }
   .detail-carousel-controls button:disabled { opacity: .3; }
-  .detail-carousel-stage { height: var(--detail-carousel-height); }
-  .detail-carousel-stage figure { margin: 0; height: 100%; display: flex; flex-direction: column; }
-  .detail-carousel-stage :is(img, video) { display: block; width: 100%; flex: 1; min-height: 0; object-fit: contain; object-position: right bottom; }
-  .detail-carousel-stage figcaption { font-size: var(--detail-caption-size); margin-top: 4px; }
+ .detail-carousel-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.detail-carousel-stage figure {
+  position: relative;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.detail-carousel-stage :is(img, video) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.detail-carousel-stage figcaption {
+  font-size: var(--detail-caption-size);
+}
   .detail-editorial .detail-project-navigation { bottom: var(--detail-nav-bottom); left: var(--detail-pad-left); right: auto; width: var(--detail-copy-width); height: var(--detail-nav-height); background: transparent; }
   .detail-editorial .detail-project-navigation button { justify-self: start; }
   .detail-editorial .detail-project-navigation button:last-child { justify-self: end; }
