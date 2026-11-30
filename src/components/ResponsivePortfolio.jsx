@@ -128,21 +128,27 @@ export default function ResponsivePortfolio() {
     if (overlay) scroll.current?.lenis?.stop();
     else scroll.current?.lenis?.start();
   }, [overlay]);
-  function scrollToProject(id) {
-    clearTimeout(jumpTimer.current);
-    // Let the previous accordion finish closing before measuring the target.
-    jumpTimer.current = window.setTimeout(() => {
-      const row = rows.current[id];
-      const lenis = scroll.current?.lenis;
-      if (!row || !lenis) return;
-      lenis.resize();
-      lenis.scrollTo(row, {
-        offset: -(header.current?.offsetHeight || 38) - 12,
-        immediate: !!reduced,
-        duration: 1.0,
-      });
-    }, reduced ? 0 : active && active !== id ? 740 : 50);
-  }
+function scrollToProject(id) {
+  clearTimeout(jumpTimer.current);
+
+  jumpTimer.current = window.setTimeout(() => {
+    const row = rows.current[id];
+    const lenis = scroll.current?.lenis;
+
+    if (!row || !lenis) return;
+
+    const headerHeight =
+      header.current?.getBoundingClientRect().height || 38;
+
+    lenis.resize();
+
+    lenis.scrollTo(row, {
+      offset: -headerHeight,
+      immediate: !!reduced,
+      duration: 1.0,
+    });
+  }, reduced ? 0 : active && active !== id ? 740 : 50);
+}
   function finishClose(id) {
     if (closingRef.current !== id) return;
     const lenis = scroll.current?.lenis;
