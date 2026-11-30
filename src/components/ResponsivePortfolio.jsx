@@ -96,6 +96,26 @@ export default function ResponsivePortfolio() {
   const scroll = useRef(null);
   const rows = useRef({});
   const header = useRef(null);
+  const main = useRef(null);
+  const [extraSpace, setExtraSpace] = useState(0);
+  useEffect(() => {
+    if (!active) return;
+    const el = main.current;
+    const row = rows.current[active];
+    const viewport = el?.closest(".rp-scroll");
+    if (!el || !row || !viewport) return;
+    const measure = () => {
+      const currentExtra = parseFloat(el.style.getPropertyValue("--rp-extra-space")) || 0;
+      const target = row.getBoundingClientRect().top - viewport.getBoundingClientRect().top + viewport.scrollTop - (header.current?.offsetHeight || 38) - 12;
+      const naturalHeight = el.getBoundingClientRect().height - currentExtra;
+      setExtraSpace(Math.max(0, Math.ceil(target + viewport.clientHeight - naturalHeight)));
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(el.querySelector(".rp-projects"));
+    observer.observe(viewport);
+    measure();
+    return () => observer.disconnect();
+  }, [active]);
   useEffect(() => { introSeen = true; }, []);
   useEffect(() => {
     if (routeId) {
@@ -126,7 +146,7 @@ export default function ResponsivePortfolio() {
   function finishClose(id) {
     if (closingRef.current !== id) return;
     const lenis = scroll.current?.lenis;
-    if (!lenis) { closingRef.current = null; setClosing(null); return; }
+    if (!lenis) { closingRef.current = null; setClosing(null); setExtraSpace(0); return; }
     lenis.resize();
     lenis.scrollTo(0, {
       duration: 1.0,
@@ -135,6 +155,7 @@ export default function ResponsivePortfolio() {
         if (closingRef.current !== id) return;
         closingRef.current = null;
         setClosing(null);
+        setExtraSpace(0);
       },
     });
   }
@@ -164,7 +185,7 @@ export default function ResponsivePortfolio() {
   return <>
     <AnimatedTitle />
     <SmoothScroll ref={scroll} className="rp-scroll">
-      <main className={`rp-main${started && !overlay ? " is-animation-started" : ""}${closing ? " is-closing-project" : ""}`}>
+      <main ref={main} style={{ "--rp-extra-space": `${extraSpace}px` }} className={`rp-main${started && !overlay ? " is-animation-started" : ""}${closing ? " is-closing-project" : ""}`}>
         {started && !overlay && (
           <motion.div className="rp-photo-layer" initial={{ opacity: 0 }} animate={{ opacity: fading ? 0 : 1 }} transition={{ duration: reduced ? 0 : .65 }}>
             <Photographs hovered={null} running={running} started={started} clearKey={0} imageWidth={42} />
@@ -195,7 +216,7 @@ export default function ResponsivePortfolio() {
           <button type="button" onClick={() => { cancelIntro(); setStarted(false); setRunning(false); }}>Clear animation</button>
         </div>
         <section className="rp-projects" aria-label="Projects">
-          <div className="rp-list-heading"><div className="rp-title-line"><span>Project</span></div><div className="rp-meta-line"><span>Status</span><span>Type</span></div></div>
+          <div className="rp-list-heading"><div className="rp-title-line"><span>PROJECT</span></div><div className="rp-meta-line"><span>STATUS</span><span>LABEL</span></div></div>
           <div className="rp-list">
             {projects.map((p,i) => <article key={p.id} ref={el => { rows.current[p.id] = el; }} className={`rp-project ${active === p.id ? "is-open" : ""}`} style={{ "--row-index": i }}>
               <button className="rp-project-toggle" type="button" aria-expanded={active === p.id} onClick={() => toggle(p.id)}>

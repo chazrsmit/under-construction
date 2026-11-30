@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Xanh+Mono&display=swap");
+
 .rp-scroll {
   position: fixed;
   inset: 0;
@@ -188,6 +190,52 @@
 
 /* Keep the selected row clear of the sticky header. Extra scroll room
    allows even the final project to reach the top of the viewport. */
-.rp-main:has(.rp-project.is-open),
-.rp-main.is-closing-project { padding-bottom: max(40px, calc(100svh - 160px)); }
+.rp-main { padding-bottom: calc(40px + var(--rp-extra-space, 0px)); }
 .rp-scroll { overflow-anchor: none; }
+
+/* Responsive typography and compact table experiment */
+.rp-main {
+  --rp-editorial-font: "Xanh Mono", var(--font-interface, monospace);
+  --rp-editorial-color: #303030;
+  --rp-row-padding: 5px;
+  --rp-heading-gap: var(--rp-row-padding);
+}
+.rp-main .rp-header > button,
+.rp-main .rp-introduction,
+.rp-main .rp-introduction button,
+.rp-main .rp-introduction a,
+.rp-main .rp-description,
+.rp-main .rp-footer,
+.rp-main .rp-footer button {
+  font-family: var(--rp-editorial-font);
+  color: var(--rp-editorial-color);
+  font-weight: 400 !important;
+}
+.rp-main .rp-description p,
+.rp-main .rp-footer span,
+.rp-main .rp-introduction span {
+  font-weight: 400 !important;
+}
+.rp-main .rp-description .rp-preview {
+  font-family: var(--font-interface);
+  color: #494949;
+  font-weight: 300 !important;
+}
+/* Resolve the shared indentation against the interface font on .rp-main. */
+@property --rp-indent-px {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+.rp-main { --rp-indent-px: var(--rp-indent); }
+.rp-main .rp-project-toggle > .rp-title-line { grid-template-columns: var(--rp-indent-px) minmax(0, 1fr); }
+.rp-main { --rp-indent: 7ch; }
+.rp-main .rp-introduction .rp-indented,
+.rp-main .rp-contact-section .rp-contact { margin-left: var(--rp-indent-px, 7ch); }
+.rp-main .rp-project-toggle { min-height: 0; padding: var(--rp-row-padding) 0 !important; }
+.rp-main .rp-list-heading { margin-bottom: var(--rp-heading-gap); }
+
+/* Compact headings and independent control backgrounds. */
+.rp-main .rp-list-heading { font-size: var(--rp-meta-size); text-transform: uppercase; }
+.rp-main .rp-controls { background: transparent; }
+.rp-main .rp-controls button { background: var(--rp-label); padding: 4px 7px; }
