@@ -4,6 +4,7 @@ import { createPortal } from "react-dom";
 import { motion } from "framer-motion";
 import { visualExperiments } from "./visualExperiments";
 import "./navigation-overlay.css";
+import SmoothScroll from "./SmoothScroll";
 
 const ease = [0.22, 1, 0.36, 1];
 
@@ -83,6 +84,8 @@ export default function NavigationOverlay({
       );
     };
   }, [onClose]);
+
+  const ScrollContainer = section === "visual-experiments" ? SmoothScroll : "div";
 
   return createPortal(
     <motion.div
@@ -165,7 +168,7 @@ export default function NavigationOverlay({
     onClick={onClose}
     initial={{ opacity: 1 }}
     animate={{ opacity: 1 }}
-    whileHover={{ opacity: 0.2 }}
+    // whileHover={{ opacity: 0.2 }}
     transition={{
       duration: 0.3,
       ease: "easeInOut",
@@ -177,7 +180,7 @@ export default function NavigationOverlay({
 
         {/* SCROLLABLE CONTENT */}
 
-        <div className="navigation-overlay-scroll">
+        <ScrollContainer className="navigation-overlay-scroll">
 
           {section === "about" && (
             <AboutContent />
@@ -187,7 +190,7 @@ export default function NavigationOverlay({
             <VisualExperimentsContent />
           )}
 
-        </div>
+        </ScrollContainer>
 
       </div>
 

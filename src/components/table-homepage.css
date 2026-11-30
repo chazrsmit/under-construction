@@ -3,7 +3,7 @@
   /* 1. Design tokens and shared grid */
   .table-mode {
     --table-bg: #f5f5f5;
-    --table-rectangle: #ebebeb;
+    --table-rectangle: #f0f0f0;
     --table-label: #dedede;
     --table-gutter: 16px;
     --table-top: 44%;
@@ -36,7 +36,7 @@
     --table-bg: #f8f8f8;
     --color-background: var(--table-bg);
     --table-top: 48.5%;
-    --hover-label-extra-width: 30px;
+    --hover-label-extra-width: 180px;
     --table-row: 4.65vh;
     --table-height: calc(8 * var(--table-row));
     --table-bottom: calc(100% - var(--table-top) - var(--table-height));
@@ -343,7 +343,7 @@
   .table-controls {
     position: absolute;
     right: 16px;
-    top: calc(var(--table-top) + var(--table-height) + 12px);
+    top: calc(var(--table-top) + var(--table-height) + 24px);
     display: flex;
     flex-direction: column;
     align-items: flex-end;
@@ -437,7 +437,7 @@
   .table-project-row.active .table-cover > span { padding-right: calc(var(--label-padding-x) + var(--hover-label-extra-width)); }
   .table-project-row.active .table-reveal > span { padding-right: var(--hover-label-extra-width); }
   .table-reveal > span { transition: padding .4s ease; }
-  .table-footer { position: absolute; bottom: 14px; left: var(--grid-gutter); right: var(--grid-gutter); display: flex; justify-content: space-between; align-items: flex-end; z-index: 100; font-size: var(--nav-font-size); pointer-events: none; }
+  .table-footer { position: absolute; bottom: 14px; left: var(--grid-gutter); right: var(--grid-gutter); display: flex; justify-content: space-between; align-items: flex-end; z-index: 70; font-size: var(--nav-font-size); pointer-events: none; }
   .table-credits { position: relative; pointer-events: auto; width: max-content; }
   .table-credits .table-dropdown-reveal { --detail-dropdown-duration: .4s; position: absolute; bottom: 100%; left: 0; width: max-content; }
   .table-credits:is(:hover, :focus-within) .table-dropdown-reveal { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
@@ -451,4 +451,64 @@
   .table-mode :is(.detail-editorial-preview, .detail-editorial-close, .detail-project-navigation button):is(:hover, :focus-visible) { background-color: #d3d3d3; opacity: 1; }
   .table-mode :is(.detail-editorial-preview, .detail-editorial-close, .detail-project-navigation button, .table-line-label) { transition: background-color .3s ease; }
   .navigation-overlay.is-visual-experiments .navigation-overlay-close button:is(:hover, :focus-visible) { background: #dedede; }
+}
+
+@media (min-width: 768px) {
+  body:has(.navigation-overlay.is-visual-experiments) .table-rectangles { opacity: 0; }
+}
+
+@media (min-width: 768px) {
+  .table-rectangles {
+    transition: opacity .65s ease;
+  }
+
+  .table-mode .project-index {
+    transition: opacity .65s ease;
+  }
+
+  body:has(.navigation-overlay.is-visual-experiments)
+  .table-rectangles,
+  body:has(.navigation-overlay.is-visual-experiments)
+  .table-mode .project-index {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+.table-languages {
+  pointer-events: auto;
+}
+
+.table-language-french {
+  position: relative;
+  display: inline-block;
+  transition: background-color .3s ease;
+}
+
+.table-language-tooltip {
+  position: absolute;
+  bottom: 100%;
+  right: 0;
+
+  padding: 4px 7px;
+  background: #dedede;
+  white-space: nowrap;
+
+  opacity: 0;
+  transform: translateY(5px);
+  transition:
+    opacity .3s ease,
+    transform .3s ease;
+
+  pointer-events: none;
+}
+
+.table-language-french:is(:hover, :focus-visible) {
+  background: #dedede;
+}
+
+.table-language-french:is(:hover, :focus-visible)
+.table-language-tooltip {
+  opacity: 1;
+  transform: translateY(0);
 }

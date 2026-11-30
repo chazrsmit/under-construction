@@ -1,4 +1,73 @@
-.portfolio-screensaver { position: fixed; inset: 0; pointer-events: none; z-index: 100010; opacity: 0; transition: opacity .65s ease; }
-.portfolio-screensaver.is-visible { opacity: .7; }
-.portfolio-screensaver span { position: absolute; background: #ebebeb; }
-@media (prefers-reduced-motion: reduce) { .portfolio-screensaver { transition: none; } }
+.portfolio-screensaver {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100010;
+    opacity: 0;
+    transition: opacity .65s ease;
+}
+
+.portfolio-screensaver.is-visible {
+    opacity: .7;
+}
+
+.portfolio-screensaver span {
+    position: absolute;
+    background: #ebebeb;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .portfolio-screensaver {
+        transition: none;
+    }
+}
+
+.portfolio-screensaver .ss-title {
+    left: var(--ss-title-left, 16px);
+    width: var(--ss-title-width, 133px);
+    top: 3%;
+    height: 27%;
+    clip-path: polygon(0 0, 100% 0, 100% 46%, 54% 46%, 54% 100%, 0 100%);
+}
+
+.portfolio-screensaver .ss-about {
+  left: var(--ss-about-left, 21%);
+  width: 8%;
+  top: 17.5%;
+  height: 27%;
+
+  clip-path: polygon(
+    52.4% 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    0 48.2%,
+    52.4% 48.2%
+  );
+}
+
+.portfolio-screensaver .ss-bridge {
+    left: calc(var(--ss-about-left, 21%) + var(--ss-about-width, 18%));
+    right: calc(100% - var(--ss-next-left, 49.3%));
+    top: 38.3%;
+    height: 6.4%;
+}
+
+.portfolio-screensaver .ss-right {
+    left: var(--ss-next-left, 49.3%);
+    width: 18.7%;
+    top: 5.2%;
+    height: 17.6%;
+    clip-path: polygon(0 0, 100% 0, 100% 69%, 83% 69%, 83% 100%, 0 100%);
+}
+
+.portfolio-screensaver .ss-bottom {
+    left: 68%;
+    width: 17%;
+    top: 92.4%;
+    height: 7.6%;
+}
+
+body:has(.navigation-overlay.is-visual-experiments) .portfolio-screensaver {
+    opacity: 0;
+}

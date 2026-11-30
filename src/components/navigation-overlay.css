@@ -187,3 +187,49 @@
   
   width: fit-content;
 }
+
+@media (min-width: 768px) {
+  .navigation-overlay.is-visual-experiments {
+    font-family: var(--font-interface);
+    font-weight: 300;
+    color: #494949;
+  }
+
+  .is-visual-experiments .navigation-overlay-close {
+    top: auto;
+    bottom: 14px;
+    right: 16px;
+  }
+
+  .is-visual-experiments .navigation-overlay-close button {
+    font-family: var(--font-interface);
+    font-size: 12px;
+    font-weight: 300;
+    color: #494949;
+    background: #ebebeb;
+    padding: 4px 8px;
+    text-decoration: none;
+    border: none;
+    border-radius: 0;
+    transition: background-color .3s ease;
+  }
+
+  .is-visual-experiments .navigation-overlay-close button:hover {
+    background: #d3d3d3;
+  }
+
+  .is-visual-experiments .visual-experiment figcaption {
+    font-family: var(--font-interface);
+    font-size: 12px;
+    font-weight: 300;
+    font-style: normal;
+    line-height: 1.3;
+    color: #494949;
+    background: #ebebeb;
+    box-shadow: none;
+    border-radius: 0;
+    padding: 4px 8px;
+    width: fit-content;
+    margin-top: 0;
+  }
+}

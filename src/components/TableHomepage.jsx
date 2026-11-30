@@ -106,7 +106,21 @@ export default function TableHomepage({ projects, hovered, setHovered, onClick, 
                 </div></div>
                 <span className="table-dropdown-heading">Credits</span>
             </div>
-            <span className="table-languages">English / French</span>
+            <div className="table-languages">
+  <span>English</span>
+  <span> / </span>
+
+  <span
+    className="table-language-french"
+    tabIndex={0}
+    data-link-cursor
+  >
+    French
+    <span className="table-language-tooltip">
+      Coming soon!
+    </span>
+  </span>
+</div>
         </footer>
         <TableRectangles onIntroEnd={() => { if (playingIntro) { setPlayingIntro(false); onIntroEnd(); } }} />
         

@@ -2,16 +2,26 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import "./rectangle-screensaver.css";
 
-// Positions and dimensions in viewport percentages, based on the mockup.
-const rectangles = [
-  [1.25, 3, 9.1, 12.5], [1.25, 15.5, 5, 14.5],
-  [21.1, 17.5, 8.1, 22.2], [49.3, 5.2, 18.7, 12.2],
-  [49.3, 17.4, 15.5, 5.4], [38.9, 38.3, 10.4, 6.4],
-  [68, 92.4, 17, 7.6],
-];
-const IDLE_MS = 5000;
+const IDLE_MS = 2000;
 export default function RectangleScreensaver({ enabled, routeKey }) {
   const [visible, setVisible] = useState(false);
+  const [geometry, setGeometry] = useState({});
+  useEffect(() => {
+    const title = document.querySelector('.table-mode .table-site-name');
+    const about = document.querySelector('.table-mode .table-about');
+    const contact = document.querySelector('.table-mode .table-contact');
+    if (!title || !about || !contact) return;
+    const measure = () => {
+      const t = title.getBoundingClientRect(), a = about.getBoundingClientRect();
+      const next = contact.getBoundingClientRect().left - window.innerWidth * .148;
+      setGeometry({ '--ss-title-left': `${t.left}px`, '--ss-title-width': `${t.width}px`, '--ss-about-left': `${a.left}px`, '--ss-about-width': `${a.width}px`, '--ss-next-left': `${Math.max(a.right, next)}px` });
+    };
+    const observer = new ResizeObserver(measure);
+    [title, about, contact].forEach(el => observer.observe(el));
+    window.addEventListener('resize', measure);
+    measure();
+    return () => { observer.disconnect(); window.removeEventListener('resize', measure); };
+  }, [enabled, routeKey]);
   useEffect(() => {
     let timer;
     const blocked = () => Boolean(document.querySelector(".navigation-overlay"));
@@ -40,7 +50,7 @@ export default function RectangleScreensaver({ enabled, routeKey }) {
       document.removeEventListener("visibilitychange", reset);
     };
   }, [enabled, routeKey]);
-  return createPortal(<div className={`portfolio-screensaver ${enabled && visible ? "is-visible" : ""}`} aria-hidden="true">
-    {rectangles.map(([x, y, width, height], i) => <span key={i} style={{ left: `${x}%`, top: `${y}%`, width: `${width}%`, height: `${height}%` }} />)}
+  return createPortal(<div className={`portfolio-screensaver ${enabled && visible ? "is-visible" : ""}`} aria-hidden="true" style={geometry}>
+    {["title", "about", "bridge", "right", "bottom"].map(name => <span key={name} className={`ss-${name}`} />)}
   </div>, document.body);
 }
