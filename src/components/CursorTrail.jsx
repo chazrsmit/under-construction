@@ -38,11 +38,16 @@ export default function CursorTrail({ enabled = true }) {
       for (const img of timers.keys()) remove(img);
       last = null;
     }
-    function move(e) {
-      if (!media.matches || reduced.matches || e.pointerType === "touch" || document.querySelector(".portfolio-screensaver.is-visible") || e.target.closest?.("a, button, [data-cursor], [data-link-cursor], .composition-image-wrapper")) {
-        last = null;
-        return;
-      }
+  function move(e) {
+    if (
+      !media.matches ||
+      reduced.matches ||
+      e.pointerType === "touch" ||
+      document.querySelector(".portfolio-screensaver.is-visible")
+    ) {
+      last = null;
+      return;
+    }
       if (last && Math.hypot(e.clientX-last.x, e.clientY-last.y) < trailSettings.spacing) return;
       last = { x: e.clientX, y: e.clientY };
       const img = document.createElement("span");

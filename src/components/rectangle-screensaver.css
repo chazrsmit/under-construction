@@ -8,12 +8,12 @@
 }
 
 .portfolio-screensaver.is-visible {
-    opacity: .7;
+  opacity: var(--rectangle-opacity);
 }
 
 .portfolio-screensaver span {
-    position: absolute;
-    background: #ebebeb;
+  position: absolute;
+  background: var(--rectangle-color);
 }
 
 @media (prefers-reduced-motion: reduce) {
