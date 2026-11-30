@@ -14,9 +14,9 @@ const colors = ["#6A7066", "#683C69", "#C9BA9C", "#ACACD2", "#CACFCB", "#AA90DD"
 const ease = [0.22, 1, 0.36, 1];
 let introSeen = false;
 
-function Reveal({ open, children, id }) {
+function Reveal({ open, children, id, onExitComplete }) {
   const reduced = useReducedMotion();
-  return <AnimatePresence initial={false}>
+  return <AnimatePresence initial={false} onExitComplete={onExitComplete}>
     {open && <motion.div id={id} className="rp-reveal" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ height: { duration: reduced ? 0 : .7, ease: [0.4, 0, 0.2, 1] }, opacity: { duration: reduced ? 0 : .3 } }}>
       <div className="rp-reveal-inner">{children}</div>
     </motion.div>}
@@ -67,6 +67,8 @@ export default function ResponsivePortfolio() {
   const routeId = useMatch("/project/:id")?.params.id;
   const navigate = useNavigate();
   const [active, setActive] = useState(() => projects.some(p => p.id === routeId) ? routeId : null);
+  const [closing, setClosing] = useState(null);
+  const closingRef = useRef(null);
   const [credits, setCredits] = useState(false);
   const [french, setFrench] = useState(false);
   const jumpTimer = useRef(null);
@@ -93,10 +95,12 @@ export default function ResponsivePortfolio() {
   }, [intro, reduced]);
   const scroll = useRef(null);
   const rows = useRef({});
+  const header = useRef(null);
   useEffect(() => { introSeen = true; }, []);
   useEffect(() => {
     if (routeId) {
       setActive(projects.some(p => p.id === routeId) ? routeId : null);
+      if (projects.some(p => p.id === routeId)) scrollToProject(routeId);
       navigate("/", { replace: true });
     }
   }, [routeId, navigate]);
@@ -104,34 +108,70 @@ export default function ResponsivePortfolio() {
     if (overlay) scroll.current?.lenis?.stop();
     else scroll.current?.lenis?.start();
   }, [overlay]);
-  function toggle(id) {
-    cancelIntro();
+  function scrollToProject(id) {
     clearTimeout(jumpTimer.current);
-    setActive(old => old === id ? null : id);
-    setRunning(false);
-    setStarted(false);
-  }
-  function jump(id) {
-    cancelIntro();
-    setActive(id); setRunning(false); setStarted(false);
-    // Wait for the accordion and header to settle before measuring the row.
-    clearTimeout(jumpTimer.current);
+    // Let the previous accordion finish closing before measuring the target.
     jumpTimer.current = window.setTimeout(() => {
       const row = rows.current[id];
-      if (row) scroll.current?.lenis?.scrollTo(row, { offset: -(document.querySelector(".rp-header")?.offsetHeight || 44) - 12, immediate: !!reduced });
-    }, reduced ? 0 : 740);
+      const lenis = scroll.current?.lenis;
+      if (!row || !lenis) return;
+      lenis.resize();
+      lenis.scrollTo(row, {
+        offset: -(header.current?.offsetHeight || 38) - 12,
+        immediate: !!reduced,
+        duration: 1.0,
+      });
+    }, reduced ? 0 : active && active !== id ? 740 : 50);
+  }
+  function finishClose(id) {
+    if (closingRef.current !== id) return;
+    const lenis = scroll.current?.lenis;
+    if (!lenis) { closingRef.current = null; setClosing(null); return; }
+    lenis.resize();
+    lenis.scrollTo(0, {
+      duration: 1.0,
+      immediate: !!reduced,
+      onComplete: () => {
+        if (closingRef.current !== id) return;
+        closingRef.current = null;
+        setClosing(null);
+      },
+    });
+  }
+  function closeProject() {
+    clearTimeout(jumpTimer.current);
+    if (!active) return;
+    closingRef.current = active;
+    setClosing(active);
+    setActive(null);
+  }
+  function toggle(id) {
+    if (active === id) {
+      closeProject();
+      return;
+    }
+    jump(id);
+  }
+  function jump(id) {
+    closingRef.current = null;
+    setClosing(null);
+    cancelIntro();
+    setActive(id);
+    setRunning(false);
+    setStarted(false);
+    scrollToProject(id);
   }
   return <>
     <AnimatedTitle />
     <SmoothScroll ref={scroll} className="rp-scroll">
-      <main className="rp-main">
+      <main className={`rp-main${started && !overlay ? " is-animation-started" : ""}${closing ? " is-closing-project" : ""}`}>
         {started && !overlay && (
           <motion.div className="rp-photo-layer" initial={{ opacity: 0 }} animate={{ opacity: fading ? 0 : 1 }} transition={{ duration: reduced ? 0 : .65 }}>
             <Photographs hovered={null} running={running} started={started} clearKey={0} imageWidth={42} />
           </motion.div>
         )}
-        <header className="rp-header">
-          <button type="button" onClick={() => { clearTimeout(jumpTimer.current); setActive(null); scroll.current?.lenis?.scrollTo(0); }}>Charlotte Smit</button>
+        <header ref={header} className="rp-header">
+          <button type="button" onClick={() => { if (active) closeProject(); else if (!closingRef.current) scroll.current?.lenis?.scrollTo(0); }}>Charlotte Smit</button>
           <nav className="rp-index" aria-label="Project index">
             {[...projects].reverse().map((p,i) => <button key={p.id} type="button" aria-label={p.title} aria-pressed={active === p.id} onClick={() => jump(p.id)} className={active === p.id ? "is-active" : ""} style={{ "--rp-index-color": colors[i] }}>
               <span className="rp-index-square"><img alt="" src={asset(`images/${compositionProjects.find(c => c.id === p.id)?.indexImage}`)} /></span>
@@ -139,7 +179,6 @@ export default function ResponsivePortfolio() {
             </button>)}
           </nav>
         </header>
-        <Reveal open={!active}>
           <div className="rp-introduction">
             <section>
               <p>Hi, I’m a web designer and developer with a background in cultural communications working at the intersection of arts and socially-driven projects.</p>
@@ -151,7 +190,6 @@ export default function ResponsivePortfolio() {
               <div className="rp-contact"><a href="mailto:hello@charlottesmit.com">email</a><a href="https://instagram.com/char__smit" target="_blank" rel="noreferrer">@char__smit</a><a href="https://github.com/chazrsmit" target="_blank" rel="noreferrer">github</a></div>
             </section>
           </div>
-        </Reveal>
         <div className="rp-controls">
           <button type="button" onClick={() => { cancelIntro(); setStarted(true); setRunning(v => !v); }}>{running ? "Stop animation" : "Start animation"}</button>
           <button type="button" onClick={() => { cancelIntro(); setStarted(false); setRunning(false); }}>Clear animation</button>
@@ -169,7 +207,7 @@ export default function ResponsivePortfolio() {
                   </span>
                 )}
               </button>
-              <Reveal open={active === p.id}><ExpandedProject project={p} /></Reveal>
+              <Reveal open={active === p.id} onExitComplete={() => finishClose(p.id)}><ExpandedProject project={p} /></Reveal>
             </article>)}
           </div>
         </section>

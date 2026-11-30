@@ -47,7 +47,7 @@
 .rp-description { padding-left: 24%; overflow-wrap: anywhere; }
 .rp-description p { margin: 0 0 12px; }
 .rp-technologies { background: #ebebeb; padding: 5px; }
-.rp-photo-layer { position: fixed; inset: 0; z-index: 75; pointer-events: none; }
+.rp-photo-layer { position: fixed; inset: 0; z-index: 95; pointer-events: none; }
 .rp-photo-layer .table-photos { display: block; width: 100%; height: 100%; }
 .rp-intro .rp-project-toggle { animation: rp-appear .45s ease both; animation-delay: calc(.15s + var(--row-index) * .08s); }
 @keyframes rp-appear { from { opacity: 0; } to { opacity: 1; } }
@@ -77,7 +77,7 @@
 .rp-index-label > span { min-height: 0; overflow: hidden; writing-mode: vertical-rl; white-space: nowrap; font-size: 10px; line-height: 15px; opacity: 0; transition: opacity .3s ease, padding .4s ease; }
 .rp-index button.is-active .rp-index-label { grid-template-rows: 1fr; }
 .rp-index button.is-active .rp-index-label > span { opacity: 1; padding: 5px 0; }
-.rp-controls { position: relative; top: auto; z-index: 100; background: transparent; }
+.rp-controls { position: relative; top: auto; z-index: auto; background: transparent; }
 .rp-list { isolation: isolate; }
 .rp-project.is-open { z-index: auto; background: transparent; }
 .rp-list-heading span { width: fit-content; background: var(--rp-label); padding: 3px 7px; }
@@ -139,7 +139,8 @@
 /* Shared responsive spacing */
 .rp-main {
   --rp-spacing: 16px;
-  --rp-indent: 3ch;
+  --rp-controls-spacing: 24px;
+  --rp-indent: 7ch;
   padding-top: 0;
 }
 .rp-header { padding: 8px 0; }
@@ -154,7 +155,7 @@
 .rp-introduction p { margin: 0; }
 .rp-introduction .rp-heading { min-height: 0; }
 .rp-controls {
-  margin: var(--rp-spacing) 0;
+  margin: var(--rp-controls-spacing) 0;
   padding: 0;
 }
 .rp-controls button { min-height: 0; }
@@ -178,6 +179,15 @@
   font-size: var(--rp-meta-size);
   letter-spacing: 0;
 }
-.rp-photo-layer { position: fixed; inset: 0; z-index: 75; pointer-events: none; }
+.rp-photo-layer { position: fixed; inset: 0; z-index: 95; pointer-events: none; }
 .rp-header { z-index: 90; }
-.rp-controls { position: relative; z-index: 100; background: #f8f8f8; }
+.rp-controls { position: relative; z-index: auto; background: #f8f8f8; }
+
+/* Keep controls above photographs only while the animation layer exists. */
+.rp-main.is-animation-started .rp-controls { z-index: 100; }
+
+/* Keep the selected row clear of the sticky header. Extra scroll room
+   allows even the final project to reach the top of the viewport. */
+.rp-main:has(.rp-project.is-open),
+.rp-main.is-closing-project { padding-bottom: max(40px, calc(100svh - 160px)); }
+.rp-scroll { overflow-anchor: none; }
