@@ -39,6 +39,24 @@ export function getProjects(isMobile) {
           caption: "",
           width: "100%",
         },
+        {
+          type: "image",
+          src: "images/litteria-hover-1.png",
+          caption: "",
+          width: "100%",
+        },
+        {
+          type: "image",
+          src: "images/litteria-hover-2.png",
+          caption: "",
+          width: "100%",
+        },
+        {
+          type: "image",
+          src: "images/litteria-hover-3.png",
+          caption: "",
+          width: "100%",
+        },
       ],
     },
     {

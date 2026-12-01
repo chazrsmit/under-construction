@@ -22,7 +22,7 @@ export function TableNavigation({ isDetail, onHome }) {
         {isDetail ? (
             <>
                 <div className="table-about table-detail-dropdown" tabIndex={0} data-link-cursor>
-                    <span className="table-dropdown-heading">Hi!</span>
+                    <span className="table-dropdown-heading"><span className="table-stable-text" data-label="Hi!"><span>Hi!</span></span></span>
                     <div className="table-dropdown-reveal">
                         <div className="table-dropdown-inner">
                             <p><span className="table-line-label">I’m a web designer and developer with a background in cultural communications working at the intersection of arts and coding.</span></p>
@@ -31,20 +31,20 @@ export function TableNavigation({ isDetail, onHome }) {
                     </div>
                 </div>
                 <div className="table-contact table-detail-dropdown" tabIndex={0} data-link-cursor>
-                    <span className="table-dropdown-heading">Let’s talk!</span>
+                    <span className="table-dropdown-heading"><span className="table-stable-text" data-label="Let’s talk!"><span>Let’s talk!</span></span></span>
                     <div className="table-dropdown-reveal">
                         <div className="table-dropdown-inner">
-                            <a href="mailto:hello@charlottesmit.com"><span className="table-line-label">email</span></a>
-                            <a href="https://instagram.com/char__smit" target="_blank" rel="noreferrer"><span className="table-line-label">@char__smit</span></a>
-                            <a href="https://github.com/chazrsmit" target="_blank" rel="noreferrer"><span className="table-line-label">github</span></a>
+                            <a href="mailto:hello@charlottesmit.com"><span className="table-line-label"><span className="table-stable-text" data-label="email"><span>email</span></span></span></a>
+                            <a href="https://instagram.com/char__smit" target="_blank" rel="noreferrer"><span className="table-line-label"><span className="table-stable-text" data-label="@char__smit"><span>@char__smit</span></span></span></a>
+                            <a href="https://github.com/chazrsmit" target="_blank" rel="noreferrer"><span className="table-line-label"><span className="table-stable-text" data-label="github"><span>github</span></span></span></a>
                         </div>
                     </div>
                 </div>
             </>
         ) : (
             <>
-        <div className="table-about" tabIndex={0} data-link-cursor>Hi, I’m a web designer and developer<span className="table-ellipsis"> (...)</span><div className="table-more"> with a background in cultural communications working at the intersection of arts and coding.<p>This website is iteration 1.1, constantly shapeshifting as my work evolves.</p>{!isDetail && <button className="table-experiments" onClick={() => setOverlay(true)}>Some visual experiments.</button>}</div></div>
-        <div className="table-contact" tabIndex={0} data-link-cursor><span className="table-contact-heading">Let’s talk!</span><div className="table-more"><a href="mailto:hello@charlottesmit.com">email</a><a href="https://instagram.com/char__smit" target="_blank" rel="noreferrer">@char__smit</a><a href="https://github.com/chazrsmit" target="_blank" rel="noreferrer">github</a></div></div>
+        <div className="table-about" tabIndex={0} data-link-cursor>Hi, I’m a web designer and developer<span className="table-ellipsis"> (...)</span><div className="table-more"> with a background in cultural communications working at the intersection of arts and coding.<p>This website is iteration 1.1, constantly shapeshifting as my work evolves.</p>{!isDetail && <button className="table-experiments" onClick={() => setOverlay(true)}><span className="table-stable-text" data-label="Some visual experiments."><span>Some visual experiments.</span></span></button>}</div></div>
+        <div className="table-contact" tabIndex={0} data-link-cursor><span className="table-contact-heading"><span className="table-stable-text" data-label="Let’s talk!"><span>Let’s talk!</span></span></span><div className="table-more"><a href="mailto:hello@charlottesmit.com"><span className="table-stable-text" data-label="email"><span>email</span></span></a><a href="https://instagram.com/char__smit" target="_blank" rel="noreferrer"><span className="table-stable-text" data-label="@char__smit"><span>@char__smit</span></span></a><a href="https://github.com/chazrsmit" target="_blank" rel="noreferrer"><span className="table-stable-text" data-label="github"><span>github</span></span></a></div></div>
             </>
         )}
     </header><AnimatePresence>{overlay && <NavigationOverlay section="visual-experiments" onClose={() => setOverlay(false)} />}</AnimatePresence></>;
@@ -56,7 +56,7 @@ export function Photographs({ hovered, running, started, clearKey, imageWidth = 
         const c = canvas.current, ctx = c.getContext('2d'); let frame, last = 0, items = new Map(), w, h; const images = new Map();
         const sources = compositionProjects.flatMap(p => [
             { key: p.id, id: p.id, filename: p.image, hoverOnly: false },
-            ...(tripleHover ? (p.hoverImages || []).map((filename, i) => ({ key: `${p.id}-hover-${i}`, id: p.id, filename, hoverOnly: true })) : [])
+            ...(tripleHover ? (p.hoverImages || []).slice(0, 3).map((filename, i) => ({ key: `${p.id}-hover-${i}`, id: p.id, filename, hoverOnly: true })) : [])
         ]);
         for (const source of sources) { const img = new Image(); img.src = `${import.meta.env.BASE_URL}images/${source.filename}`; images.set(source.key, img); }
         function resize() { w = c.clientWidth; h = c.clientHeight; c.width = w; c.height = h; items.clear() }; resize(); window.addEventListener('resize', resize);
@@ -107,7 +107,7 @@ export default function TableHomepage({ projects, hovered, setHovered, onClick, 
                 <div className="table-dropdown-reveal"><div className="table-dropdown-inner">
                     <span className="table-line-label">Credits to be added.</span>
                 </div></div>
-                <span className="table-dropdown-heading">Credits</span>
+                <span className="table-dropdown-heading"><span className="table-stable-text" data-label="Credits"><span>Credits</span></span></span>
             </div>
             <div className="table-languages">
   <span>English</span>
@@ -118,7 +118,7 @@ export default function TableHomepage({ projects, hovered, setHovered, onClick, 
     tabIndex={0}
     data-link-cursor
   >
-    French
+    <span className="table-stable-text" data-label="French"><span>French</span></span>
     <span className="table-language-tooltip">
       Coming soon!
     </span>

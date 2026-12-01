@@ -33,6 +33,7 @@
     --column-3: calc(var(--column-1) + 4 * var(--grid-step));
     --column-4: calc(var(--column-1) + 6 * var(--grid-step));
     --column-5: calc(100vw - var(--grid-gutter) - var(--grid-index-width));
+    --hover-column-6: calc(var(--grid-gutter) + 3 * var(--grid-step));
   }
   .home.desktop-homepage.table-mode:not(.project-detail-open) {
     --table-bg: #f8f8f8;
@@ -537,4 +538,39 @@
   .table-project-row.active .table-cover {
     width: var(--hover-width);
   }
+}
+
+/* Desktop: align language controls with About / Type and reserve both font widths. */
+@media (min-width: 768px) {
+  .home.table-mode .table-languages {
+    position: absolute;
+    left: calc(var(--column-2) - var(--grid-gutter));
+    bottom: 0;
+    white-space: nowrap;
+    line-height: 1.4;
+  }
+  .home.table-mode .table-stable-text {
+    display: inline-grid;
+    vertical-align: top;
+    align-items: start;
+    line-height: inherit;
+    white-space: nowrap;
+  }
+  .home.table-mode .table-stable-text::before,
+  .home.table-mode .table-stable-text::after {
+    content: attr(data-label);
+    grid-area: 1 / 1;
+    visibility: hidden;
+    pointer-events: none;
+    height: 0;
+    line-height: 0;
+    overflow: hidden;
+  }
+  .home.table-mode .table-stable-text > span { grid-area: 1 / 1; line-height: inherit; }
+  .home.table-mode .table-stable-text::before { font-family: var(--desktop-editorial-font); }
+  .home.table-mode .table-stable-text::after { font-family: var(--font-interface); }
+  .home.table-mode .table-stable-text { grid-template-columns: max-content; }
+  .home.table-mode .table-language-french { line-height: inherit; vertical-align: top; }
+  .home.table-mode .table-contact a { line-height: inherit; }
+  .home.table-mode .table-languages { display: flex; align-items: flex-start; gap: .45em; }
 }
