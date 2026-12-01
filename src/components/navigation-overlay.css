@@ -238,3 +238,30 @@
   .is-visual-experiments .visual-experiment figcaption { font-size: 11px; }
   .is-visual-experiments .navigation-overlay-close button:is(:hover, :focus-visible) { background: #ebebeb; }
 }
+
+
+@media (min-width: 768px) {
+    .navigation-overlay.is-visual-experiments
+    .navigation-overlay-close button {
+        font-family: var(--font-interface);
+        font-size: 12px;
+        font-weight: 300;
+        line-height: 16px;
+        color: #494949;
+
+        background-color: #ebebeb;
+        padding: 4px 8px;
+
+        border: none;
+        border-radius: 0;
+        text-decoration: none;
+
+        transition: background-color 0.3s ease;
+    }
+
+    .navigation-overlay.is-visual-experiments
+    .navigation-overlay-close button:is(:hover, :focus-visible) {
+        background-color: transparent;
+        opacity: 1;
+    }
+}

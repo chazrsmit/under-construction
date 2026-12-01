@@ -574,3 +574,9 @@
   .home.table-mode .table-contact a { line-height: inherit; }
   .home.table-mode .table-languages { display: flex; align-items: flex-start; gap: .45em; }
 }
+
+@media (min-width: 768px) {
+    .home.table-mode .table-nav:not(.compact) .table-about .table-more {
+        display: inline;
+    }
+}
