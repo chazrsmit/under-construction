@@ -3,7 +3,7 @@
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  z-index: 100012;
+  z-index: 100020;
   color: #494949;
   font-family: var(--font-interface);
   font-size: 11px;
@@ -15,7 +15,8 @@
   position: absolute;
   display: grid;
   width: max-content;
-  background: #dedede;
+  /* background: #dedede; */
+  background: transparent;
   white-space: nowrap;
 }
 

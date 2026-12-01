@@ -25,6 +25,7 @@ import { getProjects } from "./projects.js";
 import DesktopComposition from "./DesktopComposition";
 import CustomCursor from "./CustomCursor";
 import CursorTrail from "./CursorTrail";
+import ProjectHoverLabels from "./ProjectHoverLabels";
 import RectangleScreensaver from "./RectangleScreensaver";
 
 
@@ -340,6 +341,10 @@ function DesktopHome() {
       <CustomCursor />
       {tableMode && <RectangleScreensaver enabled={showContent && introPlayed && phase === "idle"} routeKey={activeProject || "home"} idleEnabled={isDetail} projectHovered={!isDetail && Boolean(hoveredIndex)} />}
       {!isMobile && <CursorTrail enabled={showContent && phase === "idle"} />}
+
+      {tableMode && !isDetail && introPlayed && phase === "idle" && (
+        <ProjectHoverLabels project={projectsData.find(p => p.id === hoveredIndex)} />
+      )}
 
       {/* Animated HTML title */}
       <AnimatedTitle /> 

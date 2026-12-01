@@ -29,9 +29,11 @@ const diagonalScore = ([x, y]) => (typeof x === "number" ? x : (Number(x.match(/
 export default function ProjectHoverLabels({ project }) {
   const reducedMotion = useReducedMotion();
   if (!project || typeof document === 'undefined') return null;
+  /* Previously used category labels; retained for future layouts.
   const categories = (Array.isArray(project.categories)
     ? project.categories.join(', ')
     : project.categories || '').toLowerCase();
+  */
 const name = `${project.number || ''} ${project.title || project.name || ''}`.trim();
 
   return createPortal(

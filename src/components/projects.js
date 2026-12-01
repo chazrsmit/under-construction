@@ -154,7 +154,7 @@ export function getProjects(isMobile) {
       title: "Oh Word",
     //subtitle: "front-end, website",
       technologies: "Inertia, React, Laravel, MySQL, HTML, CSS",
-      link: "https://ohword.onrender.com/",
+      // link: "https://ohword.onrender.com/",
       top: isMobile ? null : "18%",
       left: isMobile ? null : "72%",
       summary: "",

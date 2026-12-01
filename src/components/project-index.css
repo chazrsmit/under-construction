@@ -134,3 +134,7 @@
   .table-mode .project-index-item { justify-content: center !important; }
   .table-mode .project-index-label-text { line-height: var(--index-square-size); }
 }
+
+@media (min-width: 768px) {
+  .home.desktop-homepage.table-mode .project-index { z-index: 100035; }
+}

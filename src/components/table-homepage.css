@@ -160,7 +160,7 @@
     right: auto;
     width: var(--grid-index-width);
     gap: 0;
-    z-index: 90;
+    z-index: 100035;
   }
   .table-mode:not(.project-detail-open) .project-index-item {
     width: 20px;
@@ -379,7 +379,7 @@
     right: auto;
     width: var(--grid-index-width, 140px);
     gap: 0;
-    z-index: 96;
+    z-index: 100035;
     pointer-events: auto;
   }
   .home.desktop-homepage.table-mode .project-index-item {
