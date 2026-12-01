@@ -35,7 +35,7 @@ export function TableNavigation({ isDetail, onHome }) {
                     <div className="table-dropdown-reveal">
                         <div className="table-dropdown-inner">
                             <a href="mailto:hello@charlottesmit.com"><span className="table-line-label"><span className="table-stable-text" data-label="email"><span>email</span></span></span></a>
-                            <a href="https://instagram.com/char__smit" target="_blank" rel="noreferrer"><span className="table-line-label"><span className="table-stable-text" data-label="@char__smit"><span>@char__smit</span></span></span></a>
+                            <a href="https://instagram.com/char__smit" target="_blank" rel="noreferrer"><span className="table-line-label"><span className="table-stable-text" data-label="instagram"><span>instagram</span></span></span></a>
                             <a href="https://github.com/chazrsmit" target="_blank" rel="noreferrer"><span className="table-line-label"><span className="table-stable-text" data-label="github"><span>github</span></span></span></a>
                         </div>
                     </div>
@@ -44,7 +44,7 @@ export function TableNavigation({ isDetail, onHome }) {
         ) : (
             <>
         <div className="table-about" tabIndex={0} data-link-cursor>Hi, I’m a web designer and developer<span className="table-ellipsis"> (...)</span><div className="table-more"> with a background in cultural communications working at the intersection of arts and coding.<p>This website is iteration 1.1, constantly shapeshifting as my work evolves.</p>{!isDetail && <button className="table-experiments" onClick={() => setOverlay(true)}><span className="table-stable-text" data-label="Some visual experiments."><span>Some visual experiments.</span></span></button>}</div></div>
-        <div className="table-contact" tabIndex={0} data-link-cursor><span className="table-contact-heading"><span className="table-stable-text" data-label="Let’s talk!"><span>Let’s talk!</span></span></span><div className="table-more"><a href="mailto:hello@charlottesmit.com"><span className="table-stable-text" data-label="email"><span>email</span></span></a><a href="https://instagram.com/char__smit" target="_blank" rel="noreferrer"><span className="table-stable-text" data-label="@char__smit"><span>@char__smit</span></span></a><a href="https://github.com/chazrsmit" target="_blank" rel="noreferrer"><span className="table-stable-text" data-label="github"><span>github</span></span></a></div></div>
+        <div className="table-contact" tabIndex={0} data-link-cursor><span className="table-contact-heading"><span className="table-stable-text" data-label="Let’s talk!"><span>Let’s talk!</span></span></span><div className="table-more"><a href="mailto:hello@charlottesmit.com"><span className="table-stable-text" data-label="email"><span>email</span></span></a><a href="https://instagram.com/char__smit" target="_blank" rel="noreferrer"><span className="table-stable-text" data-label="instagram"><span>instagram</span></span></a><a href="https://github.com/chazrsmit" target="_blank" rel="noreferrer"><span className="table-stable-text" data-label="github"><span>github</span></span></a></div></div>
             </>
         )}
     </header><AnimatePresence>{overlay && <NavigationOverlay section="visual-experiments" onClose={() => setOverlay(false)} />}</AnimatePresence></>;
