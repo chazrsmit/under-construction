@@ -21,7 +21,6 @@
     color: #383838;
     font-family: var(--font-main);
   }
-
   .home.table-mode,
   .project-hover-labels {
     --grid-gutter: 16px;
@@ -35,7 +34,6 @@
     --column-4: calc(var(--column-1) + 6 * var(--grid-step));
     --column-5: calc(100vw - var(--grid-gutter) - var(--grid-index-width));
   }
-
   .home.desktop-homepage.table-mode:not(.project-detail-open) {
     --table-bg: #f8f8f8;
     --color-background: var(--table-bg);
@@ -48,11 +46,9 @@
     --rectangle-bottom-offset: -18px;
     --rectangle-opacity: .6;
   }
-
   .table-mode :is(.gradient-squares, .intro-link, .construction) {
     display: none;
   }
-
   /* 2. Navigation */
 .table-nav {
   position: absolute;
@@ -62,7 +58,6 @@
   line-height: 1.4;
   pointer-events: none;
 }
-
   .table-nav > * { pointer-events: auto; }
   .table-nav button,
   .table-controls button {
@@ -73,14 +68,12 @@
     padding: 0;
     text-align: left;
   }
-
   .table-site-name,
   .table-contact-heading {
     display: inline-block;
     width: max-content;
     white-space: nowrap;
   }
-
   /* .table-mode:not(.project-detail-open) .table-nav { top: 14px; } */
   .table-about,
   .table-contact {
@@ -89,14 +82,12 @@
     box-sizing: border-box;
     background: transparent;
   }
-
   .table-about { left: var(--column-2); width: var(--about-width); }
   .table-contact { left: var(--column-4); width: max-content; }
-
   /* Details navigation: same grid, independently expanding labels */
   .table-mode.project-detail-open {
     --about-width: var(--grid-column-width);
-    --detail-dropdown-duration: .6s;
+    --detail-dropdown-duration: .4s;
   }
   .table-mode.project-detail-open .table-detail-dropdown {
     display: block;
@@ -142,10 +133,8 @@
     overflow-wrap: anywhere;
     transition: background .3s;
   }
-
   .table-contact a:hover { background: var(--table-label); }
   .table-more p { margin: 20px 0 0; }
-
   .table-ellipsis { display: none; }
   .table-nav .table-experiments {
     position: relative;
@@ -154,7 +143,6 @@
     isolation: isolate;
     white-space: nowrap;
   }
-
   .table-experiments::before {
     content: '';
     position: absolute;
@@ -165,7 +153,6 @@
     transform-origin: left;
     transition: transform .4s ease;
   }
-
   .table-experiments:is(:hover, :focus-visible)::before { transform: scaleX(1); }
   .table-mode:not(.project-detail-open) .project-index {
     top: 10px;
@@ -175,20 +162,17 @@
     gap: 0;
     z-index: 90;
   }
-
   .table-mode:not(.project-detail-open) .project-index-item {
     width: 20px;
     padding-inline: 0;
     justify-content: flex-start;
   }
-
   /* 3. Homepage and rectangle layers */
     .table-home {
     position: absolute;
     inset: 0;
     pointer-events: none;
   }
-
   .table-rectangles {
     position: absolute;
     inset: 0;
@@ -196,32 +180,27 @@
     z-index: 6;
     opacity: var(--rectangle-opacity);
   }
-
   .table-rectangle {
     position: absolute;
     top: calc(var(--table-top) + var(--rectangle-top-offset));
     bottom: calc(var(--table-bottom) + var(--rectangle-bottom-offset));
     background: var(--table-rectangle);
   }
-
   .table-rectangle-left {
     left: var(--column-1);
     width: var(--left-band-width, 133px);
     --band-delay: 0s;
   }
-
   .table-rectangle-middle {
     left: var(--column-2);
     width: var(--about-width);
     --band-delay: .12s;
   }
-
   .table-rectangle-right {
     left: var(--column-5);
     width: var(--right-band-width, var(--grid-index-width));
     --band-delay: .24s;
   }
-
   /* 4. Table: no parent stacking context, so rows can layer independently */
   .table-home .table-projects,
   .table-home .table-projects:has(.active) {
@@ -232,7 +211,6 @@
     pointer-events: auto;
     z-index: auto;
   }
-
   .table-grid {
     display: grid;
     grid-template-columns: calc(2 * var(--grid-step)) minmax(0, 1fr) var(--grid-index-width);
@@ -247,12 +225,10 @@
     padding: 0;
     line-height: 1.15;
   }
-
   .table-heading {
     font-family: var(--font-interface);
     font-size: var(--heading-font-size);
   }
-
   .table-project-row {
     position: relative;
     appearance: none;
@@ -260,12 +236,10 @@
     font-weight: 400;
     z-index: auto;
   }
-
   /* Only the labels rise; the row border stays below the veil. */
   .table-project-row.active :is(.table-number, .table-cover) {
     z-index: 7;
   }
-
   .table-cell {
     position: relative;
     display: flex;
@@ -275,7 +249,6 @@
     height: 100%;
     line-height: 1.15;
   }
-
   .table-name { padding-left: 43px; }
   .table-base-name,
   .table-base {
@@ -287,8 +260,6 @@
     /* text-transform: uppercase; */
     transition: opacity .2s;
   }
-
-  .table-project-row.active :is(.table-base, .table-base-name) { opacity: 0; }
   /* 5. Hover labels: same background and padding; only active row rises */
   .table-number,
   .table-cover {
@@ -304,20 +275,17 @@
     letter-spacing: 0;
     white-space: nowrap;
   }
-
   .table-number {
     display: flex;
     align-items: center;
     padding: var(--label-padding-y) var(--label-padding-x);
   }
-
   .table-reveal,
   .table-cover {
     display: grid;
     grid-template-columns: 0fr;
     transition: grid-template-columns .4s ease;
   }
-
   .table-reveal > span,
   .table-cover > span {
     min-width: 0;
@@ -326,13 +294,10 @@
     text-transform: capitalize;
     line-height: 1;
   }
-
   .table-reveal > span { text-indent: 22px; }
   .table-cover > span { padding: 0; transition: padding .4s ease; }
-
   .table-project-row.active :is(.table-reveal, .table-cover) { grid-template-columns: 1fr; }
   .table-project-row.active .table-cover > span { padding: var(--label-padding-y) var(--label-padding-x); }
-
   /* 6. Photographs and animation controls */
   .table-photos {
     position: absolute;
@@ -342,7 +307,6 @@
     pointer-events: none;
     z-index: 100011;
   }
-
   .table-controls {
     position: absolute;
     right: 16px;
@@ -356,31 +320,24 @@
     font-size: var(--controls-font-size);
     text-transform: uppercase;
   }
-
   .table-controls button { text-transform: uppercase; }
   .table-controls button:hover { background: var(--table-label); }
-
   /* 7. Entrance animation (homepage only) */
   .table-intro-playing .table-rectangles { z-index: 95; }
-
   .table-intro-playing .table-rectangle {
     animation: table-bands 5.8s var(--band-delay) both;
   }
-
   .table-intro-playing :is(.table-heading, .table-project-row) {
     animation: table-fade .7s both;
     animation-delay: calc(.5s + var(--row-index, 0) * .12s);
   }
-
   .table-intro-playing .table-controls { animation: table-fade .7s 1.6s both; }
   .table-mode:has(.table-intro-playing) .table-nav { animation: table-fade .7s both; }
-
   .table-mode:has(.table-intro-playing) .table-experiments { animation: table-fade .7s 1.9s both; }
   @keyframes table-fade {
     from { opacity: 0; }
     to { opacity: 1; }
   }
-
   @keyframes table-bands {
     0%, 43% { top: 100%; bottom: 0; }
     62%, 80% { top: 0; bottom: 0; }
@@ -389,7 +346,6 @@
       bottom: calc(var(--table-bottom) + var(--rectangle-bottom-offset));
     }
   }
-
   /* 8. Details-page project introduction (not the homepage title) */
   .table-project-intro {
     position: absolute;
@@ -404,7 +360,6 @@
     pointer-events: none;
     z-index: 80;
   }
-
   @media (prefers-reduced-motion: reduce) {
     .table-intro-playing *,
     .table-mode:has(.table-intro-playing) .table-nav,
@@ -414,8 +369,6 @@
     .table-project-intro { display: none; }
   }
 }
-
-
 /* Keep the desktop index measurable and above the rectangle layer. */
 @media (min-width: 768px) {
   .home.desktop-homepage.table-mode .project-index {
@@ -435,12 +388,11 @@
     justify-content: flex-start;
   }
 }
-
 @media (min-width: 768px) {
   .table-reveal > span { transition: padding .4s ease; }
   .table-footer { position: absolute; bottom: 14px; left: var(--grid-gutter); right: var(--grid-gutter); display: flex; justify-content: space-between; align-items: flex-end; z-index: 70; font-size: var(--nav-font-size); pointer-events: none; }
   .table-credits { position: relative; pointer-events: auto; width: max-content; }
-  .table-credits .table-dropdown-reveal { --detail-dropdown-duration: .6s; position: absolute; bottom: 100%; left: 0; width: max-content; }
+  .table-credits .table-dropdown-reveal { --detail-dropdown-duration: .4s; position: absolute; bottom: 100%; left: 0; width: max-content; }
   .table-credits:is(:hover, :focus-within) .table-dropdown-reveal { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
   .table-credits:is(:hover, :focus-within) .table-dropdown-heading { background: var(--table-label); }
   .table-intro-playing .table-footer { animation: table-fade .7s 1.6s both; }
@@ -453,65 +405,52 @@
   .table-mode :is(.detail-editorial-preview, .detail-editorial-close, .detail-project-navigation button, .table-line-label) { transition: background-color .3s ease; }
   .navigation-overlay.is-visual-experiments .navigation-overlay-close button:is(:hover, :focus-visible) { background: #ebebeb; }
 }
-
 @media (min-width: 768px) {
   body:has(.navigation-overlay.is-visual-experiments) .table-rectangles { opacity: 0; }
 }
-
 @media (min-width: 768px) {
   .table-rectangles,
   .table-languages {
     transition: opacity .65s ease;
   }
-
   body:has(.navigation-overlay.is-visual-experiments)
   .table-rectangles,
-
   body:has(.navigation-overlay.is-visual-experiments)
   .table-languages {
     opacity: 0;
     pointer-events: none;
   }
 }
-
 .table-languages {
   pointer-events: auto;
 }
-
 .table-language-french {
   position: relative;
   display: inline-block;
   transition: background-color .3s ease;
 }
-
 .table-language-tooltip {
   position: absolute;
   bottom: 100%;
   right: 0;
-
   padding: 4px 7px;
   background: #ebebeb;
   white-space: nowrap;
-
   opacity: 0;
   transform: translateY(5px);
   transition:
     opacity .3s ease,
     transform .3s ease;
-
   pointer-events: none;
 }
-
 .table-language-french:is(:hover, :focus-visible) {
   background: #ebebeb;
 }
-
 .table-language-french:is(:hover, :focus-visible)
 .table-language-tooltip {
   opacity: 1;
   transform: translateY(0);
 }
-
 /* Desktop editorial typography */
 @media (min-width: 768px) {
   .home.table-mode {
@@ -539,7 +478,6 @@
     background: transparent;
   }
 }
-
 @media (min-width: 768px) {
   .home.table-mode .table-nav :is(.table-experiments, .table-contact a):is(:hover, :focus-visible) {
     font-family: var(--font-interface);
@@ -550,7 +488,6 @@
   .home.table-mode .table-rectangles { transition: opacity .65s ease; }
   body:has(.portfolio-screensaver.is-visible) .home.table-mode .table-rectangles { opacity: 0; }
 }
-
 /* Desktop active layers: above the rectangle veil and photograph canvas. */
 @media (min-width: 768px) {
   .home.table-mode .table-project-row.active :is(.table-number, .table-cover) {
@@ -567,87 +504,37 @@
     background: var(--table-label);
   }
 }
-
 @media (min-width: 768px) {
   /* Hovered photographs and trails above all homepage content; controls and cursor remain usable. */
   .home.table-mode:not(.project-detail-open) .table-home:has(.table-project-row.active) .table-photos { z-index: 100025; }
   .home.table-mode .table-animation-started .table-controls { z-index: 100030; }
 }
 
-@media (min-width: 768px) {
-  /* The actual grid cell determines the maximum reveal width. */
-  .table-project-row .table-cell { --hover-width: calc(100% - var(--grid-gap)); }
-  .table-project-row .table-cell:last-child { --hover-width: 100%; }
-  .table-project-row .table-number {
-    width: calc(2ch + 2 * var(--label-padding-x));
-    transition: width .4s ease;
-    overflow: hidden;
-  }
-  .table-project-row.active .table-number { width: var(--hover-width); }
-  .table-number > span:first-child { flex: 0 0 auto; }
-  .table-number .table-reveal { flex: 1; min-width: 0; }
-  .table-project-row .table-cover { width: 0; overflow: hidden; transition: width .4s ease; }
-  .table-project-row.active .table-cover { width: var(--hover-width); }
-  .home.desktop-homepage.table-mode .project-index { z-index: 100035; }
-  .project-detail-open .table-detail-dropdown .table-dropdown-inner > * {
-    opacity: 0;
-    transform: translateY(4px);
-    clip-path: inset(0 0 100% 0);
-    transition: opacity .4s ease, transform .4s ease, clip-path .65s linear;
-  }
-  .project-detail-open .table-detail-dropdown:is(:hover, :focus-within) .table-dropdown-inner > * {
-    opacity: 1;
-    transform: translateY(0);
-    clip-path: inset(0);
-    transition-delay: calc(var(--reveal-order, 0) * 80ms);
-  }
-  .table-dropdown-inner > :nth-child(2) { --reveal-order: 1; }
-  .table-dropdown-inner > :nth-child(3) { --reveal-order: 2; }
-  .project-detail-open .table-contact a .table-line-label { transition: background-color .3s ease; }
-  .project-detail-open .table-contact a:is(:hover, :focus-visible) .table-line-label { background-color: transparent; }
-  .project-detail-open .table-contact a:is(:hover, :focus-visible) { background-color: transparent; }
-  @media (prefers-reduced-motion: reduce) {
-    .project-detail-open .table-detail-dropdown .table-dropdown-inner > * { transition: none; }
-  }
-}
 
-/* Restore the original grid/width reveal; keep the base text underneath. */
+/* Column-relative hover widths; preserve original grid reveal. */
 @media (min-width: 768px) {
-  .home.table-mode .table-project-row :is(.table-base, .table-base-name) { opacity: 1; }
-  .home.table-mode .table-project-row .table-number {
+  .table-project-row .table-cell {
+    --hover-width: calc(100% - var(--grid-gap));
+  }
+  .table-project-row .table-cell:last-child {
+    --hover-width: 100%;
+  }
+  .table-number {
     width: calc(2ch + 2 * var(--label-padding-x));
-    transition: none;
-  }
-  .home.table-mode .table-project-row .table-cover {
-    z-index: 100012;
-    pointer-events: none;
-    display: grid;
-    width: 0;
-    grid-template-columns: 0fr;
     overflow: hidden;
-    clip-path: inset(0 0 0 100%);
-    transition: clip-path .4s ease, width 0s .4s, grid-template-columns 0s .4s;
+    transition: width .4s ease;
   }
-  .home.table-mode .table-project-row.active .table-cover {
+  .table-project-row.active .table-number {
     width: var(--hover-width);
-    grid-template-columns: 1fr;
-    clip-path: inset(0);
-    transition: width .4s ease, grid-template-columns .4s ease, clip-path 0s;
   }
-  .home.table-mode .table-project-row .table-cover > span {
-    padding: var(--label-padding-y) var(--label-padding-x);
-    min-width: 0;
+  .table-number > span:first-child { flex-shrink: 0; }
+  .table-reveal { min-width: 0; }
+  .table-cover {
+    width: 0;
     overflow: hidden;
-    transition: none;
+    transition: width .4s ease, grid-template-columns .4s ease;
   }
-  .home.table-mode .table-project-row .table-name-cover > span {
-    display: flex;
-    align-items: center;
-    gap: 22px;
-  }
-  .home.table-mode .table-project-row .table-hover-number { flex: 0 0 auto; }
-  @media (prefers-reduced-motion: reduce) {
-    .home.table-mode .table-project-row .table-cover,
-    .home.table-mode .table-project-row.active .table-cover { transition: none; }
+  .table-project-row.active .table-cover {
+    width: var(--hover-width);
   }
 }

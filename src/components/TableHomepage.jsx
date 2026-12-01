@@ -148,9 +148,9 @@ export default function TableHomepage({ projects, hovered, setHovered, onClick, 
                     >
                         <span className="table-cell table-name">
                             <span className="table-base-name">{p.title}</span>
-                            <span className="table-number"><span>{p.number}</span></span>
-                            <span className="table-cover table-name-cover" aria-hidden="true">
-                                <span><span className="table-hover-number">{p.number}</span><span>{p.title}</span></span>
+                            <span className="table-number">
+                                <span>{p.number}</span>
+                                <span className="table-reveal"><span>{p.title}</span></span>
                             </span>
                         </span>
                         <span className="table-cell">
