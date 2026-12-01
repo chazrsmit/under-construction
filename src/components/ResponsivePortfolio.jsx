@@ -263,14 +263,16 @@ function scrollToProject(id) {
               <div className="rp-contact"><a href="mailto:hello@charlottesmit.com">email</a><a href="https://instagram.com/char__smit" target="_blank" rel="noreferrer">instagram</a><a href="https://github.com/chazrsmit" target="_blank" rel="noreferrer">github</a></div>
             </section>
           </div>
+        <section className="rp-projects" aria-label="Projects">
+          <div className="rp-table-toolbar">
+            <div className="rp-list-heading"><div className="rp-title-line"><span>PROJECT</span></div><div className="rp-meta-line"><span>STATUS</span><span>LABEL</span></div></div>
         <div ref={controlsSlot} className="rp-controls-slot" style={fixedControls ? { minHeight: fixedControls.height } : undefined}>
         <div ref={controls} className={`rp-controls${fixedControls ? " is-fixed" : ""}`} style={fixedControls ? { top: fixedControls.top } : undefined}>
           <button type="button" onClick={() => { cancelIntro(); setStarted(true); setRunning(v => !v); }}>{running ? "Stop animation" : "Start animation"}</button>
           <button type="button" onClick={() => { cancelIntro(); setStarted(false); setRunning(false); }}>Clear animation</button>
         </div>
         </div>
-        <section className="rp-projects" aria-label="Projects">
-          <div className="rp-list-heading"><div className="rp-title-line"><span>PROJECT</span></div><div className="rp-meta-line"><span>STATUS</span><span>LABEL</span></div></div>
+          </div>
           <div className="rp-list">
             {projects.map((p,i) => <article key={p.id} ref={el => { rows.current[p.id] = el; }} className={`rp-project ${active === p.id || closing === p.id ? "is-open" : ""}`} style={{ "--row-index": i }}>
               <button className="rp-project-toggle" type="button" aria-expanded={active === p.id} onClick={() => toggle(p.id)}>
