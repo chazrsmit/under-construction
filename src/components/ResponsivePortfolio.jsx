@@ -10,19 +10,34 @@ import SmoothScroll from "./SmoothScroll";
 import "./responsive-portfolio.css";
 
 const projects = getProjects(true);
-const colors = ["#6A7066", "#683C69", "#C9BA9C", "#ACACD2", "#CACFCB", "#AA90DD", "#B3ABC2"];
+import { indexColors } from "./indexColors";
+const sortedProjects = [...compositionProjects].sort((a, b) => a.name.localeCompare(b.name));
+const projectColor = id => indexColors[sortedProjects.length - 1 - sortedProjects.findIndex(p => p.id === id)];
+const PROJECT_DURATION = 1.2;
+// Identical easing for the height and scroll animations.
+const projectEase = t => t * t * (3 - 2 * t);
+const ROW_BORDER_CLEARANCE = 1;
 const ease = [0.22, 1, 0.36, 1];
 let introSeen = false;
 const introSettings = { stagger: .15, revealDuration: .6, photographDuration: 3000, photographFade: 650 };
 const entranceDuration = ((8 + projects.length) * introSettings.stagger + introSettings.revealDuration) * 1000;
 
-function Reveal({ open, children, id, onExitComplete }) {
+function Reveal({ open, children, id, onExitComplete, projectReveal = false }) {
   const reduced = useReducedMotion();
-  return <AnimatePresence initial={false} onExitComplete={onExitComplete}>
-    {open && <motion.div id={id} className="rp-reveal" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ height: { duration: reduced ? 0 : .7, ease: [0.4, 0, 0.2, 1] }, opacity: { duration: reduced ? 0 : .3 } }}>
-      <div className="rp-reveal-inner">{children}</div>
-    </motion.div>}
-  </AnimatePresence>;
+  const duration = reduced ? 0 : projectReveal ? PROJECT_DURATION : .7;
+  return (
+    <AnimatePresence initial={false} onExitComplete={onExitComplete}>
+      {open && (
+        <motion.div key={id || "reveal"} id={id} className={`rp-reveal${projectReveal ? " rp-project-reveal" : ""}`}
+          initial={{ height: 0, opacity: projectReveal ? 1 : 0 }}
+          animate={{ height: "auto", opacity: 1 }}
+          exit={{ height: 0, opacity: projectReveal ? 1 : 0 }}
+          transition={{ height: { duration, ease: projectReveal ? projectEase : [0.4, 0, 0.2, 1] }, opacity: { duration: projectReveal ? duration : reduced ? 0 : .3, ease: "easeInOut" } }}>
+          <div className="rp-reveal-inner">{children}</div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
 }
 
 function Gallery({ project }) {
@@ -71,6 +86,7 @@ export default function ResponsivePortfolio() {
   const [active, setActive] = useState(() => projects.some(p => p.id === routeId) ? routeId : null);
   const [closing, setClosing] = useState(null);
   const closingRef = useRef(null);
+  const closeProgress = useRef(null);
   const [credits, setCredits] = useState(false);
   const [french, setFrench] = useState(false);
   const jumpTimer = useRef(null);
@@ -125,7 +141,7 @@ export default function ResponsivePortfolio() {
     if (!el || !row || !viewport) return;
     const measure = () => {
       const currentExtra = parseFloat(el.style.getPropertyValue("--rp-extra-space")) || 0;
-      const target = row.getBoundingClientRect().top - viewport.getBoundingClientRect().top + viewport.scrollTop - (header.current?.offsetHeight || 38);
+      const target = row.getBoundingClientRect().top - viewport.getBoundingClientRect().top + viewport.scrollTop - Math.ceil(header.current?.getBoundingClientRect().height || 38) - ROW_BORDER_CLEARANCE;
       const naturalHeight = el.getBoundingClientRect().height - currentExtra;
       setExtraSpace(Math.max(0, Math.ceil(target + viewport.clientHeight - naturalHeight)));
     };
@@ -156,40 +172,50 @@ function scrollToProject(id) {
 
     if (!row || !lenis) return;
 
-    const headerHeight =
-      header.current?.getBoundingClientRect().height || 38;
-
+    const viewport = main.current?.closest(".rp-scroll");
+    if (!viewport) return;
+    const headerHeight = Math.ceil(header.current?.getBoundingClientRect().height || 38);
+    const target = Math.max(0, row.getBoundingClientRect().top - viewport.getBoundingClientRect().top + viewport.scrollTop - headerHeight - ROW_BORDER_CLEARANCE);
     lenis.resize();
-
-    lenis.scrollTo(row, {
-      offset: -headerHeight,
+    lenis.scrollTo(target, {
       immediate: !!reduced,
       duration: 1.0,
     });
-  }, reduced ? 0 : active && active !== id ? 740 : 50);
+  }, reduced ? 0 : PROJECT_DURATION * 1000 + 40);
 }
+  function completeClose(id, part) {
+    const progress = closeProgress.current;
+    if (closingRef.current !== id || progress?.id !== id) return;
+    progress[part] = true;
+    if (!progress.height || !progress.scroll) return;
+    closingRef.current = null;
+    closeProgress.current = null;
+    setClosing(null);
+    setExtraSpace(0);
+  }
   function finishClose(id) {
-    if (closingRef.current !== id) return;
-    const lenis = scroll.current?.lenis;
-    if (!lenis) { closingRef.current = null; setClosing(null); setExtraSpace(0); return; }
-    lenis.resize();
-    lenis.scrollTo(0, {
-      duration: 1.0,
-      immediate: !!reduced,
-      onComplete: () => {
-        if (closingRef.current !== id) return;
-        closingRef.current = null;
-        setClosing(null);
-        setExtraSpace(0);
-      },
-    });
+    completeClose(id, "height");
   }
   function closeProject() {
     clearTimeout(jumpTimer.current);
     if (!active) return;
-    closingRef.current = active;
-    setClosing(active);
+    const id = active;
+    const lenis = scroll.current?.lenis;
+    closingRef.current = id;
+    closeProgress.current = { id, height: false, scroll: !lenis };
+    setClosing(id);
     setActive(null);
+    // Start scrolling on the same frame as the accordion collapse.
+    if (lenis) {
+      lenis.resize();
+      lenis.scrollTo(0, {
+        duration: PROJECT_DURATION,
+        easing: projectEase,
+        immediate: !!reduced,
+        lock: true,
+        onComplete: () => completeClose(id, "scroll"),
+      });
+    }
   }
   function toggle(id) {
     if (active === id) {
@@ -199,6 +225,7 @@ function scrollToProject(id) {
     jump(id);
   }
   function jump(id) {
+    if (closingRef.current) return;
     closingRef.current = null;
     setClosing(null);
     cancelIntro();
@@ -219,7 +246,7 @@ function scrollToProject(id) {
         <header ref={header} className="rp-header">
           <button type="button" onClick={() => { if (active) closeProject(); else if (!closingRef.current) scroll.current?.lenis?.scrollTo(0); }}>Charlotte Smit</button>
           <nav className="rp-index" aria-label="Project index">
-            {[...projects].reverse().map((p,i) => <button key={p.id} type="button" aria-label={p.title} aria-pressed={active === p.id} onClick={() => jump(p.id)} className={active === p.id ? "is-active" : ""} style={{ "--rp-index-color": colors[i] }}>
+            {[...projects].reverse().map((p,i) => <button key={p.id} type="button" aria-label={p.title} aria-pressed={active === p.id} onClick={() => jump(p.id)} className={active === p.id ? "is-active" : ""} style={{ "--rp-index-color": projectColor(p.id) }}>
               <span className="rp-index-square"><img alt="" src={asset(`images/${compositionProjects.find(c => c.id === p.id)?.indexImage}`)} /></span>
               <span className="rp-index-label"><span>({p.number}) {p.title}</span></span>
             </button>)}
@@ -233,7 +260,7 @@ function scrollToProject(id) {
             </section>
             <section className="rp-contact-section">
               <span className="rp-heading">Let’s talk!</span>
-              <div className="rp-contact"><a href="mailto:hello@charlottesmit.com">email</a><a href="https://instagram.com/char__smit" target="_blank" rel="noreferrer">@char__smit</a><a href="https://github.com/chazrsmit" target="_blank" rel="noreferrer">github</a></div>
+              <div className="rp-contact"><a href="mailto:hello@charlottesmit.com">email</a><a href="https://instagram.com/char__smit" target="_blank" rel="noreferrer">instagram</a><a href="https://github.com/chazrsmit" target="_blank" rel="noreferrer">github</a></div>
             </section>
           </div>
         <div ref={controlsSlot} className="rp-controls-slot" style={fixedControls ? { minHeight: fixedControls.height } : undefined}>
@@ -245,17 +272,19 @@ function scrollToProject(id) {
         <section className="rp-projects" aria-label="Projects">
           <div className="rp-list-heading"><div className="rp-title-line"><span>PROJECT</span></div><div className="rp-meta-line"><span>STATUS</span><span>LABEL</span></div></div>
           <div className="rp-list">
-            {projects.map((p,i) => <article key={p.id} ref={el => { rows.current[p.id] = el; }} className={`rp-project ${active === p.id ? "is-open" : ""}`} style={{ "--row-index": i }}>
+            {projects.map((p,i) => <article key={p.id} ref={el => { rows.current[p.id] = el; }} className={`rp-project ${active === p.id || closing === p.id ? "is-open" : ""}`} style={{ "--row-index": i }}>
               <button className="rp-project-toggle" type="button" aria-expanded={active === p.id} onClick={() => toggle(p.id)}>
-                <span className="rp-title-line"><span className="rp-project-number">({p.number})</span><span className="rp-project-name">{p.title}</span></span>
-                <span className="rp-meta-line"><span>{p.id === "litteria" ? "Completed" : "Ongoing"}</span><span>{p.categories}</span></span>
-                {active === p.id && p.technologies && (
+                <span className="rp-title-line"><span className="rp-project-number">({p.number})</span><span className="rp-project-name">{p.title}</span><span className="rp-project-dot" aria-hidden="true" style={{ backgroundColor: projectColor(p.id) }} /></span>
+                <span className="rp-meta-line"><span>{p.id === "litteria" ? "Completed" : "Ongoing"}</span><span>{(Array.isArray(p.categories) ? p.categories : (p.categories || "").split(",")).map(c => c.trim()).join("  ")}</span></span>
+              </button>
+              <Reveal projectReveal open={active === p.id} onExitComplete={() => finishClose(p.id)}>
+                {p.technologies && (
                   <span className="rp-technologies-line">
                     {(Array.isArray(p.technologies) ? p.technologies : p.technologies.split(",")).map((tech, i) => <span key={i}>{tech.trim()}</span>)}
                   </span>
                 )}
-              </button>
-              <Reveal open={active === p.id} onExitComplete={() => finishClose(p.id)}><ExpandedProject project={p} /></Reveal>
+                <ExpandedProject project={p} />
+              </Reveal>
             </article>)}
           </div>
         </section>

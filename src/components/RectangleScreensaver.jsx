@@ -1,75 +1,9 @@
-import { useEffect, useLayoutEffect, useState, useRef, useId } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import "./rectangle-screensaver.css";
 
 const IDLE_MS = 5000;
 export default function RectangleScreensaver({ enabled, routeKey, projectHovered = false, idleEnabled = true }) {
-  const reactId = useId();
-  const maskId = `hover-cutouts-${reactId.replace(/[^a-zA-Z0-9_-]/g, "")}`;
-  const svgRef = useRef(null);
-  const cutsRef = useRef(null);
-  const [hasCuts, setHasCuts] = useState(false);
-  // Cut only the revealed portion of each label out of the SVG itself.
-  useEffect(() => {
-    const cuts = cutsRef.current;
-    if (!cuts) return;
-    cuts.replaceChildren();
-    if (!enabled) { setHasCuts(false); return; }
-    let frame;
-    const update = () => {
-      const svg = svgRef.current;
-      if (!svg) { frame = requestAnimationFrame(update); return; }
-      const bounds = svg.getBoundingClientRect();
-      const shapes = [...svg.querySelectorAll(".ss-shapes > path, .ss-shapes > rect")].map(shape => shape.getBBox());
-      const labels = idleEnabled ? [] : document.querySelectorAll('.project-hover-label > span');
-      const sx = 624 / Math.max(1, bounds.width);
-      const sy = 416 / Math.max(1, bounds.height);
-      let count = 0;
-      labels.forEach(label => {
-        const full = label.getBoundingClientRect();
-        // clip-path does not change layout bounds, so measure the visible slice.
-        const clip = getComputedStyle(label).clipPath || label.style.clipPath || 'none';
-        const values = clip.startsWith('inset(') ? clip.slice(6, -1).trim().split(/\s+/) : [];
-        const inset = (v, size) => v?.endsWith('%') ? parseFloat(v) * size / 100 : (parseFloat(v) || 0);
-        const rightInset = inset(values[1] ?? values[0], full.width);
-        const leftInset = inset(values[3] ?? values[1] ?? values[0], full.width);
-        const b = { left: full.left + leftInset, top: full.top, width: Math.max(0, full.width - leftInset - rightInset), height: full.height };
-        if (b.width <= 0.5) return;
-        const x = 8 + (b.left - bounds.left - 4) * sx;
-        const y = (b.top - bounds.top - 2) * sy;
-        const right = x + (b.width + 8) * sx;
-        const bottom = y + (b.height + 4) * sy;
-        // Extend the opening to the left edge of each intersected shape.
-        // If it spans the entire shape, it becomes a clean horizontal split.
-        shapes.forEach(shape => {
-          if (right <= shape.x || 8 + (full.left - bounds.left - 4) * sx >= shape.x + shape.width || bottom <= shape.y || y >= shape.y + shape.height) return;
-          const end = Math.min(right, shape.x + shape.width);
-          // During exit, advance the left edge of the opening too.
-          // Include the original indentation extension in the wipe.
-          const fullRight = 8 + (full.right - bounds.left + 4) * sx;
-          const fullEnd = Math.min(fullRight, shape.x + shape.width);
-          const exitProgress = Math.min(1, Math.max(0, leftInset / Math.max(1, full.width)));
-          const left = shape.x + (fullEnd - shape.x) * exitProgress;
-          if (end <= left) return;
-          let rect = cuts.children[count++];
-          if (!rect) {
-            rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
-            rect.style.fill = 'black';
-            cuts.appendChild(rect);
-          }
-          rect.setAttribute('x', left);
-          rect.setAttribute('y', y);
-          rect.setAttribute('width', end - left);
-          rect.setAttribute('height', bottom - y);
-        });
-      });
-      while (cuts.childElementCount > count) cuts.lastElementChild.remove();
-      setHasCuts(count > 0);
-      frame = requestAnimationFrame(update);
-    };
-    frame = requestAnimationFrame(update);
-    return () => { cancelAnimationFrame(frame); cuts.replaceChildren(); };
-  }, [enabled, idleEnabled]);
   const [visible, setVisible] = useState(false);
   const [bands, setBands] = useState({ title: 72.75, about: 72.75, indexX: 559.25 });
   useLayoutEffect(() => {
@@ -119,15 +53,8 @@ export default function RectangleScreensaver({ enabled, routeKey, projectHovered
       document.removeEventListener("visibilitychange", reset);
     };
   }, [enabled, routeKey, idleEnabled]);
-  return createPortal(<div className={`portfolio-screensaver ${enabled && ((idleEnabled && visible) || projectHovered || (!idleEnabled && hasCuts)) ? "is-visible" : ""}`} aria-hidden="true">
-    <svg viewBox="8 0 624 416" preserveAspectRatio="none" className="ss-composition" ref={svgRef}>
-      <defs>
-        <mask id={maskId} maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="8" y="0" width="624" height="416" style={{ maskType: 'luminance' }}>
-          <rect x="8" y="0" width="624" height="416" style={{ fill: "white" }} />
-          <g ref={cutsRef} style={{ fill: "black" }} />
-        </mask>
-      </defs>
-      <g className="ss-shapes" style={{ mask: `url(#${maskId})` }}>
+  return createPortal(<div className={`portfolio-screensaver ${enabled && ((idleEnabled && visible) || projectHovered) ? "is-visible" : ""}`} aria-hidden="true">
+    <svg viewBox="8 0 624 416" preserveAspectRatio="none" className="ss-composition">
       <path d="M8 12 H80.75 V64 H44.375 V125 H8 Z" />
       <path d="M86.75 12 H123.125 V64 H159.5 V99 H86.75 Z" />
       <path d="M123.125 105 H159.5 V164 H86.75 V132 H123.125 Z" />
@@ -164,7 +91,6 @@ export default function RectangleScreensaver({ enabled, routeKey, projectHovered
       <path d="M365.375 380 H401.75 V365 H438.125 V394 H365.375 Z" />
       <path d="M444.125 365 H474.5 V380 H516.875 V394 H444.125 Z" />
       <path d="M522.875 365 H553.25 V394 H522.875 Z" />
-      </g>
     </svg>
   </div>, document.body);
 }

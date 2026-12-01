@@ -285,3 +285,75 @@
 @media (prefers-reduced-motion: reduce) {
   .rp-content-intro * { animation: none !important; }
 }
+
+/* Mobile refinements: shared spacing and desktop palette. */
+.rp-scroll { background: #f8f8f8; color: #383838; font-size: 14px; }
+.rp-main {
+  --rp-label: #ebebeb;
+  --rp-editorial-color: #202020;
+  --rp-meta-size: 13px;
+  --rp-title-size: 16px;
+  --rp-secondary-size: 14px;
+  --rp-row-padding: 5px;
+  --rp-indent: 85px;
+  --rp-number-size: 14px;
+  --rp-body-size: 16px;
+  font-size: var(--rp-body-size);
+}
+.rp-main .rp-project-toggle { font-size: var(--rp-title-size); gap: var(--rp-row-padding); }
+.rp-main .rp-project-toggle > .rp-title-line {
+  grid-template-columns: var(--rp-indent) minmax(0, 1fr) 8px;
+  align-items: center;
+  margin-bottom: 0;
+}
+.rp-main .rp-project-name { font-family: var(--rp-editorial-font); color: var(--rp-editorial-color); letter-spacing: 0; }
+.rp-project-dot { width: 8px; height: 8px; border-radius: 50%; justify-self: end; }
+.rp-main .rp-meta-line > span:last-child { white-space: pre-wrap; }
+.rp-main .rp-technologies-line > span { font-size: var(--rp-meta-size); }
+.rp-main .rp-expanded { padding: var(--rp-row-padding) 0; gap: var(--rp-spacing); }
+.rp-main .rp-description { display: grid; gap: var(--rp-spacing); }
+.rp-main .rp-description p { margin: 0; }
+.rp-main .rp-description .rp-preview { justify-self: end; margin: 0; font-size: var(--rp-secondary-size); color: #383838; }
+.rp-main .rp-preview:is(:hover, :focus-visible) { background: transparent; }
+.rp-main .rp-controls { font-size: var(--rp-meta-size); }
+.rp-main .rp-gallery-counter, .rp-main .rp-slide figcaption { font-size: var(--rp-meta-size); }
+.rp-main .rp-index-label > span { font-size: var(--rp-meta-size); color: #494949; }
+/* Remove the invisible 2.5px right inset of the final index square. */
+.rp-main .rp-index button:last-child { width: 17.5px; justify-items: end; }
+.rp-main .rp-index button:last-child .rp-index-label { left: auto; right: 0; transform: none; }
+
+/* Final mobile typography: edit the variables in Mobile refinements above. */
+.rp-main .rp-project-toggle > .rp-title-line {
+  display: grid;
+  grid-template-columns: var(--rp-indent) minmax(0, 1fr) 8px;
+  gap: 0;
+  align-items: center;
+  margin: 0;
+}
+.rp-main .rp-project-toggle .rp-project-name {
+  font-family: var(--rp-editorial-font);
+  font-size: var(--rp-title-size);
+  font-weight: 400 !important;
+  text-align: left;
+  letter-spacing: 0;
+}
+.rp-main .rp-project-toggle .rp-project-number {
+  font-family: var(--font-interface);
+  font-size: var(--rp-number-size);
+}
+.rp-main .rp-project-toggle > .rp-meta-line > span { font-size: var(--rp-meta-size); }
+.rp-main .rp-header > button,
+.rp-main .rp-introduction,
+.rp-main .rp-description p,
+.rp-main .rp-footer { font-size: var(--rp-body-size); }
+
+/* Keep the bottom of the content anchored during collapse. */
+.rp-main .rp-project-reveal { display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; }
+.rp-main .rp-project-reveal > .rp-reveal-inner { flex: 0 0 auto; min-width: 0; width: 100%; }
+.rp-main .rp-introduction .rp-indented,
+.rp-main .rp-contact-section .rp-contact { margin-left: var(--rp-indent); }
+.rp-main .rp-introduction .rp-indented { max-width: calc(100% - var(--rp-indent)); }
+.rp-main .rp-introduction button, .rp-main .rp-introduction a { font-size: var(--rp-body-size); }
+
+/* Prevent native scroll anchoring from competing with the synchronized close. */
+.rp-scroll { overflow-anchor: none; }
