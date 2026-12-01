@@ -275,7 +275,7 @@ function scrollToProject(id) {
             {projects.map((p,i) => <article key={p.id} ref={el => { rows.current[p.id] = el; }} className={`rp-project ${active === p.id || closing === p.id ? "is-open" : ""}`} style={{ "--row-index": i }}>
               <button className="rp-project-toggle" type="button" aria-expanded={active === p.id} onClick={() => toggle(p.id)}>
                 <span className="rp-title-line"><span className="rp-project-number">({p.number})</span><span className="rp-project-name">{p.title}</span><span className="rp-project-dot" aria-hidden="true" style={{ backgroundColor: projectColor(p.id) }} /></span>
-                <span className="rp-meta-line"><span>{p.id === "litteria" ? "Completed" : "Ongoing"}</span><span>{(Array.isArray(p.categories) ? p.categories : (p.categories || "").split(",")).map(c => c.trim()).join("  ")}</span></span>
+                <span className="rp-meta-line"><span>{p.id === "litteria" ? "Completed" : "Ongoing"}</span><span>{(Array.isArray(p.categories) ? p.categories : (p.categories || "").split(",")).map(c => c.trim()).filter(Boolean).join(" ")}</span></span>
               </button>
               <Reveal projectReveal open={active === p.id} onExitComplete={() => finishClose(p.id)}>
                 {p.technologies && (

@@ -357,3 +357,19 @@
 
 /* Prevent native scroll anchoring from competing with the synchronized close. */
 .rp-scroll { overflow-anchor: none; }
+
+/* Consistent project metadata in both accordion states. */
+.rp-main { --rp-meta-gap: 6px; }
+.rp-main .rp-project .rp-project-toggle > .rp-meta-line {
+  gap: var(--rp-meta-gap);
+}
+.rp-main .rp-project .rp-project-toggle > .rp-meta-line > span,
+.rp-main .rp-project.is-open .rp-project-toggle > .rp-meta-line > span,
+.rp-main .rp-project .rp-technologies-line > span {
+  background: transparent;
+  padding: 0;
+  font-size: var(--rp-meta-size);
+  letter-spacing: 0;
+}
+.rp-main .rp-project .rp-technologies-line { gap: var(--rp-meta-gap); }
+.rp-main .rp-project .rp-meta-line > span:last-child { white-space: normal; }
