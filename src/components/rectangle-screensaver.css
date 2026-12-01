@@ -71,3 +71,4 @@
 body:has(.navigation-overlay.is-visual-experiments) .portfolio-screensaver {
     opacity: 0;
 }
+body:has(.navigation-overlay) .portfolio-screensaver { opacity: 0; }

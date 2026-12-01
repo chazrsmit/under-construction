@@ -335,7 +335,7 @@ function DesktopHome() {
       {/* GLOBAL CUSTOM CURSOR */}
 
       <CustomCursor />
-      {tableMode && <RectangleScreensaver enabled={showContent && introPlayed && phase === "idle"} routeKey={activeProject || "home"} />}
+      {tableMode && <RectangleScreensaver enabled={showContent && introPlayed && phase === "idle"} routeKey={activeProject || "home"} projectHovered={!isDetail && Boolean(hoveredIndex)} />}
       {!isMobile && <CursorTrail enabled={showContent && phase === "idle"} />}
 
       {/* Animated HTML title */}

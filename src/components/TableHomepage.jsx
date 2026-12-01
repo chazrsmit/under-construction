@@ -2,7 +2,6 @@ import { useState, useEffect, useRef, useLayoutEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { compositionProjects, compositionSettings as settings } from './compositionData';
 import NavigationOverlay from './NavigationOverlay';
-import ProjectHoverLabels from './ProjectHoverLabels';
 
 const introDuration = 6.4;
 export function TableNavigation({ isDetail, onHome }) {
@@ -173,9 +172,6 @@ export default function TableHomepage({ projects, hovered, setHovered, onClick, 
             clearKey={clearKey}
         />
 
-        <ProjectHoverLabels
-            project={projects.find(p => p.id === hovered)}
-        />
 
         <div className="table-controls">
             <button

@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import "./rectangle-screensaver.css";
 
 const IDLE_MS = 2000;
-export default function RectangleScreensaver({ enabled, routeKey }) {
+export default function RectangleScreensaver({ enabled, routeKey, projectHovered = false }) {
   const [visible, setVisible] = useState(false);
   const [geometry, setGeometry] = useState({});
   useEffect(() => {
@@ -50,7 +50,7 @@ export default function RectangleScreensaver({ enabled, routeKey }) {
       document.removeEventListener("visibilitychange", reset);
     };
   }, [enabled, routeKey]);
-  return createPortal(<div className={`portfolio-screensaver ${enabled && visible ? "is-visible" : ""}`} aria-hidden="true" style={geometry}>
+  return createPortal(<div className={`portfolio-screensaver ${enabled && (visible || projectHovered) ? "is-visible" : ""}`} aria-hidden="true" style={geometry}>
     {["title", "about", "bridge", "right", "bottom"].map(name => <span key={name} className={`ss-${name}`} />)}
   </div>, document.body);
 }
