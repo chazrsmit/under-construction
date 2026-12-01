@@ -154,12 +154,12 @@
     /* Adjust these values to customize the details page. */
     --detail-text-color: #383838;
     --detail-font-weight: 300;
-    --detail-background: #f5f5f5;
+    --detail-background: #f8f8f8;
     --detail-pad-left: 16px;
     --detail-pad-right: 24px;
     --detail-pad-top: 67px;
     --detail-media-top: 170px;
-    --detail-title-size: 14px;
+    --detail-title-size: 13px;
     --detail-summary-size: 13px;
     --detail-description-size: 13px;
     --detail-status-size: 11px;
@@ -169,7 +169,7 @@
     --detail-counter-size: 11px;
     --detail-close-size: 12px;
     --detail-preview-size: 12px;
-    --detail-caption-size: 10px;
+    --detail-caption-size: 11px;
     --detail-title-gap: 26px;
     position: relative;
     width: 100%;
@@ -184,7 +184,7 @@
 
   .details-layer {
     overflow: hidden;
-    background: #f5f5f5;
+    background: #f8f8f8;
     pointer-events: none;
   }
 
@@ -255,7 +255,7 @@
     display: flex;
     flex-wrap: wrap;
     width: fit-content;
-    background: #dedede;
+    background: #ebebeb;
   }
 
   .detail-technology-label {
@@ -477,7 +477,7 @@
     --detail-top-nav-bottom: 38px;
     --detail-copy-width: 45%;
     --detail-carousel-height: min(35vh, 360px);
-    --detail-label-bg: #dedede;
+    --detail-label-bg: #ebebeb;
     overflow: hidden;
     color: #383838;
   }
@@ -658,4 +658,9 @@
   .home.table-mode .detail-editorial { --detail-copy-width: calc(4 * var(--grid-step) - var(--grid-gap)); }
   .home.table-mode .detail-carousel { left: var(--column-3); }
   .home.table-mode .detail-editorial-close { right: var(--grid-gutter); }
+}
+
+@media (min-width: 768px) {
+  .detail-desktop .detail-editorial-preview { text-transform: capitalize; }
+  .detail-desktop :is(.detail-tech-column span, .detail-technology-label) { text-transform: uppercase; }
 }

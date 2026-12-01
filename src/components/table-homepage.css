@@ -2,11 +2,11 @@
 @media (min-width: 768px) {
   /* 1. Design tokens and shared grid */
   .table-mode {
-    --table-bg: #f5f5f5;
+    --table-bg: #f8f8f8;
     --color-background: var(--table-bg);
     --table-rectangle: var(--rectangle-color);
     --rectangle-opacity: 0.6;
-    --table-label: #dedede;
+    --table-label: #ebebeb;
     --table-gutter: 16px;
     --table-top: 44%;
     --table-row: 4.7vh;
@@ -14,9 +14,9 @@
     --label-padding-x: 7px;
     --label-font-size: 11px;
     --nav-font-size: 13px;
-    --heading-font-size: 14px;
+    --heading-font-size: 12px;
     --cell-font-size: 13px;
-    --controls-font-size: 10px;
+    --controls-font-size: 11px;
     background: var(--table-bg);
     color: #383838;
     font-family: var(--font-main);
@@ -37,7 +37,7 @@
   }
 
   .home.desktop-homepage.table-mode:not(.project-detail-open) {
-    --table-bg: #f5f5f5;
+    --table-bg: #f8f8f8;
     --color-background: var(--table-bg);
     --table-top: 48.5%;
     --hover-label-extra-width: 180px;
@@ -452,9 +452,9 @@
   .table-mode :is(.table-site-name, .table-contact a, .table-experiments, .table-controls button, .detail-carousel-controls button:not(:disabled)):is(:hover, :focus-visible) { background-color: var(--table-label); }
   .table-mode .table-experiments::before { content: none; }
   .table-mode .table-detail-dropdown .table-dropdown-inner a:is(:hover, :focus-visible) .table-line-label,
-  .table-mode :is(.detail-editorial-preview, .detail-editorial-close, .detail-project-navigation button):is(:hover, :focus-visible) { background-color: #d3d3d3; opacity: 1; }
+  .table-mode :is(.detail-editorial-preview, .detail-editorial-close, .detail-project-navigation button):is(:hover, :focus-visible) { background-color: #ebebeb; opacity: 1; }
   .table-mode :is(.detail-editorial-preview, .detail-editorial-close, .detail-project-navigation button, .table-line-label) { transition: background-color .3s ease; }
-  .navigation-overlay.is-visual-experiments .navigation-overlay-close button:is(:hover, :focus-visible) { background: #dedede; }
+  .navigation-overlay.is-visual-experiments .navigation-overlay-close button:is(:hover, :focus-visible) { background: #ebebeb; }
 }
 
 @media (min-width: 768px) {
@@ -493,7 +493,7 @@
   right: 0;
 
   padding: 4px 7px;
-  background: #dedede;
+  background: #ebebeb;
   white-space: nowrap;
 
   opacity: 0;
@@ -506,7 +506,7 @@
 }
 
 .table-language-french:is(:hover, :focus-visible) {
-  background: #dedede;
+  background: #ebebeb;
 }
 
 .table-language-french:is(:hover, :focus-visible)
@@ -558,15 +558,21 @@
 @media (min-width: 768px) {
   .home.table-mode .table-project-row.active :is(.table-number, .table-cover) {
     z-index: 100012;
-    background: var(--table-label);
+    background: var(--table-bg);
   }
   .home.table-mode .table-animation-started .table-controls {
     z-index: 100030;
   }
   .home.table-mode .table-animation-started .table-controls button {
-    background: var(--table-bg);
+    background: var(--table-label);
   }
   .home.table-mode .table-animation-started .table-controls button:hover {
     background: var(--table-label);
   }
+}
+
+@media (min-width: 768px) {
+  /* Hovered photographs and trails above all homepage content; controls and cursor remain usable. */
+  .home.table-mode:not(.project-detail-open) .table-home:has(.table-project-row.active) .table-photos { z-index: 100025; }
+  .home.table-mode .table-animation-started .table-controls { z-index: 100030; }
 }
