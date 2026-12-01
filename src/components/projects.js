@@ -93,6 +93,24 @@ export function getProjects(isMobile) {
           caption: "",
           width: "100%",
         },
+        {
+          type: "image",
+          src: "images/attuned-hover-1.png",
+          caption: "",
+          width: "100%",
+        },
+        {
+          type: "image",
+          src: "images/attuned-hover-2.png",
+          caption: "",
+          width: "100%",
+        },
+        {
+          type: "image",
+          src: "images/attuned-hover-3.png",
+          caption: "",
+          width: "100%",
+        },
       ],
     },
     {
@@ -126,6 +144,24 @@ export function getProjects(isMobile) {
         {
           type: "image",
           src: "images/La CoEH - mobile mockups.png",
+          caption: "",
+          width: "100%",
+        },
+        {
+          type: "image",
+          src: "images/lacoeh-hover-1.png",
+          caption: "",
+          width: "100%",
+        },
+        {
+          type: "image",
+          src: "images/lacoeh-hover-2.png",
+          caption: "",
+          width: "100%",
+        },
+        {
+          type: "image",
+          src: "images/lacoeh-hover-3.png",
           caption: "",
           width: "100%",
         },
@@ -165,6 +201,24 @@ export function getProjects(isMobile) {
           caption: "",
           width: "100%",
         },
+        {
+          type: "image",
+          src: "images/napoli-hover-1.png",
+          caption: "",
+          width: "100%",
+        },
+        {
+          type: "image",
+          src: "images/napoli-hover-2.png",
+          caption: "",
+          width: "100%",
+        },
+        {
+          type: "image",
+          src: "images/napoli-hover-3.png",
+          caption: "",
+          width: "100%",
+        },
       ],
     },
     {
@@ -198,6 +252,24 @@ export function getProjects(isMobile) {
         {
           type: "image",
           src: "images/Oh word - mobile mockups.png",
+          caption: "",
+          width: "100%",
+        },
+        {
+          type: "image",
+          src: "images/ohword-hover-1.png",
+          caption: "",
+          width: "100%",
+        },
+        {
+          type: "image",
+          src: "images/ohword-hover-2.png",
+          caption: "",
+          width: "100%",
+        },
+        {
+          type: "image",
+          src: "images/ohword-hover-3.png",
           caption: "",
           width: "100%",
         },
@@ -237,6 +309,24 @@ export function getProjects(isMobile) {
           caption: "",
           width: "100%",
         },
+        {
+          type: "image",
+          src: "images/aday-hover-1.png",
+          caption: "",
+          width: "100%",
+        },
+        {
+          type: "image",
+          src: "images/aday-hover-2.png",
+          caption: "",
+          width: "100%",
+        },
+        {
+          type: "image",
+          src: "images/aday-hover-3.png",
+          caption: "",
+          width: "100%",
+        },
       ],
     },
         {
@@ -270,6 +360,24 @@ export function getProjects(isMobile) {
         {
           type: "image",
           src: "images/Agendive - mobile mockups.png",
+          caption: "",
+          width: "100%",
+        },
+        {
+          type: "image",
+          src: "images/agendive-hover-1.png",
+          caption: "",
+          width: "100%",
+        },
+        {
+          type: "image",
+          src: "images/agendive-hover-2.png",
+          caption: "",
+          width: "100%",
+        },
+        {
+          type: "image",
+          src: "images/agendive-hover-3.png",
           caption: "",
           width: "100%",
         },

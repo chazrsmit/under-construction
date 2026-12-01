@@ -311,7 +311,7 @@
   .table-controls {
     position: absolute;
     right: 16px;
-    top: calc(var(--table-top) + var(--table-height) + 24px);
+    top: calc(var(--table-top) + var(--table-height) + 32px);
     display: flex;
     flex-direction: column;
     align-items: flex-end;

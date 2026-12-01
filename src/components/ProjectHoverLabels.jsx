@@ -1,6 +1,6 @@
 import { useLayoutEffect, useState, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import './project-hover-labels.css';
 
 // 1 = regular grid; 2 = staggered grid.
@@ -35,7 +35,7 @@ const compositions = {
 const columnScores = { "var(--column-1)": 0, "var(--column-2)": 25, "var(--hover-column-6)": 37.5, "var(--column-3)": 50, "var(--column-4)": 75, "var(--column-5)": 87.5 };
 const diagonalScore = ([x, y]) => (typeof x === "number" ? x : columnScores[x] ?? Number(x.match(/\+ (\d+) \*/)?.[1] || 0) * 12.5) - y;
 
-export default function ProjectHoverLabels({ project }) {
+function HoverComposition({ project }) {
   const reducedMotion = useReducedMotion();
 
   /* Previously used category labels; retained for future layouts.
@@ -94,23 +94,35 @@ export default function ProjectHoverLabels({ project }) {
 
   if (!project || typeof document === 'undefined') return null;
 
-  return createPortal(
+  return (
     <div key={project.id} className="project-hover-labels" aria-hidden="true">
       <div ref={probe} className="project-hover-label-probe" style={{ position: 'absolute', visibility: 'hidden', whiteSpace: 'nowrap', width: 'max-content', padding: '4px 0', transform: 'translateY(-50%)' }}>{name}</div>
       {(layout.name === name ? layout.positions : []).map(([x, y, type], index) => (
-        <motion.div
+        <div
           key={`${x}-${y}`}
           className="project-hover-label"
           style={{ left: typeof x === "number" ? `${x}%` : x, top: `${y}%` }}
-          initial={{ gridTemplateColumns: reducedMotion ? '1fr' : '0fr' }}
-          animate={{ gridTemplateColumns: '1fr' }}
-          transition={{ duration: reducedMotion ? 0 : LABEL_DURATION,
-            delay: reducedMotion ? 0 : LABEL_DELAY + index * LABEL_STAGGER,
-            ease: 'easeInOut' }}
         >
-          <span><span>{name}</span></span>
-        </motion.div>
+          <motion.span
+            initial={{ clipPath: reducedMotion ? 'inset(0% 0% 0% 0%)' : 'inset(0% 100% 0% 0%)' }}
+            animate={{ clipPath: 'inset(0% 0% 0% 0%)' }}
+            exit={{ clipPath: 'inset(0% 0% 0% 100%)', transition: { duration: reducedMotion ? 0 : LABEL_DURATION, delay: 0, ease: 'easeInOut' } }}
+            transition={{ duration: reducedMotion ? 0 : LABEL_DURATION,
+              delay: reducedMotion ? 0 : LABEL_DELAY + index * LABEL_STAGGER,
+              ease: 'easeInOut' }}
+          ><span>{name}</span></motion.span>
+        </div>
       ))}
-    </div>, document.body
+    </div>
+  );
+}
+
+export default function ProjectHoverLabels({ project }) {
+  if (typeof document === 'undefined') return null;
+  return createPortal(
+    <AnimatePresence mode="sync">
+      {project && <HoverComposition key={project.id} project={project} />}
+    </AnimatePresence>,
+    document.body
   );
 }
