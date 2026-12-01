@@ -152,7 +152,7 @@
 @media (min-width: 768px) {
   .detail-desktop {
     /* Adjust these values to customize the details page. */
-    --detail-text-color: #494949;
+    --detail-text-color: #383838;
     --detail-font-weight: 300;
     --detail-background: #f8f8f8;
     --detail-pad-left: 16px;
@@ -241,7 +241,7 @@
 
   .detail-category-label,
   .detail-status-label {
-    border: 1px solid #494949;
+    border: 1px solid #383838;
     background: transparent;
     color: var(--detail-text-color);
     font-size: var(--detail-category-size);
@@ -479,7 +479,7 @@
     --detail-carousel-height: min(35vh, 360px);
     --detail-label-bg: #dedede;
     overflow: hidden;
-    color: #494949;
+    color: #383838;
   }
 .detail-editorial-copy {
   position: absolute;
@@ -635,7 +635,7 @@
   .home.table-mode .detail-editorial-title > span:last-child,
   .home.table-mode .detail-editorial-description p {
     font-family: var(--desktop-editorial-font, "Xanh Mono", monospace);
-    color: var(--desktop-editorial-color, #303030);
+    color: var(--desktop-editorial-color, #202020);
   }
   .home.table-mode .detail-carousel-controls button {
     font-family: var(--font-interface);
@@ -652,4 +652,10 @@
     background: transparent;
     opacity: .65;
   }
+}
+
+@media (min-width: 768px) {
+  .home.table-mode .detail-editorial { --detail-copy-width: calc(4 * var(--grid-step) - var(--grid-gap)); }
+  .home.table-mode .detail-carousel { left: var(--column-3); }
+  .home.table-mode .detail-editorial-close { right: var(--grid-gutter); }
 }

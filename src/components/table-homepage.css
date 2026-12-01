@@ -5,7 +5,7 @@
     --table-bg: #f8f8f8;
     --color-background: var(--table-bg);
     --table-rectangle: var(--rectangle-color);
-    --rectangle-opacity: 0.7;
+    --rectangle-opacity: 0.6;
     --table-label: #dedede;
     --table-gutter: 16px;
     --table-top: 44%;
@@ -18,20 +18,22 @@
     --cell-font-size: 13px;
     --controls-font-size: 10px;
     background: var(--table-bg);
-    color: #494949;
+    color: #383838;
     font-family: var(--font-main);
   }
 
   .home.table-mode,
   .project-hover-labels {
     --grid-gutter: 16px;
+    --grid-gap: 12px;
+    --grid-column-width: calc((100vw - 2 * var(--grid-gutter) - 7 * var(--grid-gap)) / 8);
+    --grid-step: calc(var(--grid-column-width) + var(--grid-gap));
     --grid-index-width: 140px;
-    --grid-step: calc((100vw - 2 * var(--grid-gutter) - var(--grid-index-width)) / 4);
     --column-1: var(--grid-gutter);
-    --column-2: calc(var(--column-1) + var(--grid-step));
-    --column-3: calc(var(--column-2) + var(--grid-step));
-    --column-4: calc(var(--column-3) + var(--grid-step));
-    --column-5: calc(var(--column-4) + var(--grid-step));
+    --column-2: calc(var(--column-1) + 2 * var(--grid-step));
+    --column-3: calc(var(--column-1) + 4 * var(--grid-step));
+    --column-4: calc(var(--column-1) + 6 * var(--grid-step));
+    --column-5: calc(100vw - var(--grid-gutter) - var(--grid-index-width));
   }
 
   .home.desktop-homepage.table-mode:not(.project-detail-open) {
@@ -42,10 +44,10 @@
     --table-row: 4.65vh;
     --table-height: calc(8 * var(--table-row));
     --table-bottom: calc(100% - var(--table-top) - var(--table-height));
-    --about-width: min(19vw, calc(var(--grid-step) - 12px));
+    --about-width: var(--grid-column-width);
     --rectangle-top-offset: 18px;
     --rectangle-bottom-offset: -18px;
-    --rectangle-opacity: .7;
+    --rectangle-opacity: .6;
   }
 
   .table-mode :is(.gradient-squares, .intro-link, .construction) {
@@ -94,7 +96,7 @@
 
   /* Details navigation: same grid, independently expanding labels */
   .table-mode.project-detail-open {
-    --about-width: min(19vw, calc(var(--grid-step) - 12px));
+    --about-width: var(--grid-column-width);
     --detail-dropdown-duration: .4s;
   }
   .table-mode.project-detail-open .table-detail-dropdown {
@@ -234,7 +236,7 @@
 
   .table-grid {
     display: grid;
-    grid-template-columns: var(--grid-step) calc(3 * var(--grid-step)) var(--grid-index-width);
+    grid-template-columns: calc(2 * var(--grid-step)) minmax(0, 1fr) var(--grid-index-width);
     align-items: center;
     width: 100%;
     height: var(--table-row);
@@ -517,8 +519,8 @@
 @media (min-width: 768px) {
   .home.table-mode {
     --desktop-editorial-font: "Xanh Mono", var(--font-interface);
-    --desktop-editorial-color: #303030;
-    --desktop-interface-color: #494949;
+    --desktop-editorial-color: #202020;
+    --desktop-interface-color: #383838;
     color: var(--desktop-interface-color);
   }
   .home.table-mode :is(.table-nav, .table-footer, .table-base-name, .table-base) {
@@ -539,4 +541,15 @@
   .home.table-mode .detail-carousel-controls button:is(:hover, :focus-visible) {
     background: transparent;
   }
+}
+
+@media (min-width: 768px) {
+  .home.table-mode .table-nav :is(.table-experiments, .table-contact a):is(:hover, :focus-visible) {
+    font-family: var(--font-interface);
+    color: var(--desktop-interface-color);
+  }
+  .home.table-mode .table-rectangle-left { width: var(--left-band-width, 133px); }
+  .home.table-mode .table-rectangle-right { width: var(--right-band-width, var(--grid-index-width)); }
+  .home.table-mode .table-rectangles { transition: opacity .65s ease; }
+  body:has(.portfolio-screensaver.is-visible) .home.table-mode .table-rectangles { opacity: 0; }
 }

@@ -25,7 +25,7 @@ export function TableNavigation({ isDetail, onHome }) {
                     <span className="table-dropdown-heading">Hi!</span>
                     <div className="table-dropdown-reveal">
                         <div className="table-dropdown-inner">
-                            <p><span className="table-line-label">I’m a web designer and developer with a background in cultural communications working at the intersection of arts and socially-driven projects.</span></p>
+                            <p><span className="table-line-label">I’m a web designer and developer with a background in cultural communications working at the intersection of arts and coding.</span></p>
                             <p><span className="table-line-label">This website is iteration 1.1, constantly shapeshifting as my work evolves.</span></p>
                         </div>
                     </div>
@@ -43,7 +43,7 @@ export function TableNavigation({ isDetail, onHome }) {
             </>
         ) : (
             <>
-        <div className="table-about" tabIndex={0} data-link-cursor>Hi, I’m a web designer<br />and developer<span className="table-ellipsis"> (...)</span><div className="table-more"> with a background in cultural communications working at the intersection of arts and socially-driven projects.<p>This website is iteration 1.1, constantly shapeshifting as my work evolves.</p>{!isDetail && <button className="table-experiments" onClick={() => setOverlay(true)}>Some visual experiments.</button>}</div></div>
+        <div className="table-about" tabIndex={0} data-link-cursor>Hi, I’m a web designer and developer<span className="table-ellipsis"> (...)</span><div className="table-more"> with a background in cultural communications working at the intersection of arts and coding.<p>This website is iteration 1.1, constantly shapeshifting as my work evolves.</p>{!isDetail && <button className="table-experiments" onClick={() => setOverlay(true)}>Some visual experiments.</button>}</div></div>
         <div className="table-contact" tabIndex={0} data-link-cursor><span className="table-contact-heading">Let’s talk!</span><div className="table-more"><a href="mailto:hello@charlottesmit.com">email</a><a href="https://instagram.com/char__smit" target="_blank" rel="noreferrer">@char__smit</a><a href="https://github.com/chazrsmit" target="_blank" rel="noreferrer">github</a></div></div>
             </>
         )}
