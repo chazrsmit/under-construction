@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import "./rectangle-screensaver.css";
 
-const IDLE_MS = 2000;
+const IDLE_MS = 5000;
 export default function RectangleScreensaver({ enabled, routeKey, projectHovered = false, idleEnabled = true }) {
   const [visible, setVisible] = useState(false);
   const [bands, setBands] = useState({ title: 72.75, about: 72.75, indexX: 559.25 });

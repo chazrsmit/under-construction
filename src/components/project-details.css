@@ -662,5 +662,15 @@
 
 @media (min-width: 768px) {
   .detail-desktop .detail-editorial-preview { text-transform: capitalize; }
-  .detail-desktop :is(.detail-tech-column span, .detail-technology-label) { text-transform: uppercase; }
+  .detail-desktop :is(.detail-tech-column span, .detail-technology-label) { text-transform: capitalize; }
+}
+
+@media (min-width: 768px) {
+  .detail-desktop :is(.detail-editorial-preview, .detail-editorial-close, .detail-project-navigation button, .detail-preview-link) {
+    transition: background-color .3s ease, opacity .3s ease;
+  }
+  .detail-desktop :is(.detail-editorial-preview, .detail-editorial-close, .detail-project-navigation button, .detail-preview-link):is(:hover, :focus-visible) {
+    background-color: transparent;
+    opacity: 1;
+  }
 }

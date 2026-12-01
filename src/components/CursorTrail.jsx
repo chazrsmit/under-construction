@@ -42,8 +42,7 @@ export default function CursorTrail({ enabled = true }) {
     if (
       !media.matches ||
       reduced.matches ||
-      e.pointerType === "touch" ||
-      document.querySelector(".portfolio-screensaver.is-visible")
+      e.pointerType === "touch"
     ) {
       last = null;
       return;

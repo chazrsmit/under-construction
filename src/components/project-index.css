@@ -16,7 +16,7 @@
     align-items: flex-start;
     gap: 2px;
 
-    z-index: 60;
+    z-index: 100035;
   }
 
   .project-index-item {

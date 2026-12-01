@@ -77,9 +77,7 @@ export default function PageTransition({
         ? { x: phase === "cover" ? "0%" : end, y: 0 }
         : { x: 0, y: phase === "cover" ? "0%" : "-100%" }}
       transition={{
-        duration: horizontal
-          ? (phase === "cover" ? 0.48 : 0.7)
-          : (phase === "cover" ? 0.8 : 0.95),
+        duration: phase === "cover" ? 1.05 : 1.25,
 
         delay: phase === "reveal" ? 0.15 : 0,
 

@@ -40,7 +40,6 @@
     --table-bg: #f8f8f8;
     --color-background: var(--table-bg);
     --table-top: 48.5%;
-    --hover-label-extra-width: 180px;
     --table-row: 4.65vh;
     --table-height: calc(8 * var(--table-row));
     --table-bottom: calc(100% - var(--table-top) - var(--table-height));
@@ -97,7 +96,7 @@
   /* Details navigation: same grid, independently expanding labels */
   .table-mode.project-detail-open {
     --about-width: var(--grid-column-width);
-    --detail-dropdown-duration: .4s;
+    --detail-dropdown-duration: .6s;
   }
   .table-mode.project-detail-open .table-detail-dropdown {
     display: block;
@@ -438,12 +437,10 @@
 }
 
 @media (min-width: 768px) {
-  .table-project-row.active .table-cover > span { padding-right: calc(var(--label-padding-x) + var(--hover-label-extra-width)); }
-  .table-project-row.active .table-reveal > span { padding-right: var(--hover-label-extra-width); }
   .table-reveal > span { transition: padding .4s ease; }
   .table-footer { position: absolute; bottom: 14px; left: var(--grid-gutter); right: var(--grid-gutter); display: flex; justify-content: space-between; align-items: flex-end; z-index: 70; font-size: var(--nav-font-size); pointer-events: none; }
   .table-credits { position: relative; pointer-events: auto; width: max-content; }
-  .table-credits .table-dropdown-reveal { --detail-dropdown-duration: .4s; position: absolute; bottom: 100%; left: 0; width: max-content; }
+  .table-credits .table-dropdown-reveal { --detail-dropdown-duration: .6s; position: absolute; bottom: 100%; left: 0; width: max-content; }
   .table-credits:is(:hover, :focus-within) .table-dropdown-reveal { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
   .table-credits:is(:hover, :focus-within) .table-dropdown-heading { background: var(--table-label); }
   .table-intro-playing .table-footer { animation: table-fade .7s 1.6s both; }
@@ -575,4 +572,41 @@
   /* Hovered photographs and trails above all homepage content; controls and cursor remain usable. */
   .home.table-mode:not(.project-detail-open) .table-home:has(.table-project-row.active) .table-photos { z-index: 100025; }
   .home.table-mode .table-animation-started .table-controls { z-index: 100030; }
+}
+
+@media (min-width: 768px) {
+  /* The actual grid cell determines the maximum reveal width. */
+  .table-project-row .table-cell { --hover-width: calc(100% - var(--grid-gap)); }
+  .table-project-row .table-cell:last-child { --hover-width: 100%; }
+  .table-project-row .table-number {
+    width: calc(2ch + 2 * var(--label-padding-x));
+    transition: width .4s ease;
+    overflow: hidden;
+  }
+  .table-project-row.active .table-number { width: var(--hover-width); }
+  .table-number > span:first-child { flex: 0 0 auto; }
+  .table-number .table-reveal { flex: 1; min-width: 0; }
+  .table-project-row .table-cover { width: 0; overflow: hidden; transition: width .4s ease; }
+  .table-project-row.active .table-cover { width: var(--hover-width); }
+  .home.desktop-homepage.table-mode .project-index { z-index: 100035; }
+  .project-detail-open .table-detail-dropdown .table-dropdown-inner > * {
+    opacity: 0;
+    transform: translateY(4px);
+    clip-path: inset(0 0 100% 0);
+    transition: opacity .4s ease, transform .4s ease, clip-path .65s linear;
+  }
+  .project-detail-open .table-detail-dropdown:is(:hover, :focus-within) .table-dropdown-inner > * {
+    opacity: 1;
+    transform: translateY(0);
+    clip-path: inset(0);
+    transition-delay: calc(var(--reveal-order, 0) * 80ms);
+  }
+  .table-dropdown-inner > :nth-child(2) { --reveal-order: 1; }
+  .table-dropdown-inner > :nth-child(3) { --reveal-order: 2; }
+  .project-detail-open .table-contact a .table-line-label { transition: background-color .3s ease; }
+  .project-detail-open .table-contact a:is(:hover, :focus-visible) .table-line-label { background-color: transparent; }
+  .project-detail-open .table-contact a:is(:hover, :focus-visible) { background-color: transparent; }
+  @media (prefers-reduced-motion: reduce) {
+    .project-detail-open .table-detail-dropdown .table-dropdown-inner > * { transition: none; }
+  }
 }
