@@ -164,10 +164,11 @@ function DesktopHome() {
 
   const {
   phase,
+  direction,
   transitionTo,
   handleCovered,
   handleRevealed,
-} = usePageTransition(navigate, isMobile);
+} = usePageTransition(navigate, isMobile, activeProject);
 
   const projectsData = getProjects(isMobile);
 
@@ -321,7 +322,9 @@ function DesktopHome() {
       return;
     }
 
-    transitionTo(`/project/${project.id}`);
+    const currentIndex = projectsData.findIndex(p => p.id === activeProject);
+    const targetIndex = projectsData.findIndex(p => p.id === project.id);
+    transitionTo(`/project/${project.id}`, targetIndex < currentIndex ? "previous" : "next");
   };
 
   return (
@@ -335,7 +338,7 @@ function DesktopHome() {
       {/* GLOBAL CUSTOM CURSOR */}
 
       <CustomCursor />
-      {tableMode && <RectangleScreensaver enabled={showContent && introPlayed && phase === "idle"} routeKey={activeProject || "home"} projectHovered={!isDetail && Boolean(hoveredIndex)} />}
+      {tableMode && <RectangleScreensaver enabled={showContent && introPlayed && phase === "idle"} routeKey={activeProject || "home"} idleEnabled={isDetail} projectHovered={!isDetail && Boolean(hoveredIndex)} />}
       {!isMobile && <CursorTrail enabled={showContent && phase === "idle"} />}
 
       {/* Animated HTML title */}
@@ -851,6 +854,7 @@ function DesktopHome() {
       </AnimatePresence>
       <PageTransition
   phase={phase}
+  direction={direction}
   onCovered={handleCovered}
   onRevealed={handleRevealed}
 />

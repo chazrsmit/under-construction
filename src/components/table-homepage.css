@@ -2,7 +2,7 @@
 @media (min-width: 768px) {
   /* 1. Design tokens and shared grid */
   .table-mode {
-    --table-bg: #f8f8f8;
+    --table-bg: #f5f5f5;
     --color-background: var(--table-bg);
     --table-rectangle: var(--rectangle-color);
     --rectangle-opacity: 0.6;
@@ -37,7 +37,7 @@
   }
 
   .home.desktop-homepage.table-mode:not(.project-detail-open) {
-    --table-bg: #f8f8f8;
+    --table-bg: #f5f5f5;
     --color-background: var(--table-bg);
     --table-top: 48.5%;
     --hover-label-extra-width: 180px;
@@ -552,4 +552,21 @@
   .home.table-mode .table-rectangle-right { width: var(--right-band-width, var(--grid-index-width)); }
   .home.table-mode .table-rectangles { transition: opacity .65s ease; }
   body:has(.portfolio-screensaver.is-visible) .home.table-mode .table-rectangles { opacity: 0; }
+}
+
+/* Desktop active layers: above the rectangle veil and photograph canvas. */
+@media (min-width: 768px) {
+  .home.table-mode .table-project-row.active :is(.table-number, .table-cover) {
+    z-index: 100012;
+    background: var(--table-label);
+  }
+  .home.table-mode .table-animation-started .table-controls {
+    z-index: 100030;
+  }
+  .home.table-mode .table-animation-started .table-controls button {
+    background: var(--table-bg);
+  }
+  .home.table-mode .table-animation-started .table-controls button:hover {
+    background: var(--table-label);
+  }
 }

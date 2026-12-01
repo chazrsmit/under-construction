@@ -220,7 +220,7 @@ function ProjectNavigation({
         type="button"
         aria-label={`Previous project: ${previousProject.title}`}
         onClick={() =>
-          transitionTo(`/project/${previousProject.id}`)
+          transitionTo(`/project/${previousProject.id}`, "previous")
         }
       >
         ← {previousProject.title}
@@ -234,7 +234,7 @@ function ProjectNavigation({
         type="button"
         aria-label={`Next project: ${nextProject.title}`}
         onClick={() =>
-          transitionTo(`/project/${nextProject.id}`)
+          transitionTo(`/project/${nextProject.id}`, "next")
         }
       >
         {nextProject.title} →

@@ -1,8 +1,8 @@
 .page-transition {
   position: fixed;
+  inset: 0;
   background: #ebebeb;
   z-index: 110000;
   pointer-events: auto;
-
-  will-change: top, bottom, left, right;
+  will-change: transform;
 }

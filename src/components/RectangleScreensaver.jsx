@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import "./rectangle-screensaver.css";
 
 const IDLE_MS = 2000;
-export default function RectangleScreensaver({ enabled, routeKey, projectHovered = false }) {
+export default function RectangleScreensaver({ enabled, routeKey, projectHovered = false, idleEnabled = true }) {
   const [visible, setVisible] = useState(false);
   const [bands, setBands] = useState({ title: 72.75, about: 72.75, indexX: 559.25 });
   useLayoutEffect(() => {
@@ -31,7 +31,7 @@ export default function RectangleScreensaver({ enabled, routeKey, projectHovered
     const reset = () => {
       clearTimeout(timer);
       setVisible(false);
-      if (enabled && !blocked() && !document.hidden) {
+      if (enabled && idleEnabled && !blocked() && !document.hidden) {
         timer = setTimeout(() => { if (!blocked() && !document.hidden) setVisible(true); }, IDLE_MS);
       }
     };
@@ -52,8 +52,8 @@ export default function RectangleScreensaver({ enabled, routeKey, projectHovered
       events.forEach(event => window.removeEventListener(event, reset));
       document.removeEventListener("visibilitychange", reset);
     };
-  }, [enabled, routeKey]);
-  return createPortal(<div className={`portfolio-screensaver ${enabled && (visible || projectHovered) ? "is-visible" : ""}`} aria-hidden="true">
+  }, [enabled, routeKey, idleEnabled]);
+  return createPortal(<div className={`portfolio-screensaver ${enabled && ((idleEnabled && visible) || projectHovered) ? "is-visible" : ""}`} aria-hidden="true">
     <svg viewBox="8 0 624 416" preserveAspectRatio="none" className="ss-composition">
       <path d="M8 12 H80.75 V64 H44.375 V125 H8 Z" />
       <path d="M86.75 12 H123.125 V64 H159.5 V99 H86.75 Z" />

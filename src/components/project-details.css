@@ -154,7 +154,7 @@
     /* Adjust these values to customize the details page. */
     --detail-text-color: #383838;
     --detail-font-weight: 300;
-    --detail-background: #f8f8f8;
+    --detail-background: #f5f5f5;
     --detail-pad-left: 16px;
     --detail-pad-right: 24px;
     --detail-pad-top: 67px;
@@ -184,7 +184,7 @@
 
   .details-layer {
     overflow: hidden;
-    background: #f8f8f8;
+    background: #f5f5f5;
     pointer-events: none;
   }
 
