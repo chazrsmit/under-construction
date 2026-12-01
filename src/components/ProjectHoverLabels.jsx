@@ -11,7 +11,9 @@ const LABEL_DURATION = 0.4;
 // Coordinates are percentages of viewport width and height.
 // Each entry: [x, y, content type].
 const compositions = {
-  1: [7.6, 46.3, 91.5].flatMap(y =>
+  // Previous three-row layout: [7.6, 46.3, 91.5]
+  // SVG rectangle grid: y = 64, 164, 257, 380 in a 416-unit viewBox.
+  1: [64, 164, 257, 380].map(y => y / 416 * 100).flatMap(y =>
     [1, 2, 3, 4, 5].map(column => [`var(--column-${column})`, y, 'name'])
   ),
   2: [

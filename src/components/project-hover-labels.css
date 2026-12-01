@@ -27,7 +27,8 @@
 
 .project-hover-label > span > span {
   display: block;
-  padding: 4px 7px;
+  /* padding: 4px 7px; */
+  padding: 4px 0;
 }
 
 @media (max-width: 767px) {
