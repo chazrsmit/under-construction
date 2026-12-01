@@ -324,7 +324,7 @@
   .table-controls button { text-transform: uppercase; }
   .table-controls button:hover { background: var(--table-label); }
   /* 7. Entrance animation (homepage only) */
-  .table-intro-playing .table-rectangles { z-index: 95; }
+  .table-intro-playing .table-rectangles { z-index: 2147483647; }
   .table-intro-playing .table-rectangle {
     animation: table-bands 5.8s var(--band-delay) both;
   }
