@@ -498,3 +498,30 @@
 .rp-scroll * {
   -webkit-tap-highlight-color: transparent;
 }
+
+/* Uniform carousel slides */
+.rp-main {
+  --rp-slide-height: clamp(200px, 60vw, 480px);  /* same height for every slide */
+  --rp-slide-fit: contain;                       /* "cover" fills and crops instead */
+  --rp-media-text-gap: 10px;                     /* media -> text */
+  --rp-counter-gap: 4px;                         /* controls -> media */
+}
+.rp-main .rp-gallery-track { align-items: flex-start; }
+.rp-main .rp-slide .preview-media {
+  aspect-ratio: auto !important;  /* beats PreviewMedia's inline style */
+  width: 100%;
+  height: var(--rp-slide-height);
+  max-height: none;
+}
+.rp-main .rp-slide .preview-media .preview-media-full,
+.rp-main .rp-slide .preview-media .preview-media-placeholder {
+  object-fit: var(--rp-slide-fit);
+  object-position: center;
+}
+
+/* Tighter vertical spacing */
+.rp-main .rp-expanded { padding: 4px 0 8px; gap: var(--rp-media-text-gap); }
+.rp-main .rp-gallery-counter { margin: 0 0 var(--rp-counter-gap); gap: 10px; }
+.rp-main .rp-gallery-counter button { min-height: 0; line-height: 1; padding: 2px 6px; font-size: 16px; }
+.rp-main .rp-slide figcaption { margin-top: 4px; }
+.rp-main .rp-description { gap: 8px; }
