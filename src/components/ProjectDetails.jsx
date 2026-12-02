@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, useLayoutEffect } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Navigate, useOutletContext, useParams } from "react-router-dom";
 import { asset } from "./projects";
+import PreviewMedia from "./PreviewMedia";
 import lqip from "./lqip.json";
 import "./project-details.css";
 
@@ -52,7 +53,7 @@ function BlurImage({ src, alt, priority }) {
       className={`blur-image ${loaded ? "is-loaded" : ""}`}
       style={{ aspectRatio: ratio }}
     >
-      {placeholder && (
+      {placeholder && !loaded && (
         <img
           className="blur-image__placeholder"
           src={placeholder.src}
@@ -101,7 +102,7 @@ function DesktopMedia({ project }) {
       <div className="detail-carousel-stage">
         <AnimatePresence mode="wait" initial={false}>
           <motion.figure key={index} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduced ? 0 : .25 }}>
-            {element.type === "video" ? <video src={asset(element.src)} autoPlay muted loop playsInline /> : <img src={asset(element.src)} alt={element.alt || project.title} />}
+            <PreviewMedia key={element.src} media={element} alt={element.alt || project.title} fixed />
             {element.caption && <figcaption>{element.caption}</figcaption>}
           </motion.figure>
         </AnimatePresence>

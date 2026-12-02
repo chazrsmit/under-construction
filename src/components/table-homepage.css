@@ -12,13 +12,13 @@
     --table-row: 4.7vh;
     --label-padding-y: 8px;
     --label-padding-x: 7px;
-    --label-font-size: 11px;
-    --nav-font-size: 13px;
-    --heading-font-size: 12px;
-    --cell-font-size: 13px;
+    --label-font-size: 14px;
+    --nav-font-size: 14px;
+    --heading-font-size: 13px;
+    --cell-font-size: 14px;
     --controls-font-size: 11px;
     background: var(--table-bg);
-    color: #383838;
+    color: #292929;
     font-family: var(--font-main);
   }
   .home.table-mode,
@@ -457,7 +457,7 @@
   .home.table-mode {
     --desktop-editorial-font: "Xanh Mono", var(--font-interface);
     --desktop-editorial-color: #202020;
-    --desktop-interface-color: #383838;
+    --desktop-interface-color: #292929;
     color: var(--desktop-interface-color);
   }
   .home.table-mode :is(.table-nav, .table-footer, .table-base-name, .table-base) {
@@ -579,4 +579,46 @@
     .home.table-mode .table-nav:not(.compact) .table-about .table-more {
         display: inline;
     }
+}
+@media (min-width: 768px) {
+.home.table-mode .table-language-active { text-decoration: underline; text-underline-offset: 3px; }
+.home.table-mode .table-credits .table-line-label, .home.table-mode .table-language-tooltip { display: inline-block; padding: 4px 7px; line-height: 1.4; }
+.home.table-mode .table-credits .table-dropdown-heading, .home.table-mode .table-language-french { padding: 4px 7px; }
+}
+
+/* Footer: identical line boxes and padding for both languages. */
+@media (min-width: 768px) {
+  .home.table-mode .table-footer { font-size: var(--nav-font-size); line-height: 1.4; }
+  .home.table-mode .table-languages { align-items: baseline; gap: .25em; }
+  .home.table-mode .table-languages > span { display: inline-block; line-height: 1.4; padding: 4px 7px; }
+  .home.table-mode .table-languages > span:nth-child(2) { padding-inline: 0; }
+  .home.table-mode .table-language-french:is(:hover, :focus-within) { font-family: inherit; }
+  .home.table-mode .table-language-french > .table-stable-text { display: inline; vertical-align: baseline; }
+  .home.table-mode .table-language-french > .table-stable-text::before,
+  .home.table-mode .table-language-french > .table-stable-text::after { content: none; }
+  .home.table-mode .table-credits .table-dropdown-heading { display: inline-block; line-height: 1.4; }
+}
+
+@media (min-width: 768px) {
+  .home.table-mode .table-controls button { background: var(--table-label); padding: 4px 7px; text-transform: capitalize; }
+  .home.table-mode .table-controls { text-transform: none; }
+  .home.table-mode .project-index-label-text { font-size: 10px; }
+}
+
+/* Consistent filled controls, including while animation is running. */
+@media (min-width: 768px) {
+  .home.table-mode .table-controls { --table-control-width: 18ch; }
+  .home.table-mode .table-controls button,
+  .home.table-mode .table-animation-started .table-controls button {
+    box-sizing: border-box;
+    width: var(--table-control-width);
+    text-align: center;
+    white-space: nowrap;
+    background: var(--table-label);
+    transition: background-color .3s ease;
+  }
+  .home.table-mode .table-controls button:is(:hover, :focus-visible),
+  .home.table-mode .table-animation-started .table-controls button:is(:hover, :focus-visible) {
+    background: transparent;
+  }
 }

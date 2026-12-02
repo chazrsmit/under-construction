@@ -152,24 +152,24 @@
 @media (min-width: 768px) {
   .detail-desktop {
     /* Adjust these values to customize the details page. */
-    --detail-text-color: #383838;
+    --detail-text-color: #292929;
     --detail-font-weight: 300;
     --detail-background: #f8f8f8;
     --detail-pad-left: 16px;
     --detail-pad-right: 24px;
     --detail-pad-top: 67px;
     --detail-media-top: 170px;
-    --detail-title-size: 13px;
-    --detail-summary-size: 13px;
-    --detail-description-size: 13px;
-    --detail-status-size: 11px;
-    --detail-category-size: 11px;
-    --detail-technology-size: 11px;
-    --detail-navigation-size: 12px;
-    --detail-counter-size: 11px;
-    --detail-close-size: 12px;
-    --detail-preview-size: 12px;
-    --detail-caption-size: 11px;
+    --detail-title-size: 14px;
+    --detail-summary-size: 14px;
+    --detail-description-size: 14px;
+    --detail-status-size: 12px;
+    --detail-category-size: 12px;
+    --detail-technology-size: 12px;
+    --detail-navigation-size: 13px;
+    --detail-counter-size: 12px;
+    --detail-close-size: 13px;
+    --detail-preview-size: 13px;
+    --detail-caption-size: 12px;
     --detail-title-gap: 26px;
     position: relative;
     width: 100%;
@@ -241,7 +241,7 @@
 
   .detail-category-label,
   .detail-status-label {
-    border: 1px solid #383838;
+    border: 1px solid #292929;
     background: transparent;
     color: var(--detail-text-color);
     font-size: var(--detail-category-size);
@@ -263,7 +263,7 @@
     padding: 4px 18px;
     font-size: var(--detail-technology-size);
     line-height: 1.2;
-    color: #777;
+    color: #444;
     text-transform: lowercase;
   }
 
@@ -405,7 +405,7 @@
     margin: 10px 0 0;
     font-family: var(--font-interface);
     font-size: var(--detail-caption-size);
-    color: #777;
+    color: #444;
     text-transform: none;
   }
 
@@ -448,7 +448,7 @@
   .detail-navigation-index {
     font-size: var(--detail-counter-size);
     line-height: 1.2;
-    color: #797979;
+    color: #444;
     white-space: nowrap;
   }
 
@@ -479,7 +479,7 @@
     --detail-carousel-height: min(35vh, 360px);
     --detail-label-bg: #ebebeb;
     overflow: hidden;
-    color: #383838;
+    color: #292929;
   }
 .detail-editorial-copy {
   position: absolute;
@@ -673,4 +673,10 @@
     background-color: transparent;
     opacity: 1;
   }
+}
+
+.blur-image.is-loaded { background: transparent; }
+@media (min-width: 768px) {
+  .detail-carousel-stage .preview-media .preview-media-full { object-fit: cover; }
+  .detail-desktop { --detail-status-size: 12px; --detail-category-size: 12px; --detail-technology-size: 12px; --detail-navigation-size: 12px; --detail-counter-size: 12px; --detail-close-size: 12px; --detail-preview-size: 12px; --detail-caption-size: 12px; }
 }

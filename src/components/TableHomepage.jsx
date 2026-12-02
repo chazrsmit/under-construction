@@ -56,7 +56,7 @@ export function Photographs({ hovered, running, started, clearKey, imageWidth = 
         const c = canvas.current, ctx = c.getContext('2d'); let frame, last = 0, items = new Map(), w, h; const images = new Map();
         const sources = compositionProjects.flatMap(p => [
             { key: p.id, id: p.id, filename: p.image, hoverOnly: false },
-            ...(tripleHover ? (p.hoverImages || []).slice(0, 3).map((filename, i) => ({ key: `${p.id}-hover-${i}`, id: p.id, filename, hoverOnly: true })) : [])
+            ...(tripleHover ? (p.hoverImages || []).slice(0, 1).map((filename, i) => ({ key: `${p.id}-hover-${i}`, id: p.id, filename, hoverOnly: true })) : [])
         ]);
         for (const source of sources) { const img = new Image(); img.src = `${import.meta.env.BASE_URL}images/${source.filename}`; images.set(source.key, img); }
         function resize() { w = c.clientWidth; h = c.clientHeight; c.width = w; c.height = h; items.clear() }; resize(); window.addEventListener('resize', resize);
@@ -110,7 +110,7 @@ export default function TableHomepage({ projects, hovered, setHovered, onClick, 
                 <span className="table-dropdown-heading"><span className="table-stable-text" data-label="Credits"><span>Credits</span></span></span>
             </div>
             <div className="table-languages">
-  <span>English</span>
+  <span className="table-language-active" aria-current="true">English</span>
   <span> / </span>
 
   <span

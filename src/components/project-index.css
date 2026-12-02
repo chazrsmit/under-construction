@@ -89,11 +89,11 @@
     text-align: center;
 
     font-family: var(--font-interface);
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 400;
     line-height: 19px;
 
-    color: #494949;
+    color: #292929;
     white-space: nowrap;
 
     padding: 0;

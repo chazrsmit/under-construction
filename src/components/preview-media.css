@@ -1,0 +1,6 @@
+.preview-media { position: relative; overflow: hidden; width: 100%; background: transparent; }
+.preview-media .preview-media-placeholder, .preview-media .preview-media-full { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; object-fit: contain; object-position: center; display: block; }
+.preview-media .preview-media-placeholder { filter: blur(12px); transform: scale(1.06); transition: opacity .65s ease; }
+.preview-media .preview-media-full { opacity: 0; transition: opacity .2s ease; }
+.preview-media.is-loaded .preview-media-full { opacity: 1; }
+.preview-media.is-loaded .preview-media-placeholder { opacity: 0; }

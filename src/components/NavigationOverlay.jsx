@@ -4,6 +4,7 @@ import { createPortal } from "react-dom";
 import { motion } from "framer-motion";
 import { visualExperiments } from "./visualExperiments";
 import "./navigation-overlay.css";
+import PreviewMedia from "./PreviewMedia";
 import SmoothScroll from "./SmoothScroll";
 
 const ease = [0.22, 1, 0.36, 1];
@@ -248,7 +249,7 @@ function AboutContent() {
 -------------------------------- */
 
 function VisualExperimentsContent() {
-  const baseUrl = import.meta.env.BASE_URL;
+
 
   return (
     <motion.div
@@ -276,32 +277,7 @@ function VisualExperimentsContent() {
             }}
         >
 
-          {experiment.type === "image" && (
-            <img
-              src={
-                baseUrl +
-                "images/" +
-                experiment.src
-              }
-              alt={experiment.alt || ""}
-              loading="lazy"
-            />
-          )}
-
-        {experiment.type === "video" && (
-        <video
-            src={
-            baseUrl +
-            "images/" +
-            experiment.src
-            }
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-        />
-        )}
+          <PreviewMedia media={{ ...experiment, src: `images/${experiment.src}` }} alt={experiment.alt || experiment.caption || ""} />
 
           {experiment.caption && (
             <figcaption>
