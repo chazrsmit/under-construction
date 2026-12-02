@@ -433,3 +433,68 @@
 .rp-main .rp-list-heading { font-size: 11px; }
 .rp-main .rp-table-toolbar .rp-controls button { background: #ebebeb; text-transform: capitalize; }
 .rp-main .rp-index-label > span { font-size: 9px; }
+
+/* Unified mobile toolbar */
+.rp-main {
+  --rp-toolbar-gap: 4px;
+  --rp-toolbar-height: 24px;
+  --rp-toolbar-padding: 4px 7px;
+  --rp-control-width: 17ch;
+  --rp-controls-size: 11px;
+}
+
+.rp-main .rp-table-toolbar .rp-list-heading,
+.rp-main .rp-table-toolbar .rp-controls {
+  padding: 0;
+  margin: 0;
+  gap: var(--rp-toolbar-gap);
+  grid-template-rows: repeat(2, var(--rp-toolbar-height));
+  align-content: start;
+  font-size: var(--rp-controls-size);
+}
+
+.rp-main .rp-table-toolbar .rp-list-heading > div {
+  height: var(--rp-toolbar-height);
+  min-height: 0;
+  justify-content: flex-start;
+  gap: var(--rp-toolbar-gap);
+  margin: 0;
+  flex-wrap: nowrap;
+}
+
+/* Shared label and button styling */
+.rp-main .rp-table-toolbar .rp-list-heading > div > span,
+.rp-main .rp-table-toolbar .rp-controls button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--rp-toolbar-height);
+  min-height: 0;
+  padding: var(--rp-toolbar-padding);
+  margin: 0;
+  font-size: var(--rp-controls-size);
+  line-height: 1.35;
+  background: var(--rp-label);
+  white-space: nowrap;
+}
+
+/* Fixed label widths */
+.rp-main .rp-table-toolbar .rp-list-heading > div > span {
+  width: 8ch;
+}
+
+/* Fixed animation button widths */
+.rp-main .rp-table-toolbar .rp-controls button {
+  width: 100%;
+  text-transform: capitalize;
+}
+
+.rp-main .rp-table-toolbar .rp-controls-slot {
+  font-size: var(--rp-controls-size);
+}
+
+.rp-scroll,
+.rp-scroll * {
+  -webkit-tap-highlight-color: transparent;
+}

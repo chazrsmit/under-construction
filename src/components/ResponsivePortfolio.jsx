@@ -15,7 +15,6 @@ import { indexColors } from "./indexColors";
 const sortedProjects = [...compositionProjects].sort((a, b) => a.name.localeCompare(b.name));
 const projectColor = id => indexColors[sortedProjects.length - 1 - sortedProjects.findIndex(p => p.id === id)];
 const PROJECT_DURATION = 1.2;
-const OPEN_DURATION = 1.5;
 // Identical easing for the height and scroll animations.
 const projectEase = t => t * t * (3 - 2 * t);
 const ROW_BORDER_CLEARANCE = 1;
@@ -32,7 +31,7 @@ function Reveal({ open, children, id, onExitComplete, projectReveal = false }) {
       {open && (
         <motion.div key={id || "reveal"} id={id} className={`rp-reveal${projectReveal ? " rp-project-reveal" : ""}`}
           initial={{ height: 0, opacity: projectReveal ? 1 : 0 }}
-          animate={projectReveal ? { height: "auto", opacity: 1, transition: { height: { duration: reduced ? 0 : OPEN_DURATION, ease: projectEase } } } : { height: "auto", opacity: 1 }}
+          animate={{ height: "auto", opacity: 1 }}
           exit={{ height: 0, opacity: projectReveal ? 1 : 0 }}
           transition={{ height: { duration, ease: projectReveal ? projectEase : [0.4, 0, 0.2, 1] }, opacity: { duration: projectReveal ? duration : reduced ? 0 : .3, ease: "easeInOut" } }}>
           <div className="rp-reveal-inner">{children}</div>
@@ -98,7 +97,9 @@ export default function ResponsivePortfolio() {
   const [credits, setCredits] = useState(false);
   const [french, setFrench] = useState(false);
   const jumpTimer = useRef(null);
-  useEffect(() => () => cancelAnimationFrame(jumpTimer.current), []);
+  const closeFrame = useRef(null);
+  useEffect(() => () => cancelAnimationFrame(closeFrame.current), []);
+  useEffect(() => () => clearTimeout(jumpTimer.current), []);
   const [overlay, setOverlay] = useState(false);
   const reduced = useReducedMotion();
   const [intro, setIntro] = useState(() => !introSeen && !routeId && !reduced);
@@ -171,27 +172,26 @@ export default function ResponsivePortfolio() {
     if (overlay) scroll.current?.lenis?.stop();
     else scroll.current?.lenis?.start();
   }, [overlay]);
-function scrollToProject(id) {
-  cancelAnimationFrame(jumpTimer.current);
-  const row = rows.current[id];
-  const viewport = main.current?.closest(".rp-scroll");
-  if (!row || !viewport) return;
-  const start = viewport.scrollTop;
-  let startedAt;
-  // Recalculate the destination as preceding rows collapse.
-  const frame = (now) => {
-    if (startedAt === undefined) startedAt = now;
-    const lenis = scroll.current?.lenis;
-    const headerHeight = Math.ceil(header.current?.getBoundingClientRect().height || 38);
-    const target = Math.max(0, row.getBoundingClientRect().top - viewport.getBoundingClientRect().top + viewport.scrollTop - headerHeight - ROW_BORDER_CLEARANCE);
-    const progress = reduced ? 1 : Math.min(1, (now - startedAt) / (OPEN_DURATION * 1000));
-    const position = start + (target - start) * projectEase(progress);
-    if (lenis) { lenis.resize(); lenis.scrollTo(position, { immediate: true, force: true }); }
-    else viewport.scrollTop = position;
-    if (progress < 1) jumpTimer.current = requestAnimationFrame(frame);
-  };
-  jumpTimer.current = requestAnimationFrame(frame);
-}
+  function scrollToProject(id) {
+    clearTimeout(jumpTimer.current);
+
+    jumpTimer.current = window.setTimeout(() => {
+      const row = rows.current[id];
+      const lenis = scroll.current?.lenis;
+
+      if (!row || !lenis) return;
+
+      const viewport = main.current?.closest(".rp-scroll");
+      if (!viewport) return;
+      const headerHeight = Math.ceil(header.current?.getBoundingClientRect().height || 38);
+      const target = Math.max(0, row.getBoundingClientRect().top - viewport.getBoundingClientRect().top + viewport.scrollTop - headerHeight - ROW_BORDER_CLEARANCE);
+      lenis.resize();
+      lenis.scrollTo(target, {
+        immediate: !!reduced,
+        duration: 1.0,
+      });
+    }, reduced ? 0 : PROJECT_DURATION * 1000 + 40);
+  }
   function completeClose(id, part) {
     const progress = closeProgress.current;
     if (closingRef.current !== id || progress?.id !== id) return;
@@ -206,25 +206,42 @@ function scrollToProject(id) {
     completeClose(id, "height");
   }
   function closeProject() {
-    cancelAnimationFrame(jumpTimer.current);
+    clearTimeout(jumpTimer.current);
     if (!active) return;
     const id = active;
     const lenis = scroll.current?.lenis;
+    const viewport = main.current?.closest(".rp-scroll");
+    const start = viewport?.scrollTop || 0;
+    const reveal = rows.current[id]?.querySelector(".rp-project-reveal");
+    const revealHeight = reveal ? Math.ceil(reveal.getBoundingClientRect().height) : 0;
     closingRef.current = id;
-    closeProgress.current = { id, height: false, scroll: !lenis };
+    closeProgress.current = { id, height: false, scroll: !viewport };
+    // Cancel pending Lenis motion without locking the scroll container.
+    lenis?.scrollTo(start, { immediate: true, force: true });
+    // Add the project's height as bottom padding for the whole close, so the page
+    // can never become shorter than the scroll position being animated (no clamping).
+    // It is reset to 0 in completeClose.
+    setExtraSpace(v => v + revealHeight);
     setClosing(id);
     setActive(null);
-    // Start scrolling on the same frame as the accordion collapse.
-    if (lenis) {
-      lenis.resize();
-      lenis.scrollTo(0, {
-        duration: PROJECT_DURATION,
-        easing: projectEase,
-        immediate: !!reduced,
-        lock: true,
-        onComplete: () => completeClose(id, "scroll"),
-      });
-    }
+    if (!viewport) return;
+    let startedAt;
+    const frame = now => {
+      if (startedAt === undefined) startedAt = now;
+      const progress = reduced ? 1 : Math.min(1, (now - startedAt) / (PROJECT_DURATION * 1000));
+      const position = start * (1 - projectEase(progress));
+      if (lenis) lenis.scrollTo(position, { immediate: true, force: true });
+      else viewport.scrollTop = position;
+      if (progress < 1) {
+        closeFrame.current = requestAnimationFrame(frame);
+      } else {
+        viewport.scrollTop = 0;
+        lenis?.resize();
+        lenis?.scrollTo(0, { immediate: true, force: true });
+        completeClose(id, "scroll");
+      }
+    };
+    closeFrame.current = requestAnimationFrame(frame);
   }
   function toggle(id) {
     if (active === id) {
@@ -261,26 +278,26 @@ function scrollToProject(id) {
             </button>)}
           </nav>
         </header>
-          <div className="rp-introduction">
-            <section>
-              <p>Hi, I’m a web designer and developer with a background in cultural communications working at the intersection of arts and socially-driven projects.</p>
-              <p className="rp-indented">This website is iteration 1.1, constantly shapeshifting as my work evolves.</p>
-              <button className="rp-indented" type="button" onClick={() => setOverlay(true)}>Some visual experiments.</button>
-            </section>
-            <section className="rp-contact-section">
-              <span className="rp-heading">Let’s talk!</span>
-              <div className="rp-contact"><a href="mailto:hello@charlottesmit.com">email</a><a href="https://instagram.com/char__smit" target="_blank" rel="noreferrer">instagram</a><a href="https://github.com/chazrsmit" target="_blank" rel="noreferrer">github</a></div>
-            </section>
-          </div>
+        <div className="rp-introduction">
+          <section>
+            <p>Hi, I’m a web designer and developer with a background in cultural communications working at the intersection of arts and socially-driven projects.</p>
+            <p className="rp-indented">This website is iteration 1.1, constantly shapeshifting as my work evolves.</p>
+            <button className="rp-indented" type="button" onClick={() => setOverlay(true)}>Some visual experiments.</button>
+          </section>
+          <section className="rp-contact-section">
+            <span className="rp-heading">Let’s talk!</span>
+            <div className="rp-contact"><a href="mailto:hello@charlottesmit.com">email</a><a href="https://instagram.com/char__smit" target="_blank" rel="noreferrer">instagram</a><a href="https://github.com/chazrsmit" target="_blank" rel="noreferrer">github</a></div>
+          </section>
+        </div>
         <section className="rp-projects" aria-label="Projects">
           <div className="rp-table-toolbar">
             <div className="rp-list-heading"><div className="rp-title-line"><span>PROJECT</span></div><div className="rp-meta-line"><span>STATUS</span><span>LABEL</span></div></div>
-        <div ref={controlsSlot} className="rp-controls-slot" style={fixedControls ? { minHeight: fixedControls.height } : undefined}>
-        <div ref={controls} className={`rp-controls${fixedControls ? " is-fixed" : ""}`} style={fixedControls ? { top: fixedControls.top } : undefined}>
-          <button type="button" onClick={() => { cancelIntro(); setStarted(true); setRunning(v => !v); }}>{running ? "Stop animation" : "Start animation"}</button>
-          <button type="button" onClick={() => { cancelIntro(); setStarted(false); setRunning(false); }}>Clear animation</button>
-        </div>
-        </div>
+            <div ref={controlsSlot} className="rp-controls-slot" style={fixedControls ? { minHeight: fixedControls.height } : undefined}>
+              <div ref={controls} className={`rp-controls${fixedControls ? " is-fixed" : ""}`} style={fixedControls ? { top: fixedControls.top } : undefined}>
+                <button type="button" onClick={() => { cancelIntro(); setStarted(true); setRunning(v => !v); }}>{running ? "Stop animation" : "Start animation"}</button>
+                <button type="button" onClick={() => { cancelIntro(); setStarted(false); setRunning(false); }}>Clear animation</button>
+              </div>
+            </div>
           </div>
           <div className="rp-list">
             {projects.map((p,i) => <article key={p.id} ref={el => { rows.current[p.id] = el; }} className={`rp-project ${active === p.id || closing === p.id ? "is-open" : ""}`} style={{ "--row-index": i }}>
