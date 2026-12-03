@@ -107,7 +107,7 @@ export default function TableHomepage({ projects, hovered, setHovered, onClick, 
         <footer className="table-footer">
             <div className="table-credits" tabIndex={0} data-link-cursor>
                 <div className="table-dropdown-reveal"><div className="table-dropdown-inner">
-                    <span className="table-line-label">Credits to be added.</span>
+                    <span className="table-line-label">Designed and coded by Charlotte Smit © 2026</span>
                 </div></div>
                 <span className="table-dropdown-heading"><span className="table-stable-text" data-label="Credits"><span>Credits</span></span></span>
             </div>

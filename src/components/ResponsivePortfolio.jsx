@@ -319,7 +319,7 @@ export default function ResponsivePortfolio() {
         <footer className="rp-footer" style={{ "--rp-intro-order": 8 + projects.length }}>
           <div className="rp-footer-credits">
             <button type="button" aria-expanded={credits} onClick={() => setCredits(v => !v)}>Credits</button>
-            <div className="rp-credit-popover"><Reveal open={credits}><span className="rp-credit-label">Credits to be added.</span></Reveal></div>
+            <div className="rp-credit-popover"><Reveal open={credits}><span className="rp-credit-label">Designed and coded by Charlotte Smit © 2026</span></Reveal></div>
           </div>
           <div className="rp-languages">
             <button type="button" aria-current="true" className="rp-language-active" onClick={() => setFrench(false)}>English</button><span> / </span><button type="button" aria-expanded={french} onClick={() => setFrench(v => !v)}>French</button>

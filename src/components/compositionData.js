@@ -27,7 +27,7 @@ export const compositionProjects = [
     id: "agendive",
     number: "02",
     name: "Agendive",
-    categories: "UX/UI, development",
+    categories: "development",
     image: "agendive1.png",
     hoverImages: ["agendive-hover-1.png", "agendive-hover-2.png", "agendive-hover-3.png"],
     indexImage: "172.png",
