@@ -680,3 +680,9 @@
   .detail-carousel-stage .preview-media .preview-media-full { object-fit: cover; }
   .detail-desktop { --detail-status-size: 12px; --detail-category-size: 12px; --detail-technology-size: 12px; --detail-navigation-size: 12px; --detail-counter-size: 12px; --detail-close-size: 12px; --detail-preview-size: 12px; --detail-caption-size: 12px; }
 }
+
+@media (min-width: 768px) {
+  .detail-carousel-stage .preview-media video.preview-media-full {
+    object-fit: contain;
+  }
+}

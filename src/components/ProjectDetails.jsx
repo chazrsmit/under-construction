@@ -82,8 +82,7 @@ function BlurImage({ src, alt, priority }) {
 }
 
 function DesktopMedia({ project }) {
-  const media = [...(project.media || [])].sort((a, b) => Number(b.type === "video") - Number(a.type === "video"));
-  const [index, setIndex] = useState(0);
+  const media = project.media || [];  const [index, setIndex] = useState(0);
   const reduced = useReducedMotion();
   const total = media.length;
   if (!total) return null;

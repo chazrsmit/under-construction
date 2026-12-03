@@ -286,7 +286,7 @@
   .rp-content-intro * { animation: none !important; }
 }
 
-/* Mobile refinements: shared spacing and desktop palette. */
+/* VARIABLES */
 .rp-scroll { background: var(--color-background); color: #292929; font-size: 14px; }
 .rp-main {
   --rp-label: #ebebeb;
@@ -295,7 +295,7 @@
   --rp-title-size: 15px;
   --rp-secondary-size: 13px;
   --rp-row-padding: 5px;
-  --rp-indent: 85px;
+  --rp-indent: 76px;
   --rp-number-size: 13px;
   --rp-body-size: 15px;
   font-size: var(--rp-body-size);
@@ -524,3 +524,12 @@
 }
 .rp-main .rp-slide figcaption { margin-top: var(--rp-gap-controls); }
 .rp-main .rp-description { gap: var(--rp-row-padding); }
+/* Fit carousel videos without changing the slide height. */
+.rp-main .rp-slide .preview-media video.preview-media-full { object-fit: contain; }
+
+/* Align categories with the project title, keeping status on the left. */
+.rp-main .rp-project .rp-project-toggle > .rp-meta-line {
+  display: grid;
+  grid-template-columns: var(--rp-indent) minmax(0, 1fr);
+  column-gap: 0;
+}
