@@ -501,7 +501,7 @@
 
 /* ===== Carousel (single, final block) ===== */
 .rp-main {
-  --rp-slide-fit: contain;                              /* "cover" fills and crops instead */
+  --rp-slide-fit: cover;                              /* "cover" fills and crops instead */
   --rp-gap-above: var(--rp-spacing);                    /* content above -> controls (16px) */
   --rp-gap-controls: var(--rp-toolbar-gap);             /* controls -> media (4px) */
   --rp-gap-media-text: calc(var(--rp-row-padding) * 2); /* media -> text (10px) */
@@ -515,8 +515,8 @@
 }
 .rp-main .rp-gallery-counter button { min-height: 0; padding: 0 6px; line-height: 1; font-size: 16px; }
 .rp-main .rp-gallery-track { align-items: flex-start; }
-/* Each slide keeps its own natural ratio (set inline by PreviewMedia) */
-.rp-main .rp-slide .preview-media { width: 100%; height: auto; max-height: 65svh; }
+/* Consistent media ratio prevents excess space below shorter slides. */
+.rp-main .rp-slide .preview-media { width: 100%; height: auto; aspect-ratio: 16 / 9 !important; max-height: 65svh; }
 .rp-main .rp-slide .preview-media .preview-media-full,
 .rp-main .rp-slide .preview-media .preview-media-placeholder {
   object-fit: var(--rp-slide-fit);
