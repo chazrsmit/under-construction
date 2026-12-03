@@ -291,7 +291,7 @@ export default function ResponsivePortfolio() {
         </div>
         <section className="rp-projects" aria-label="Projects">
           <div className="rp-table-toolbar">
-            <div className="rp-list-heading"><div className="rp-title-line"><span>PROJECT</span></div><div className="rp-meta-line"><span>STATUS</span><span>LABEL</span></div></div>
+            <div className="rp-list-heading"><div className="rp-title-line"><span>PROJECT</span></div><div className="rp-meta-line"><span>STATUS</span><span>TYPE</span></div></div>
             <div ref={controlsSlot} className="rp-controls-slot" style={fixedControls ? { minHeight: fixedControls.height } : undefined}>
               <div ref={controls} className={`rp-controls${fixedControls ? " is-fixed" : ""}`} style={fixedControls ? { top: fixedControls.top } : undefined}>
                 <button type="button" onClick={() => { cancelIntro(); setStarted(true); setRunning(v => !v); }}>{running ? "Stop animation" : "Start animation"}</button>
