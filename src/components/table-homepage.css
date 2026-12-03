@@ -2,8 +2,7 @@
 @media (min-width: 768px) {
   /* 1. Design tokens and shared grid */
   .table-mode {
-    --table-bg: #f8f8f8;
-    --color-background: var(--table-bg);
+    --table-bg: var(--color-background);
     --table-rectangle: var(--rectangle-color);
     --rectangle-opacity: 0.6;
     --table-label: #ebebeb;
@@ -36,8 +35,7 @@
     --hover-column-6: calc(var(--grid-gutter) + 3 * var(--grid-step));
   }
   .home.desktop-homepage.table-mode:not(.project-detail-open) {
-    --table-bg: #f8f8f8;
-    --color-background: var(--table-bg);
+    --table-bg: var(--color-background);
     --table-top: 48.5%;
     --table-row: 4.65vh;
     --table-height: calc(8 * var(--table-row));

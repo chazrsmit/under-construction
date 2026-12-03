@@ -111,6 +111,18 @@ export function getProjects(isMobile) {
           caption: "",
           width: "100%",
         },
+        {
+          type: "image",
+          src: "images/Attuned - posters.png",
+          caption: "",
+          width: "100%",
+        },
+        {
+          type: "video",
+          src: "images/post-attuned.mp4",
+          caption: "",
+          width: "100%",
+        },
       ],
     },
     {
