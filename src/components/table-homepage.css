@@ -592,7 +592,7 @@
   .home.table-mode .table-languages { align-items: baseline; gap: .25em; }
   .home.table-mode .table-languages > span { display: inline-block; line-height: 1.4; padding: 4px 7px; }
   .home.table-mode .table-languages > span:nth-child(2) { padding-inline: 0; }
-  .home.table-mode .table-language-french:is(:hover, :focus-within) { font-family: inherit; }
+  .home.table-mode .table-language-french:is(:hover, :focus-within) { font-family: var(--font-interface); }
   .home.table-mode .table-language-french > .table-stable-text { display: inline; vertical-align: baseline; }
   .home.table-mode .table-language-french > .table-stable-text::before,
   .home.table-mode .table-language-french > .table-stable-text::after { content: none; }

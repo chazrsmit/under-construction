@@ -528,3 +528,27 @@
 
 /* Carousel controls on the left */
 .rp-main .rp-gallery-counter { justify-content: flex-start; }
+
+/* Consistent carousel spacing */
+.rp-main {
+  --rp-gap-outer: 14px;  /* content above -> controls, and media -> text */
+  --rp-gap-inner: 4px;   /* controls -> media */
+}
+.rp-main .rp-expanded { padding: 0 0 8px; gap: var(--rp-gap-outer); }
+.rp-main .rp-gallery-counter {
+  margin: var(--rp-gap-outer) 0 var(--rp-gap-inner);
+  gap: 10px;
+  align-items: center;
+}
+.rp-main .rp-gallery-counter button {
+  min-height: 0;
+  padding: 0 6px;
+  line-height: 1;
+  font-size: 16px;
+}
+/* Top-align media so there is no hidden gap under the controls */
+.rp-main .rp-slide .preview-media .preview-media-full,
+.rp-main .rp-slide .preview-media .preview-media-placeholder {
+  object-position: center top;
+}
+.rp-main .rp-slide figcaption { margin-top: var(--rp-gap-inner); }
