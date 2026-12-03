@@ -274,3 +274,8 @@
 .is-visual-experiments .navigation-overlay-close { top: auto; bottom: 14px; right: 16px; }
 .is-visual-experiments .navigation-overlay-backdrop { background: #f8f8f8 !important; }
 }
+
+/* Visual Experiments only: reserve a visible loading surface. */
+.is-visual-experiments .visual-experiment .preview-media:not(.is-loaded) {
+  background-color: #ebebeb;
+}

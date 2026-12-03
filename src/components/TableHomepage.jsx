@@ -43,8 +43,8 @@ export function TableNavigation({ isDetail, onHome }) {
             </>
         ) : (
             <>
-        <div className="table-about" tabIndex={0} data-link-cursor>Hi, I’m a web designer and developer<span className="table-ellipsis"> (...)</span><div className="table-more"> with a background in cultural communications working at the intersection of arts and coding.<p>This website is iteration 1.1, constantly shapeshifting as my work evolves.</p>{!isDetail && <button className="table-experiments" onClick={() => setOverlay(true)}><span className="table-stable-text" data-label="Some visual experiments."><span>Some visual experiments.</span></span></button>}</div></div>
-        <div className="table-contact" tabIndex={0} data-link-cursor><span className="table-contact-heading"><span className="table-stable-text" data-label="Let’s talk!"><span>Let’s talk!</span></span></span><div className="table-more"><a href="mailto:hello@charlottesmit.com"><span className="table-stable-text" data-label="email"><span>email</span></span></a><a href="https://instagram.com/char__smit" target="_blank" rel="noreferrer"><span className="table-stable-text" data-label="instagram"><span>instagram</span></span></a><a href="https://github.com/chazrsmit" target="_blank" rel="noreferrer"><span className="table-stable-text" data-label="github"><span>github</span></span></a></div></div>
+                <div className="table-about" tabIndex={0} data-link-cursor>Hi, I’m a web designer and developer<span className="table-ellipsis"> (...)</span><div className="table-more"> with a background in cultural communications working at the intersection of arts and coding.<p>This website is iteration 1.1, constantly shapeshifting as my work evolves.</p>{!isDetail && <button className="table-experiments" onClick={() => setOverlay(true)}><span className="table-stable-text" data-label="Some visual experiments."><span>Some visual experiments.</span></span></button>}</div></div>
+                <div className="table-contact" tabIndex={0} data-link-cursor><span className="table-contact-heading"><span className="table-stable-text" data-label="Let’s talk!"><span>Let’s talk!</span></span></span><div className="table-more"><a href="mailto:hello@charlottesmit.com"><span className="table-stable-text" data-label="email"><span>email</span></span></a><a href="https://instagram.com/char__smit" target="_blank" rel="noreferrer"><span className="table-stable-text" data-label="instagram"><span>instagram</span></span></a><a href="https://github.com/chazrsmit" target="_blank" rel="noreferrer"><span className="table-stable-text" data-label="github"><span>github</span></span></a></div></div>
             </>
         )}
     </header><AnimatePresence>{overlay && <NavigationOverlay section="visual-experiments" onClose={() => setOverlay(false)} />}</AnimatePresence></>;
@@ -62,7 +62,9 @@ export function Photographs({ hovered, running, started, clearKey, imageWidth = 
         function resize() { w = c.clientWidth; h = c.clientHeight; c.width = w; c.height = h; items.clear() }; resize(); window.addEventListener('resize', resize);
         function draw(t) {
             const dt = Math.min((t - last) / 1000, .05); last = t; ctx.clearRect(0, 0, w, h); const { hovered, running, started } = state.current; const iw = w * imageWidth / 100, ih = iw / settings.imageAspectRatio; const mx = Math.max(0, w - iw), my = Math.max(0, h - ih);
-            for (const p of sources) { const isHovered = hovered === p.id; const hasTriple = tripleHover && compositionProjects.find(project => project.id === p.id)?.hoverImages?.length; const wanted = p.hoverOnly ? isHovered : (started || isHovered) && !(isHovered && hasTriple); const moving = p.hoverOnly ? isHovered : started ? (running && !isHovered) : isHovered; let a = items.get(p.key); if (wanted && !a) { a = { x: Math.random() * mx, y: Math.random() * my, d: Math.random() * Math.PI * 2, target: 0, elapsed: 0, alpha: 0, stamps: [] }; a.target = a.d; items.set(p.key, a) } if (!a) continue; if (!wanted) { items.delete(p.key); continue } a.alpha = Math.max(0, Math.min(1, a.alpha + dt * (wanted ? 5 : -2.5))); if (!wanted && a.alpha === 0) { items.delete(p.key); continue } if (moving) { a.elapsed += dt * 1000; if (a.elapsed >= settings.directionChangeInterval) { a.target += (Math.random() - .5) * Math.PI * 1.5; a.elapsed = 0 } a.d += Math.atan2(Math.sin(a.target - a.d), Math.cos(a.target - a.d)) * (1 - Math.exp(-settings.directionSmoothness * dt)); a.x += Math.cos(a.d) * settings.movementSpeed * dt; a.y += Math.sin(a.d) * settings.movementSpeed * dt; if (a.x < 0 || a.x > mx) { a.d = Math.PI - a.d; a.target = a.d } if (a.y < 0 || a.y > my) { a.d = -a.d; a.target = a.d } a.x = Math.max(0, Math.min(mx, a.x)); a.y = Math.max(0, Math.min(my, a.y)); const prev = a.stamps.at(-1); if (!prev || Math.hypot(a.x - prev.x, a.y - prev.y) >= settings.trailSpacing) a.stamps.push({ x: a.x, y: a.y }); if (a.stamps.length > 500) a.stamps.shift() } }
+            for (const p of sources) { const isHovered = hovered === p.id; const hasTriple = tripleHover && compositionProjects.find(project => project.id === p.id)?.hoverImages?.length; const wanted = p.hoverOnly
+  ? isHovered && !started
+  : started || (isHovered && !hasTriple); const moving = p.hoverOnly ? isHovered : started ? (running && !isHovered) : isHovered; let a = items.get(p.key); if (wanted && !a) { a = { x: Math.random() * mx, y: Math.random() * my, d: Math.random() * Math.PI * 2, target: 0, elapsed: 0, alpha: 0, stamps: [] }; a.target = a.d; items.set(p.key, a) } if (!a) continue; if (!wanted) { items.delete(p.key); continue } a.alpha = Math.max(0, Math.min(1, a.alpha + dt * (wanted ? 5 : -2.5))); if (!wanted && a.alpha === 0) { items.delete(p.key); continue } if (moving) { a.elapsed += dt * 1000; if (a.elapsed >= settings.directionChangeInterval) { a.target += (Math.random() - .5) * Math.PI * 1.5; a.elapsed = 0 } a.d += Math.atan2(Math.sin(a.target - a.d), Math.cos(a.target - a.d)) * (1 - Math.exp(-settings.directionSmoothness * dt)); a.x += Math.cos(a.d) * settings.movementSpeed * dt; a.y += Math.sin(a.d) * settings.movementSpeed * dt; if (a.x < 0 || a.x > mx) { a.d = Math.PI - a.d; a.target = a.d } if (a.y < 0 || a.y > my) { a.d = -a.d; a.target = a.d } a.x = Math.max(0, Math.min(mx, a.x)); a.y = Math.max(0, Math.min(my, a.y)); const prev = a.stamps.at(-1); if (!prev || Math.hypot(a.x - prev.x, a.y - prev.y) >= settings.trailSpacing) a.stamps.push({ x: a.x, y: a.y }); if (a.stamps.length > 500) a.stamps.shift() } }
             const order = [...items.entries()].sort(([id], [other]) => Number(sources.find(s => s.key === id)?.id === hovered) - Number(sources.find(s => s.key === other)?.id === hovered)); for (const [id, a] of order) { const img = images.get(id); if (!img.complete || !img.naturalWidth) continue; ctx.globalAlpha = a.alpha; for (const pos of [...a.stamps, a]) ctx.drawImage(img, pos.x, pos.y, iw, ih) } ctx.globalAlpha = 1; frame = requestAnimationFrame(draw)
         } frame = requestAnimationFrame(draw); return () => { cancelAnimationFrame(frame); window.removeEventListener('resize', resize) };
     }, [clearKey, imageWidth, tripleHover]); return <canvas className="table-photos" ref={canvas} aria-hidden="true" />;
@@ -110,23 +112,23 @@ export default function TableHomepage({ projects, hovered, setHovered, onClick, 
                 <span className="table-dropdown-heading"><span className="table-stable-text" data-label="Credits"><span>Credits</span></span></span>
             </div>
             <div className="table-languages">
-  <span className="table-language-active" aria-current="true">English</span>
-  <span> / </span>
+                <span className="table-language-active" aria-current="true">English</span>
+                <span> / </span>
 
-  <span
-    className="table-language-french"
-    tabIndex={0}
-    data-link-cursor
-  >
-    <span className="table-stable-text" data-label="French"><span>French</span></span>
-    <span className="table-language-tooltip">
-      Coming soon!
-    </span>
-  </span>
-</div>
+                <span
+                    className="table-language-french"
+                    tabIndex={0}
+                    data-link-cursor
+                >
+                    <span className="table-stable-text" data-label="French"><span>French</span></span>
+                    <span className="table-language-tooltip">
+                        Coming soon!
+                    </span>
+                </span>
+            </div>
         </footer>
         <TableRectangles onIntroEnd={() => { if (playingIntro) { setPlayingIntro(false); onIntroEnd(); } }} />
-        
+
         <div className="table-projects" role="table" aria-label="Projects">
             <div className="table-heading table-grid" role="row">
                 <span>PROJECT</span>

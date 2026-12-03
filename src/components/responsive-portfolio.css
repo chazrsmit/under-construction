@@ -499,56 +499,28 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Uniform carousel slides */
+/* ===== Carousel (single, final block) ===== */
 .rp-main {
-  --rp-slide-height: clamp(200px, 60vw, 480px);  /* same height for every slide */
-  --rp-slide-fit: contain;                       /* "cover" fills and crops instead */
-  --rp-media-text-gap: 10px;                     /* media -> text */
-  --rp-counter-gap: 4px;                         /* controls -> media */
+  --rp-slide-fit: contain;                              /* "cover" fills and crops instead */
+  --rp-gap-above: var(--rp-spacing);                    /* content above -> controls (16px) */
+  --rp-gap-controls: var(--rp-toolbar-gap);             /* controls -> media (4px) */
+  --rp-gap-media-text: calc(var(--rp-row-padding) * 2); /* media -> text (10px) */
 }
+.rp-main .rp-expanded { padding: 0 0 var(--rp-row-padding); gap: var(--rp-gap-media-text); }
+.rp-main .rp-gallery-counter {
+  justify-content: flex-start;
+  align-items: center;
+  gap: 10px;
+  margin: var(--rp-gap-above) 0 var(--rp-gap-controls);
+}
+.rp-main .rp-gallery-counter button { min-height: 0; padding: 0 6px; line-height: 1; font-size: 16px; }
 .rp-main .rp-gallery-track { align-items: flex-start; }
-.rp-main .rp-slide .preview-media {
-  aspect-ratio: auto !important;  /* beats PreviewMedia's inline style */
-  width: 100%;
-  height: var(--rp-slide-height);
-  max-height: none;
-}
+/* Each slide keeps its own natural ratio (set inline by PreviewMedia) */
+.rp-main .rp-slide .preview-media { width: 100%; height: auto; max-height: 65svh; }
 .rp-main .rp-slide .preview-media .preview-media-full,
 .rp-main .rp-slide .preview-media .preview-media-placeholder {
   object-fit: var(--rp-slide-fit);
-  object-position: center;
-}
-
-/* Tighter vertical spacing */
-.rp-main .rp-expanded { padding: 4px 0 8px; gap: var(--rp-media-text-gap); }
-.rp-main .rp-gallery-counter { margin: 0 0 var(--rp-counter-gap); gap: 10px; }
-.rp-main .rp-gallery-counter button { min-height: 0; line-height: 1; padding: 2px 6px; font-size: 16px; }
-.rp-main .rp-slide figcaption { margin-top: 4px; }
-.rp-main .rp-description { gap: 8px; }
-
-/* Carousel controls on the left */
-.rp-main .rp-gallery-counter { justify-content: flex-start; }
-
-/* Consistent carousel spacing */
-.rp-main {
-  --rp-gap-outer: 14px;  /* content above -> controls, and media -> text */
-  --rp-gap-inner: 4px;   /* controls -> media */
-}
-.rp-main .rp-expanded { padding: 0 0 8px; gap: var(--rp-gap-outer); }
-.rp-main .rp-gallery-counter {
-  margin: var(--rp-gap-outer) 0 var(--rp-gap-inner);
-  gap: 10px;
-  align-items: center;
-}
-.rp-main .rp-gallery-counter button {
-  min-height: 0;
-  padding: 0 6px;
-  line-height: 1;
-  font-size: 16px;
-}
-/* Top-align media so there is no hidden gap under the controls */
-.rp-main .rp-slide .preview-media .preview-media-full,
-.rp-main .rp-slide .preview-media .preview-media-placeholder {
   object-position: center top;
 }
-.rp-main .rp-slide figcaption { margin-top: var(--rp-gap-inner); }
+.rp-main .rp-slide figcaption { margin-top: var(--rp-gap-controls); }
+.rp-main .rp-description { gap: var(--rp-row-padding); }
