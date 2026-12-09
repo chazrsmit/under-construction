@@ -1,0 +1,20 @@
+.grid-intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  background: transparent;
+  pointer-events: none;
+}
+.grid-intro-overlay canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+@media (prefers-reduced-motion: reduce) {
+  .grid-intro-overlay { display: none; }
+}
+
+/* Preserve the original text entrance, replace only the expanding bands. */
+.grid-intro-experiment .table-intro-playing .table-rectangles { z-index: 6; }
+.grid-intro-experiment .table-intro-playing .table-rectangle { animation: none; }

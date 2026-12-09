@@ -21,7 +21,7 @@ export default function RectangleScreensaver({ enabled, routeKey, projectHovered
       if (!svg) { frame = requestAnimationFrame(update); return; }
       const bounds = svg.getBoundingClientRect();
       const labels = idleEnabled ? [] : document.querySelectorAll('.project-hover-label > span');
-      const shapes = labels.length ? [...svg.querySelectorAll(".ss-shapes > path, .ss-shapes > rect")].map(shape => shape.getBBox()) : [];
+      const shapes = labels.length ? [...svg.querySelectorAll(".ss-shapes > path, .ss-shapes > rect")].filter(shape => getComputedStyle(shape).visibility !== "hidden").map(shape => shape.getBBox()) : [];
       const sx = 624 / Math.max(1, bounds.width);
       const sy = 416 / Math.max(1, bounds.height);
       let count = 0;
@@ -35,21 +35,19 @@ export default function RectangleScreensaver({ enabled, routeKey, projectHovered
         const leftInset = inset(values[3] ?? values[1] ?? values[0], full.width);
         const b = { left: full.left + leftInset, top: full.top, width: Math.max(0, full.width - leftInset - rightInset), height: full.height };
         if (b.width <= 0.5) return;
-        const x = 8 + (b.left - bounds.left - 4) * sx;
         const y = (b.top - bounds.top - 2) * sy;
-        const right = x + (b.width + 8) * sx;
         const bottom = y + (b.height + 4) * sy;
-        // Extend the opening to the left edge of each intersected shape.
-        // If it spans the entire shape, it becomes a clean horizontal split.
+        // Grow the entire opening with the label, including its left extension.
+        // This avoids a sudden cut when the first sliver of text appears.
         shapes.forEach(shape => {
-          if (right <= shape.x || 8 + (full.left - bounds.left - 4) * sx >= shape.x + shape.width || bottom <= shape.y || y >= shape.y + shape.height) return;
-          const end = Math.min(right, shape.x + shape.width);
-          // During exit, advance the left edge of the opening too.
-          // Include the original indentation extension in the wipe.
+          const fullLeft = 8 + (full.left - bounds.left - 4) * sx;
           const fullRight = 8 + (full.right - bounds.left + 4) * sx;
+          if (fullRight <= shape.x || fullLeft >= shape.x + shape.width || bottom <= shape.y || y >= shape.y + shape.height) return;
           const fullEnd = Math.min(fullRight, shape.x + shape.width);
-          const exitProgress = Math.min(1, Math.max(0, leftInset / Math.max(1, full.width)));
+          const enterProgress = Math.max(0, Math.min(1, 1 - rightInset / Math.max(1, full.width)));
+          const exitProgress = Math.max(0, Math.min(1, leftInset / Math.max(1, full.width)));
           const left = shape.x + (fullEnd - shape.x) * exitProgress;
+          const end = shape.x + (fullEnd - shape.x) * enterProgress;
           if (end <= left) return;
           let rect = cuts.children[count++];
           if (!rect) {
@@ -144,17 +142,17 @@ export default function RectangleScreensaver({ enabled, routeKey, projectHovered
       <path d="M480.5 130 H553.25 V164 H516.875 V180 H480.5 Z" />
       <path d="M559.25 26 H632 V95 H595.625 V123 H559.25 Z" />
       <path d="M559.25 130 H595.625 V164 H632 V204 H559.25 Z" />
-      <rect x="8" y="211" width={bands.title} height="148" />
+      <rect className="ss-table-band" x="8" y="211" width={bands.title} height="148" />
       <path d="M86.75 171 H159.5 V250 H123.125 V286 H86.75 Z" />
       <path d="M123.125 293 H159.5 V359 H86.75 V322 H123.125 Z" />
-      <rect x="165.5" y="211" width={bands.about} height="148" />
+      <rect className="ss-table-band" x="165.5" y="211" width={bands.about} height="148" />
       <path d="M286.625 211 H317 V280 H359.375 V322 H286.625 Z" />
       <path d="M365.375 187 H395.75 V250 H323 V211 H365.375 Z" />
       <path d="M365.375 257 H438.125 V322 H401.75 V359 H365.375 Z" />
       <path d="M444.125 187 H474.5 V250 H510.875 V280 H444.125 Z" />
       <path d="M480.5 187 H553.25 V244 H516.875 V211 H480.5 Z" />
       <path d="M480.5 286 H553.25 V322 H516.875 V359 H480.5 Z" />
-      <rect x={bands.indexX} y="211" width={Math.max(0, 632 - bands.indexX)} height="148" />
+      <rect className="ss-table-band" x={bands.indexX} y="211" width={Math.max(0, 632 - bands.indexX)} height="148" />
       <path d="M286.625 329 H359.375 V359 H286.625 Z" />
       <path d="M444.125 286 H474.5 V359 H444.125 Z" />
       <path d="M86.75 365 H159.5 V380 H123.125 V394 H86.75 Z" />

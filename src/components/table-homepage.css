@@ -620,3 +620,13 @@
     background: transparent;
   }
 }
+
+/* Desktop table bands: hidden = disabled; visible = restored.
+   Visibility preserves the original intro animation and its completion event. */
+@media (min-width: 768px) {
+  :root { --desktop-table-bands: hidden; }
+  .home.table-mode .table-rectangles,
+  .portfolio-screensaver .ss-table-band {
+    visibility: var(--desktop-table-bands);
+  }
+}
