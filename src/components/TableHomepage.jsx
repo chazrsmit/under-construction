@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { compositionProjects, compositionSettings as settings } from './compositionData';
 import NavigationOverlay from './NavigationOverlay';
 
-const introDuration = 6.4;
+const introDuration = 5.12;
 export function TableNavigation({ isDetail, onHome }) {
     const [overlay, setOverlay] = useState(false);
     const titleRef = useRef(null);

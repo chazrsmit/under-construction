@@ -131,8 +131,8 @@ export default function RectangleScreensaver({ enabled, routeKey, projectHovered
       <path d="M8 12 H80.75 V64 H44.375 V125 H8 Z" />
       <path d="M86.75 12 H123.125 V64 H159.5 V99 H86.75 Z" />
       <path d="M123.125 105 H159.5 V164 H86.75 V132 H123.125 Z" />
-      <path d="M165.5 75 H201.875 V164 H165.5 V106 H183.7 V75 Z" />
-      <path d="M207.875 12 H244.25 V64 H280.625 V106 H207.875 Z" />
+      <path d="M165.5 145 H201.875 V164 H165.5 Z" />
+      <path d="M207.875 12 H244.25 V40 H207.875 Z M244.25 64 H280.625 V106 H244.25 Z" />
       <path d="M286.625 12 H317 V106 H280.625 V139 H250.25 V113 H286.625 Z" />
       <path d="M207.875 113 H244.25 V164 H280.625 V204 H207.875 Z" />
       <path d="M286.625 139 H359.375 V164 H286.625 Z" />
@@ -140,7 +140,7 @@ export default function RectangleScreensaver({ enabled, routeKey, projectHovered
       <path d="M365.375 22 H480.5 V73 H444.125 V95 H380 V88 H372 V80 H365.375 Z" />
       <path d="M401.75 102 H474.5 V139 H438.125 V180 H401.75 Z" />
       <path d="M365.375 113 H395.75 V180 H323 V171 H365.375 Z" />
-      <path d="M486.5 12 H516.875 V95 H553.25 V123 H486.5 Z" />
+      <path d="M486.5 45 H516.875 V95 H553.25 V123 H486.5 Z" />
       <path d="M480.5 130 H553.25 V164 H516.875 V180 H480.5 Z" />
       <path d="M559.25 26 H632 V95 H595.625 V123 H559.25 Z" />
       <path d="M559.25 130 H595.625 V164 H632 V204 H559.25 Z" />

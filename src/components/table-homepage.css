@@ -193,12 +193,12 @@
   .table-rectangle-middle {
     left: var(--column-2);
     width: var(--about-width);
-    --band-delay: .12s;
+    --band-delay: .096s;
   }
   .table-rectangle-right {
     left: var(--column-5);
     width: var(--right-band-width, var(--grid-index-width));
-    --band-delay: .24s;
+    --band-delay: .192s;
   }
   /* 4. Table: no parent stacking context, so rows can layer independently */
   .table-home .table-projects,
@@ -324,15 +324,15 @@
   /* 7. Entrance animation (homepage only) */
   .table-intro-playing .table-rectangles { z-index: 2147483647; }
   .table-intro-playing .table-rectangle {
-    animation: table-bands 5.8s var(--band-delay) both;
+    animation: table-bands 4.64s var(--band-delay) both;
   }
   .table-intro-playing :is(.table-heading, .table-project-row) {
-    animation: table-fade .7s both;
-    animation-delay: calc(.5s + var(--row-index, 0) * .12s);
+    animation: table-fade .56s both;
+    animation-delay: calc(.4s + var(--row-index, 0) * .096s);
   }
-  .table-intro-playing .table-controls { animation: table-fade .7s 1.6s both; }
-  .table-mode:has(.table-intro-playing) .table-nav { animation: table-fade .7s both; }
-  .table-mode:has(.table-intro-playing) .table-experiments { animation: table-fade .7s 1.9s both; }
+  .table-intro-playing .table-controls { animation: table-fade .56s 1.28s both; }
+  .table-mode:has(.table-intro-playing) .table-nav { animation: table-fade .56s both; }
+  .table-mode:has(.table-intro-playing) .table-experiments { animation: table-fade .56s 1.52s both; }
   @keyframes table-fade {
     from { opacity: 0; }
     to { opacity: 1; }
@@ -394,7 +394,7 @@
   .table-credits .table-dropdown-reveal { --detail-dropdown-duration: .4s; position: absolute; bottom: 100%; left: 0; width: max-content; }
   .table-credits:is(:hover, :focus-within) .table-dropdown-reveal { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
   .table-credits:is(:hover, :focus-within) .table-dropdown-heading { background: var(--table-label); }
-  .table-intro-playing .table-footer { animation: table-fade .7s 1.6s both; }
+  .table-intro-playing .table-footer { animation: table-fade .56s 1.28s both; }
   /* Plain controls share the contact-link hover; filled controls darken. */
   .table-mode :is(.table-site-name, .table-contact a, .table-experiments, .table-controls button, .detail-carousel-controls button) { transition: background-color .3s ease; }
   .table-mode :is(.table-site-name, .table-contact a, .table-experiments, .table-controls button, .detail-carousel-controls button:not(:disabled)):is(:hover, :focus-visible) { background-color: var(--table-label); }

@@ -272,7 +272,7 @@
 .is-visual-experiments .visual-experiments-content { padding: 16px 16px 80px; }
 .is-visual-experiments .visual-experiment { width: 100% !important; margin: 0 0 24px !important; }
 .is-visual-experiments .navigation-overlay-close { top: auto; bottom: 14px; right: 16px; }
-.is-visual-experiments .navigation-overlay-backdrop { background: #f8f8f8 !important; }
+.is-visual-experiments .navigation-overlay-backdrop { background: var(--color-background) !important; }
 }
 
 /* Visual Experiments only: reserve a visible loading surface. */
