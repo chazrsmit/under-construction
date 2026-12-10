@@ -21,7 +21,6 @@ export default function RectangleScreensaver({ enabled, routeKey, projectHovered
       if (!svg) { frame = requestAnimationFrame(update); return; }
       const bounds = svg.getBoundingClientRect();
       const labels = idleEnabled ? [] : document.querySelectorAll('.project-hover-label > span');
-      const shapes = labels.length ? [...svg.querySelectorAll(".ss-shapes > path, .ss-shapes > rect")].filter(shape => getComputedStyle(shape).visibility !== "hidden").map(shape => shape.getBBox()) : [];
       const sx = 624 / Math.max(1, bounds.width);
       const sy = 416 / Math.max(1, bounds.height);
       let count = 0;
@@ -35,20 +34,11 @@ export default function RectangleScreensaver({ enabled, routeKey, projectHovered
         const leftInset = inset(values[3] ?? values[1] ?? values[0], full.width);
         const b = { left: full.left + leftInset, top: full.top, width: Math.max(0, full.width - leftInset - rightInset), height: full.height };
         if (b.width <= 0.5) return;
-        const y = (b.top - bounds.top - 2) * sy;
-        const bottom = y + (b.height + 4) * sy;
-        // Grow the entire opening with the label, including its left extension.
-        // This avoids a sudden cut when the first sliver of text appears.
-        shapes.forEach(shape => {
-          const fullLeft = 8 + (full.left - bounds.left - 4) * sx;
-          const fullRight = 8 + (full.right - bounds.left + 4) * sx;
-          if (fullRight <= shape.x || fullLeft >= shape.x + shape.width || bottom <= shape.y || y >= shape.y + shape.height) return;
-          const fullEnd = Math.min(fullRight, shape.x + shape.width);
-          const enterProgress = Math.max(0, Math.min(1, 1 - rightInset / Math.max(1, full.width)));
-          const exitProgress = Math.max(0, Math.min(1, leftInset / Math.max(1, full.width)));
-          const left = shape.x + (fullEnd - shape.x) * exitProgress;
-          const end = shape.x + (fullEnd - shape.x) * enterProgress;
-          if (end <= left) return;
+        // Match the visible label exactly, without extra cutout margins.
+        const left = 8 + (b.left - bounds.left) * sx;
+        const end = left + b.width * sx;
+        const y = (b.top - bounds.top) * sy;
+        const bottom = y + b.height * sy;
           let rect = cuts.children[count++];
           if (!rect) {
             rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
@@ -59,7 +49,6 @@ export default function RectangleScreensaver({ enabled, routeKey, projectHovered
           rect.setAttribute('y', y);
           rect.setAttribute('width', end - left);
           rect.setAttribute('height', bottom - y);
-        });
       });
       while (cuts.childElementCount > count) cuts.lastElementChild.remove();
       setHasCuts(count > 0);

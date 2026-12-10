@@ -341,10 +341,10 @@ function DesktopHome() {
       {/* GLOBAL CUSTOM CURSOR */}
 
       <CustomCursor />
-      {tableMode && !isDetail && <RectangleScreensaver enabled={showContent && introPlayed && phase === "idle"} routeKey={activeProject || "home"} idleEnabled={isDetail} projectHovered={SHOW_HOVER_RECTANGLES && !isDetail && Boolean(hoveredIndex)} />}
+      {tableMode && !isDetail && <RectangleScreensaver enabled={showContent && phase === "idle"} routeKey={activeProject || "home"} idleEnabled={isDetail} projectHovered={SHOW_HOVER_RECTANGLES && !isDetail && Boolean(hoveredIndex)} />}
       {!isMobile && <CursorTrail enabled={showContent && phase === "idle"} />}
 
-      {SHOW_HOVER_LABELS && tableMode && !isDetail && introPlayed && phase === "idle" && (
+      {SHOW_HOVER_LABELS && tableMode && !isDetail && showContent && phase === "idle" && (
         <ProjectHoverLabels project={projectsData.find(p => p.id === hoveredIndex)} />
       )}
 
