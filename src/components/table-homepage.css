@@ -306,19 +306,20 @@
     pointer-events: none;
     z-index: 100011;
   }
-  .table-controls {
+.table-controls {
     position: absolute;
-    right: 16px;
+    left: var(--column-5);
+    right: auto;
     top: calc(var(--table-top) + var(--table-height) + 32px);
     display: flex;
     flex-direction: column;
-    align-items: flex-end;
+    align-items: flex-start;
     gap: 5px;
     pointer-events: auto;
     z-index: 100;
     font-size: var(--controls-font-size);
     text-transform: uppercase;
-  }
+}
   .table-controls button { text-transform: uppercase; }
   .table-controls button:hover { background: var(--table-label); }
   /* 7. Entrance animation (homepage only) */

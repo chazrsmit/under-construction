@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { compositionProjects, compositionSettings as settings } from './compositionData';
 import NavigationOverlay from './NavigationOverlay';
 
-const SHOW_PHOTOGRAPHS = false;
+const SHOW_HOVER_PHOTOGRAPHS = false;
 
 const introDuration = 5.12;
 export function TableNavigation({ isDetail, onHome }) {
@@ -173,15 +173,15 @@ export default function TableHomepage({ projects, hovered, setHovered, onClick, 
                 );
             })}
         </div>
-            {SHOW_PHOTOGRAPHS && (
+            
                 <Photographs
                     tripleHover
-                    hovered={hovered}
+                    hovered={SHOW_HOVER_PHOTOGRAPHS ? hovered : null}
                     running={running}
                     started={started}
                     clearKey={clearKey}
                 />
-            )}
+            
 
 
         <div className="table-controls">
