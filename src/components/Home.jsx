@@ -48,8 +48,8 @@ import PageTransition, {
 
 const projects = compositionProjects;
 const USE_TABLE = true;
-const SHOW_HOVER_LABELS = false;
-const SHOW_HOVER_RECTANGLES = false;
+const SHOW_HOVER_LABELS = true;
+const SHOW_HOVER_RECTANGLES = true;
 
 /* --------------------------------
    MOBILE TILE SETTINGS
