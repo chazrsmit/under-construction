@@ -48,6 +48,8 @@ import PageTransition, {
 
 const projects = compositionProjects;
 const USE_TABLE = true;
+const SHOW_HOVER_LABELS = false;
+const SHOW_HOVER_RECTANGLES = false;
 
 /* --------------------------------
    MOBILE TILE SETTINGS
@@ -339,10 +341,10 @@ function DesktopHome() {
       {/* GLOBAL CUSTOM CURSOR */}
 
       <CustomCursor />
-      {tableMode && !isDetail && <RectangleScreensaver enabled={showContent && introPlayed && phase === "idle"} routeKey={activeProject || "home"} idleEnabled={isDetail} projectHovered={!isDetail && Boolean(hoveredIndex)} />}
+      {tableMode && !isDetail && <RectangleScreensaver enabled={showContent && introPlayed && phase === "idle"} routeKey={activeProject || "home"} idleEnabled={isDetail} projectHovered={SHOW_HOVER_RECTANGLES && !isDetail && Boolean(hoveredIndex)} />}
       {!isMobile && <CursorTrail enabled={showContent && phase === "idle"} />}
 
-      {tableMode && !isDetail && introPlayed && phase === "idle" && (
+      {SHOW_HOVER_LABELS && tableMode && !isDetail && introPlayed && phase === "idle" && (
         <ProjectHoverLabels project={projectsData.find(p => p.id === hoveredIndex)} />
       )}
 
