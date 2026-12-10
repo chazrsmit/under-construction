@@ -631,3 +631,13 @@
     visibility: var(--desktop-table-bands);
   }
 }
+
+/* Project number: editorial font at rest, interface font on hover. */
+@media (min-width: 768px) {
+  .home.table-mode .table-project-row:not(.active):not(:hover) .table-number > span:first-child {
+    font-family: var(--desktop-editorial-font);
+  }
+  .home.table-mode .table-project-row:is(.active, :hover) .table-number > span:first-child {
+    font-family: var(--font-interface);
+  }
+}
