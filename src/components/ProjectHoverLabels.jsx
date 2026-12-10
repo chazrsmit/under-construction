@@ -5,7 +5,6 @@ import './project-hover-labels.css';
 
 // 1 = regular grid; 2 = staggered grid.
 const LABEL_COMPOSITION = 1;
-const SHOW_TABLE_LABEL_ROW = false;
 const LABEL_DELAY = 0.06;
 const LABEL_STAGGER = 0.035;
 const LABEL_DURATION = 0.4;
@@ -16,9 +15,7 @@ const compositions = {
   // Previous three-row layout: [7.6, 46.3, 91.5]
   // SVG rectangle grid: y = 64, 164, 257, 380 in a 416-unit viewBox.
   // Previous SVG positions: [64, 164, 257, 380]
-  1: Array.from({ length: 4 }, (_, i) => 10 + i * 80 / 3)
-    .filter((_, rowIndex) => SHOW_TABLE_LABEL_ROW || rowIndex !== 2)
-    .flatMap(y =>
+  1: Array.from({ length: 4 }, (_, i) => 10 + i * 80 / 3).flatMap(y =>
     // Previous: [1, 2, 3, 4, 5].map(column => [`var(--column-${column})`, y, 'name'])
     // ['--column-1', '--column-2', '--hover-column-6', '--column-3', '--column-4', '--column-5'].map(column => [`var(${column})`, y, 'name'])
     Array.from({ length: 8 }, (_, column) => [
